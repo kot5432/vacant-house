@@ -3,7 +3,7 @@
 This is **one** React + TypeScript + Vite application for Toyama community activities: **participate** (D00–D02) and **organize** (U01–U04). The repository name is historical. **Do not implement the old vacant-house matching concept.**
 
 ## First, read the appropriate sources
-1. [docs/CODEX_START_HERE.md](docs/CODEX_START_HERE.md): the single start page for all contributors and Codex.
+1. [docs/CODEX_START_HERE.md](docs/CODEX_START_HERE.md): the single start page for all contributors and Codex; [PowerShell Git guide](docs/POWERSHELL_GIT_GUIDE.md) for all Git commands. **Do not require GitHub Desktop.**
 2. [docs/README.md](docs/README.md) and [docs/v3/README.md](docs/v3/README.md): curated current-document indexes. [docs/DOCUMENT_POLICY.md](docs/DOCUMENT_POLICY.md) identifies historical files; do **not** recursively read every file under docs/v3.
 3. **The assigned GitHub Issue and its latest comments**, including scope, acceptance criteria, and dependencies.
 4. Adopted design decisions: [ADR-029](docs/v3/ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md), [ADR-030](docs/v3/ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md), [ADR-031](docs/v3/ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md), [ADR-032](docs/v3/ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md).
@@ -26,7 +26,7 @@ Collaborate on cross-feature boundaries before changing shared types, global sty
 3. Implement the **smallest reviewable change** in the assigned scope. Keep mocks unmistakably marked; never claim persisted data or verified live activity when not real.
 4. Check `npm run typecheck`, `npm run build`, and relevant manual checks where executable. Report actual commands, results, and `not_run` items truthfully. The baseline `npm run doctor`/Node v26.13.1 and `npm ci` are documented in [docs/ALL_MEMBERS_PC_SETUP.md](docs/ALL_MEMBERS_PC_SETUP.md).
 5. Summarize changed files, behavior, tests, open risks, and a PR description referencing the Issue. Do not commit secrets, real users' private data, or create/deploy cloud resources.
-6. **Never push directly to main or merge your own PR.** Work on the Issue's feature branch; request a human review (A–D PRs: E; E PRs: A–D). PR submitted does not mean done.
+6. **Use PowerShell for git; never push directly to main or merge your own PR.** Work on the Issue's feature branch; request a human review (A–D PRs: E; E PRs: A–D). PR submitted does not mean done.
 
 **Allowed work in this phase:** local app implementation and local testing from 2026-11-23. **Not authorized without a new decision:** CI setup/execution, Vercel deploy/public previews, external surveys/outreach, publishing unapproved real activities, contest submission.
 
