@@ -6,7 +6,7 @@
 
 **PowerShellでGit操作 → Codexで実装 → GitHubのWeb画面でPR → Eが確認・マージ → PowerShellでPull。**
 
-**具体的なコマンド・修正依頼・衝突時の対処は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md) に一本化しました。** 初回のPC確認・Pullが済んでいる場合は再設定は不要です。
+**Fetch・Pull・Mergeの違い、作業途中の変更を守る方法、具体的なコマンド・衝突時の対処は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md#はじめにfetchpullmergeの違い) を最初に確認してください。** 初回のPC確認・Pullが済んでいる場合は再設定は不要です。
 
 ### 1. Issueと作業ブランチを確認
 - 下の表から自分のIssueを開き、実装範囲・完成条件・関連ADRを読む。
