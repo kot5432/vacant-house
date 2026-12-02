@@ -1,6 +1,6 @@
 # PowerShell + Git + Codex｜操作ガイド（A〜D）
 
-> **GitHub Desktopは使用しません。** Windows PowerShellでGitを実行し、Codexで編集、GitHubのWeb画面でPRを作成します。アプリは1つだけ。**機能開発中にmainへ直接コミット・Pushしない**でください。担当と仕様は [Codex開発入口](CODEX_START_HERE.md) を参照。
+> **GitHub Desktopは使用しません。** Windows PowerShellでGitを実行し、Codexで編集、GitHubのWeb画面でPRを作成します。アプリは1つだけ。**機能開発中にmainへ直接コミット・Pushしない**でください。**自分の担当と今の仕事は [A〜D担当別ガイド](roles/README.md)**、全体の流れは [Codex開発入口](CODEX_START_HERE.md) を参照。
 
 ## 最初に（すでに環境確認・clone済みの人）
 1. PowerShellを開き、**自分の `vacant-house` フォルダ**に移動します。移動例（パスは自分の環境に置き換える）：
@@ -114,6 +114,8 @@ git switch -c feature/35-activity-detail
 `feature/35-activity-detail` はAのIssue #35の**例**。B/C/Dは必ず**自分の次のIssue番号と内容**で新しいブランチ名に置き換える。
 
 ## 2. Codexで開発する（初めてでも迷わない手順）
+
+**最初に [自分の担当ページ](roles/README.md) を開き、「今回作るもの」と「まだ作らないもの」を確認します。**
 
 **ここでやるのは「自分の担当Issueの小さな機能を1つ作り、自分のPCで動作を確かめる」ことです。** Codexはコードを書く手助けをしますが、**何を作るか決める・変更を確認するのは本人**です。操作環境によってCodexの画面やボタン名は異なるため、以下では共通する流れを説明します。
 
