@@ -1,6 +1,6 @@
 # 富山県プログラミングコンテスト｜地域活動「参加・企画」Webアプリ
 
-> **最新の開発案内（2026-11-21）**：A〜Dの共通React/TypeScript/Vite土台とpackage-lock.jsonはmainへ反映済み。EのPCで仮画面の起動・型チェック・ビルドが確認されています。**各担当者の環境確認は別途必要**です。旧空き家案ではなく、富山県の地域活動への参加と初めてのイベント企画を支援する単一アプリです。
+> **最新の開発案内（2026-12-02）**：A〜Dの共通React/TypeScript/Vite土台とpackage-lock.jsonはmainへ反映済み。EのPCで仮画面の起動・型チェック・ビルドが確認されています。**各担当者の環境確認は別途必要**です。旧空き家案ではなく、富山県の地域活動への参加と初めてのイベント企画を支援する単一アプリです。
 
 ## 開発メンバーへ：ここから始める
 
@@ -11,7 +11,7 @@
 | 目的 | まず開くもの |
 |---|---|
 | 初めてPCの開発環境を用意 | [全員のセットアップガイド](docs/ALL_MEMBERS_PC_SETUP.md) ／ [環境報告 #55](https://github.com/kot5432/vacant-house/issues/55) |
-| 自分の担当と最初のPR | **[Codex開発スタート](docs/CODEX_START_HERE.md)** / [担当別の詳細説明](docs/BEGINNER_OWNER_WORKFLOWS.md) |
+| 自分の担当と最初のPR | **[Codex開発スタート](docs/CODEX_START_HERE.md)** / [PowerShell + Git操作](docs/POWERSHELL_GIT_GUIDE.md) |
 | 期限・完成予定 | [A〜D個別スケジュール案](docs/v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md) |
 | Gitでの取り込みとUI統一 | [チーム共通開発・UIルール](docs/v3/TEAM_SHARED_DEVELOPMENT_AND_UI_RULES_20261121.md) |
 | 実装する機能の正式仕様 | [v3の正式仕様・技術資料目次](docs/v3/README.md) |
