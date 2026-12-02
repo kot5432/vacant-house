@@ -1,6 +1,6 @@
 # v3｜採用済み仕様と実装契約
 
-> **開発を始めるときは [Codex開発スタート](../CODEX_START_HERE.md) が入口です。Git操作は [PowerShell + Git](../POWERSHELL_GIT_GUIDE.md) に統一します。** このページはCodexと担当者が、自分の実装範囲に必要な**正式仕様だけ**を引く索引です。旧空き家案・子タスクチェック・古い4人分担は現行MVPに使いません。
+> **開発を始めるときは [A〜D担当別ガイド](../roles/README.md) が入口です。Git操作は [PowerShell + Git](../POWERSHELL_GIT_GUIDE.md) に統一します。** このページはCodexと担当者が、自分の実装範囲に必要な**正式仕様だけ**を引く索引です。旧空き家案・子タスクチェック・古い4人分担は現行MVPに使いません。
 
 ## 最優先：採用済みの正式決定
 
@@ -35,7 +35,8 @@
 - [競合する旧仕様の監査](FINAL_SOURCE_OF_TRUTH_AND_LEGACY_CONFLICT_AUDIT_20261119.md)
 
 ## 古い資料をどう扱う？
+- **[履歴資料の分類と探し方](HISTORY_INDEX.md)** を別ページにまとめました。普段の開発中は開かなくてよい資料が分かります。
 - 本ディレクトリの `PREDEV_*`、`PREIMPLEMENTATION_*`、`STEP2_SURVEY_Q*_OPTIONS*`、`FOUR_PERSON_*` や `STEP6〜STEP12` の採用前の選択肢ファイルは**設計履歴です**。通常の実装時に全件を読む必要はなく、正式決定を上書きしません。
 - [以前の長いREADMEの履歴](README_HISTORY_20261121.md)を保持。過去の課題整理・提案・不採用案は歴史的背景として参照。
-- 249ファイルの内訳・削除しない理由・今後の安全な削減基準は [DOCUMENT_POLICY](../DOCUMENT_POLICY.md)。
+- 現行・履歴の区分と安全な整理基準は [DOCUMENT_POLICY](../DOCUMENT_POLICY.md)。
 - 最新の実際の開発状態は mainのソースコード、[Issue](https://github.com/kot5432/vacant-house/issues)、[PR](https://github.com/kot5432/vacant-house/pulls)で確認する。文書が存在するだけで実装済み・試験済みではない。
