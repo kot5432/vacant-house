@@ -1,6 +1,6 @@
 # Git・GitHubチーム開発ルール（5人用）
 
-> **適用方針（2026-11-19）：** 4人で機能別開発、5人目が地域情報と品質・PR確認を担当する。実際のコード実装・実行テスト・デプロイはまだ開始しない。チーム内のGit操作ルールを先に決めて共有する文書。
+> **2026-12-02 現行運用**：A〜DがCodexで実装し、**PowerShell + Git**でCommit/Push、PRをEがレビュー・mainへマージ、全員がPowerShellでPullします。操作は[PowerShellガイド](docs/POWERSHELL_GIT_GUIDE.md)、着手入口は[Codexスタート](docs/CODEX_START_HERE.md)を参照。
 >
 > 詳しい操作とトラブル対応は [docs/v3/GIT_WORKFLOW_AND_BRANCH_RULES.md](docs/v3/GIT_WORKFLOW_AND_BRANCH_RULES.md) を参照。
 
@@ -82,5 +82,5 @@ Closes #（番号） / 関連するIssue（番号）
 `Closes #番号`は**マージ時にIssueを閉じたい場合だけ**。設計Issueや後続作業のIssueを誤って自動完了させない。未完なら`Refs #番号`。
 
 ## 6. この段階の作業範囲
-- この文書の作成・共有まで。**GitHubの保護ルール設定、Issue割当、実際の機能ブランチ作成、CI、コード、テスト、デプロイは未実施。**
-- 今後、5人のGitHubユーザー名・担当を決定し、管理者がブランチ保護/必須承認/マージ設定を行う。
+- 現在はIssue割当・初回ブランチ・共通React土台・UIが用意されています。各機能の実装・検証状態は担当IssueとPRを確認してください。
+- main保護の実効設定は変更され得るため、**設定と関係なくEの確認後にマージ**する運用を守ります。
