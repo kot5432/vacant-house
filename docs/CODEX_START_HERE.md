@@ -15,9 +15,12 @@
 - 未コミット変更や衝突があれば作業を破棄せずEに相談。
 
 ### 2. Codexで実装・テスト
-- Codexに`AGENTS.md`、担当Issue本文と最新コメント、関係するADR・仕様を読ませる。最初のコピペ指示は下を参照。
-- 編集前に変更予定ファイルと影響範囲を説明させる。小さな変更1件から着手。
-- 自分でも差分と画面を確認し、PowerShellで `npm run typecheck`、`npm run build`（画面確認は `npm run dev`）。失敗・未実行は正直に記録。
+**初心者は先に [「Codexで開発する」詳しい手順（2-1〜2-7）](POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順) を上から読んで進めてください。** フォルダの開き方、最初の指示、編集許可、変更確認、エラー対応、Eへの報告まで説明しています。
+
+- Codexでこのリポジトリを開き、`AGENTS.md`、担当Issueの本文・最新コメント、関係するADRを確認させる。
+- **まずは説明だけ依頼**し、「今回作るもの・変更予定ファイル・完成条件」を自分で確認してから、**小さい範囲だけ**実装を許可する。
+- `git diff`と新規ファイルを自分でも確認し、PowerShellで`npm run typecheck`、`npm run build`、`npm run dev`と画面操作を試す。未実行は`not_run`と書く。
+- **CodexにCommit/Push/PR/デプロイを先回りさせない。** Git操作は次の段階で本人が行う。
 
 ### 3. Commit・Push・PR作成
 - PowerShellで `git branch --show-current` と `git diff` を確認。**mainなら停止**。
