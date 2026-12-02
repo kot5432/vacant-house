@@ -2,7 +2,7 @@
 
 **まずこのページを開き、Codexにも最初に読ませてください。** 現行MVPは「参加する／企画する」の**1つのWebアプリ**です。旧空き家アプリではありません。
 
-## まずはこの5段階（GitHub Desktopは使いません）
+## まずはこの5段階（PowerShell + Git）
 
 **PowerShellでGit操作 → Codexで実装 → GitHubのWeb画面でPR → Eが確認・マージ → PowerShellでPull。**
 
@@ -84,7 +84,7 @@ Issue番号付きの小PRにまとめる準備まで案内してください。
 - 作業・質問・週1回の進捗は**自分のIssueコメント欄**に書く。
 - 「今やっていること / 完了したこと / 詰まったこと / 次にすること / PR URL / 実行結果」を短く。
 - 初回PCチェックは[#55](https://github.com/kot5432/vacant-house/issues/55)。B/C/Dの型や共有画面で衝突する場合は[#45](https://github.com/kot5432/vacant-house/issues/45)にもリンク。
-- GitHub Desktopのクリック操作は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)、担当別の具体例は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)を参照。
+- PowerShellでの操作は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)を参照。
 
 ## PR前の確認
 - Issueの受入条件を満たしたか。担当外のファイル変更や無断追加依存はないか。
