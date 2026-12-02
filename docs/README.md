@@ -11,7 +11,7 @@
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
 | 開発中の残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
 
-**Git操作はPowerShellを使います。** コマンドとPR操作の説明は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md) へ。GitHub Desktopは使用しません。
+**Git操作はPowerShellを使います。** 初心者はまず [Fetch・Pull・Mergeの違いと作業を守る方法](POWERSHELL_GIT_GUIDE.md#はじめにfetchpullmergeの違い) を読んでください。コマンドとPRの操作も同じガイドにあります。GitHub Desktopは使用しません。
 
 ## 担当者の最初のIssue
 
