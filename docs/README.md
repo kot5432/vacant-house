@@ -9,9 +9,9 @@
 | **Codexで開発を始める** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** ／ [AGENTS.md](../AGENTS.md) |
 | PCの準備・自分の実行結果の報告 | [ALL_MEMBERS_PC_SETUP.md](ALL_MEMBERS_PC_SETUP.md) → [Issue #55](https://github.com/kot5432/vacant-house/issues/55) |
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
-| 11/23までの残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
+| 開発中の残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
 
-GitHub DesktopやPRの操作が分からない場合だけ [BEGINNER_START_HERE.md](BEGINNER_START_HERE.md)／[担当別の詳細説明](BEGINNER_OWNER_WORKFLOWS.md) へ。
+**Git操作はPowerShellを使います。** コマンドとPR操作の説明は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md) へ。GitHub Desktopは使用しません。
 
 ## 担当者の最初のIssue
 
