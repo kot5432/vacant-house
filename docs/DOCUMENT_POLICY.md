@@ -1,33 +1,52 @@
-# ドキュメントの使い分けと整理方針（2026-11-21）
+# docsの整理方針｜最初に読む資料と履歴を分ける
 
-## 今回の削減（2026-12-02）
+**更新：2026年12月2日。** A〜Dが開発中に古い手順や採用前の設計を誤って使わないよう、**現行ガイド・正式仕様・履歴**を分けて案内します。
 
-旧v1/v2の画面・診断・アンケート草案や、完了した初期セットアップ手順をGitの履歴に残して**現行のdocs/から削除**しました。正本のADR、現行MVPの契約、テスト用Schema/fixtures、地域の一次資料・調査記録は残します。
+## A〜Dが普段読むのはこの順番
 
-- A〜Dの入口は[Codex開発ガイド](CODEX_START_HERE.md)。Git操作は[PowerShell + Git](POWERSHELL_GIT_GUIDE.md)。
-- **削除した旧ファイルはGitのコミット履歴から復元可能**ですが、現在のアプリ実装に参照してはいけません。
-- 過去の検討資料内から古いファイルへのリンクが残る場合があります。**現行の入口と採用済みADRを参照してください。**
-
-## 使い分け（普段は上2段だけ）
-
-| 分類 | 正本・ファイル | 読む人 |
+| 順番 | 開くもの | 何を確認する？ |
 |---|---|---|
-| **1. 開発の入口** | [CODEX_START_HERE](CODEX_START_HERE.md)、[AGENTS](../AGENTS.md)、[PCセットアップ](ALL_MEMBERS_PC_SETUP.md)、[担当Issue #34〜#42](https://github.com/kot5432/vacant-house/issues) | A〜Dが最初に読む |
-| **2. 採用済み仕様** | [v3正式仕様の短い目次](v3/README.md)、`ADR_001〜032`（特に029〜032）、[Schema/fixtures](v3/contracts/VALIDATION_NOTES.md)、[共通UI](v3/SHARED_UI_IMPLEMENTATION_AND_OWNERSHIP_20261121.md) | Codexが実装範囲に応じて参照 |
-| **3. 機能の詳細契約** | [画面・エラー](v3/STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)、[型/API](v3/STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)、[進捗・再確認](v3/STEP26_SAVE_EDIT_RECHECK_STATE_TRANSITIONS_20261119.md)、[受入試験](v3/STEP27_TEAM_TASK_ACCEPTANCE_AND_RELEASE_GATES_20261119.md)、[公開活動の出典](v3/STEP28_TAKAOKA_VERIFIED_SOURCE_REVIEW_REGISTER_20261119.md) | 当該担当・レビュー時 |
-| **4. 古い検討・履歴** | `docs/v3/STEP2_SURVEY_Q*_OPTIONS*`、`STEP6_*`〜`STEP12_*`の選択肢・草案、`PREDEV_*`、`PREIMPLEMENTATION_*`、`FOUR_PERSON_*`、[旧README履歴](v3/README_HISTORY_20261121.md)など（削除済みの旧v1/v2はGit履歴） | 原則読まない。採用理由の調査時のみ |
-| **5. Git操作** | [PowerShell + Git](POWERSHELL_GIT_GUIDE.md) | A〜E共通。GitHub Desktopは使わない |
+| **1** | **[A〜D担当別ガイド](roles/README.md)** | **今、自分が何を作るか／作らないか** |
+| **2** | **[12月7日開始の開発スケジュール](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)** | いつまでに何を提出するか |
+| **3** | **[Codex開発スタート](CODEX_START_HERE.md)**・[PowerShell + Git](POWERSHELL_GIT_GUIDE.md) | どう作る・どうPRを出すか |
+| **4** | **自分のGitHub Issueと最新コメント** | 作業の具体的な完成条件 |
+| **必要時** | [v3の正式仕様](v3/README.md) | 担当機能に必要なADR・画面・API契約 |
 
-## 正本の優先順位
-1. 新しい**採用済みADR**と現在の担当Issueの確定条件（矛盾なら人間へ相談）。
-2. mainで動く実ファイル・最新の型/API（仕様改変ではなく実装実態を確認するため）。
-3. このページからリンクされた現行の仕様・契約。
-4. それ以前の草案・選択肢・検討履歴（正式決定を上書きしない）。
+初心者が `docs/` のファイルを全部読む必要はありません。**最初は自分の担当ページだけ**で大丈夫です。
 
-- `docs/v3/ADR_001`〜`ADR_032`、`docs/v3/contracts`、根拠台帳は**勝手に削除しない**。
-- `src/`、`package.json`、`package-lock.json`、`AGENTS.md`、`CONTRIBUTING.md`は開発に直接使う。
-- 今回保管したままの文書を「現行実装仕様」としてAIに一括投入しない。
-- さらに物理的に削減する場合は、**1件ごとに**参照リンク→採用された情報→後継資料→必要なレビューを確認し、削除・移動により参照切れが起きないよう更新する。
+## docsの分類
 
-## 直近の次の作業
-[開発前チェック](DEVELOPMENT_READINESS_20261121.md)に「A〜D本人のPC環境」「main保護の実効性」「共通UIテストと担当境界」「仕様／型の接続」「応募資料」を分けて記録。ここに列挙されていない過去のSTEPを順に消化する必要はありません。
+| 区分 | 代表資料 | 誰が使う？ |
+|---|---|---|
+| **現在の入口** | [担当別](roles/README.md)、[Codex](CODEX_START_HERE.md)、[PowerShell](POWERSHELL_GIT_GUIDE.md)、[セットアップ](ALL_MEMBERS_PC_SETUP.md) | A〜D・E |
+| **現在の進行管理** | [12/7開始スケジュール](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)、[Issue](https://github.com/kot5432/vacant-house/issues)、[PR](https://github.com/kot5432/vacant-house/pulls) | 全員 |
+| **正式仕様** | [採用済みADR-001〜032](v3/README.md)、[画面/エラー](v3/STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)、[型/API](v3/STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)、[状態遷移](v3/STEP26_SAVE_EDIT_RECHECK_STATE_TRANSITIONS_20261119.md)、[Schema/fixtures](v3/contracts/VALIDATION_NOTES.md) | 担当者・Codex・レビュアー |
+| **検証・証拠** | [地域一次資料](v3/STEP28_TAKAOKA_VERIFIED_SOURCE_REVIEW_REGISTER_20261119.md)、[需要調査](v3/STEP22_DEMAND_DIFFERENTIATION_VALIDATION_PLAN_20261119.md)、[アンケート最新版](v3/STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md) | 主にE |
+| **履歴** | **[古い検討資料の索引](v3/HISTORY_INDEX.md)** | 採用理由をたどる場合のみ |
+
+## どの情報を正しいとする？
+
+1. **最新の正式採用ADRと現在の担当Issue**（矛盾したらEに確認）。
+2. mainの実際のソースコードと最新のAPI契約（**実装状態**の確認）。
+3. 現行のガイド・仕様索引。
+4. 過去の検討案・旧スケジュール・旧Issueコメント（参考のみ）。
+
+**現在の製品は「富山県の地域活動に参加する／企画する」単一Webアプリ**です。旧空き家マッチング案・子チェック機能は実装しません。
+
+## 古い資料と削除について
+
+以前の整理で旧v1/v2資料や古いGitHub Desktop専用ガイドは現行docsから削除し、Git履歴に保存しています。今回も**現行入口に古い操作説明を残さないことを優先**しています。
+
+`docs/v3/`には設計の採用前候補・比較・決定の経緯が残っています。**このフォルダ内のファイル数が多いことは、それらを全部読むべきという意味ではありません。** 履歴の一覧は[HISTORY_INDEX](v3/HISTORY_INDEX.md)へ。
+
+さらにファイルを削除するときは、**現行のADR・型契約・fixture・公式出典・採用済み調査との参照関係を確認してから**行います。正式ADR、`contracts/`、一次情報の証拠は安易に削除しません。
+
+## いまの進め方
+
+1. 12月7日開始の担当別スケジュールを見て着手。
+2. PowerShellで作業ブランチと未Commitの変更を確認。
+3. Codexに担当Issue・正式仕様を読ませ、**計画を確認してから**実装。
+4. 実機テスト→差分確認→PR→Eレビュー→main統合。
+5. 進捗・課題・PRの事実は担当Issueに残す。
+
+CI、Vercel公開、外部へのアンケート配布、応募送信は別途確認する工程です。
