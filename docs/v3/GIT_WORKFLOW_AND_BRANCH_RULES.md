@@ -1,3 +1,5 @@
+> **2026-12-02 現行操作は [PowerShell + Gitガイド](../POWERSHELL_GIT_GUIDE.md) を優先。** 本書はブランチ命名や運用理由の参考資料です。古いIssue番号・日付・GitHub Desktopの説明は採用しません。
+
 # GitHubブランチの使い方・命名ルール（5人チーム）
 
 **更新日：2026-11-19。ルールと操作手順の文書化のみ。まだアプリの実装、動作確認、ブランチ保護設定はしていません。**
@@ -44,7 +46,7 @@ main（共同の安定版）
 - **conflict**：同じ部分などを複数人が変更し、Gitが自動で統合できない状態
 
 ## 4. 最初の準備（各自のPC）
-Gitインストール、GitHubへの認証、リポジトリへのアクセスが必要。GitHub Desktopを使ってもよいが、以下はターミナル例。
+Gitインストール、GitHubへの認証、リポジトリへのアクセスが必要。実際の操作はPowerShellのコマンドで行う。詳細は最新ガイドを参照。
 
 ```bash
 git clone https://github.com/kot5432/vacant-house.git

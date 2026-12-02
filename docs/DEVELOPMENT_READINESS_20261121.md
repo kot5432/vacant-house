@@ -1,3 +1,5 @@
+> **2026-12-02 更新**：PC環境の確認とPullはチーム内で完了したとの申告あり。次は担当Issueの実装・PRです。作業は[PowerShell + Git](POWERSHELL_GIT_GUIDE.md)を使用。下の未回収/未確認の記述は2026-11-21時点の記録です。
+
 # 11月23日の開発開始までのチェック（2026-11-21）
 
 > 状態を推測で「完了」にしない。ソースは各Issue/PRと本人の確認結果。**必要な環境が揃った担当から独立した開発を開始**し、全員一斉の足止めはしない。
@@ -6,7 +8,7 @@
 |---|---|---|---|
 | **最優先** | A〜DそれぞれのPC・GitHub権限 | EのPCではNode v26.13.1 / npm ci / doctor / typecheck / build / dev・仮画面を確認。A〜D本人の確認結果は未回収として扱う | [#55](https://github.com/kot5432/vacant-house/issues/55)へ各自コメント。困った人のセットアップ支援 |
 | **最優先** | Codexへの正本参照 | [AGENTS.md](../AGENTS.md)・[単一ガイド](CODEX_START_HERE.md)はPR #67でmainに統合済み | A〜Dが担当Issueと現在のブランチをCodexに読ませる。Issueの取得ができない環境なら本文を貼る |
-| **最優先** | 最新mainを各ブランチへ取り込む | #63 の共通雛形・#66 の共通UI・#67 のCodexガイドがmainに入っている | A〜DはGitHub Desktopで main Pull → 自分のブランチに Update from main。未コミット変更を先に保護する |
+| **最優先** | 最新mainを各ブランチへ取り込む | #63 の共通雛形・#66 の共通UI・#67 のCodexガイドがmainに入っている | A〜DはPowerShell + Gitで git switch main → git pull --ff-only origin main → 自分のブランチで git merge origin/main。未コミット変更を先に保護する |
 | **最優先** | B/C/Dの型と画面境界 | 仕様と契約あり、実装された共有型・保存APIは未確認 | D #40 が型と呼出し境界をB #36、C #38へ先に共有。U03カード表示B／操作C／保存Dを守る |
 | **高** | main保護の実効性 | 過去のAPIではRuleset `active` と報告。しかし #66/#67 は承認0件でmergeが成立した | [#53](https://github.com/kot5432/vacant-house/issues/53)で管理者がルール適用・権限・bypass・required approvalsを再確認。**人によるレビュー規約は別途遵守** |
 | **高** | 共通UIの本番画面組込み・検証 | #66 統合済み。専用の操作/320px/200%/キーボード確認は未実施 | [#65](https://github.com/kot5432/vacant-house/issues/65)に残件を追跡。担当画面に使う際にローカル確認を実施 |

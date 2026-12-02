@@ -1,3 +1,5 @@
+> **2026-12-02 運用変更**：GitHub操作は**PowerShell + Git**で行います。詳細は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)。環境確認は完了したとの共有があります。古いPC準備・lockfile待ちの説明は現在の手順より優先しません。
+
 # A〜D全員：開発を始める前のPC準備（Windows・初心者向け）
 
 **更新：2026-11-21／共通lockfileのmain統合完了（PR #63）**。A〜DもそれぞれのPCで、GitHubのコードを取得し、同じNode.js/npm環境でアプリを起動できるか確認します。Eが一度成功したからといって、A〜DのPCでも成功するとは限りません。
@@ -6,21 +8,21 @@
 
 ## 1. まず準備するもの（全員）
 
-- [GitHub Desktop](https://desktop.github.com/)：GitHubのファイルをPCに取得し、ブランチを切り替える
+- [PowerShell + Git](https://desktop.github.com/)：GitHubのファイルをPCに取得し、ブランチを切り替える
 - [VS Code](https://code.visualstudio.com/)またはCursor：ファイルの編集とターミナル
 - [Node.js公式ダウンロード](https://nodejs.org/en/download)：**v26.13.1 LTS**／**Windows**／**npm**。サイトの **fnm** はNode.jsの版を切り替えるツール。**fnmを選択した場合は、画面に出るfnmのインストール・シェル設定・Node v26.13.1のインストール手順も完了させる必要があります**。fnmは必須ではなく、既存のNode管理方法があればそれでもよい。端末/PowerShellを開き直してからバージョンを確認。
-- Git：GitHub DesktopとGitを使える状態にする。不明ならGitHub Desktopの案内に従う
+- Git：PowerShell + GitとGitを使える状態にする。不明ならPowerShell + Gitの案内に従う
 
 管理者権限やPowerShellの実行ポリシーをエラー回避のためにむやみに変更しない。うまくいかなければそのままIssue #55に相談。
 
 ## 2. 自分のPCにリポジトリを取得する
 
 1. https://github.com/kot5432/vacant-house にログインする。
-2. GitHub Desktop → **File → Clone repository...** → **URL**。
+2. PowerShell + Git → **File → Clone repository...** → **URL**。
 3. `https://github.com/kot5432/vacant-house.git` を入力し、**自分が分かる保存先**を選択 → **Clone**。
-4. すでにCloneしているなら**もう一度Cloneしない**。GitHub Desktopで既存の`vacant-house`を開く。
-5. GitHub Desktopで **Fetch origin**、続いて必要なら **Pull origin** で最新情報を取得。
-6. GitHub Desktopの **Repository → Open in Visual Studio Code**（またはCursorでそのフォルダを開く）。
+4. すでにCloneしているなら**もう一度Cloneしない**。PowerShell + Gitで既存の`vacant-house`を開く。
+5. PowerShell + Gitで **Fetch origin**、続いて必要なら **Pull origin** で最新情報を取得。
+6. PowerShell + Gitの **Repository → Open in Visual Studio Code**（またはCursorでそのフォルダを開く）。
 7. エディタの **Terminal → New Terminal**。PowerShellが`vacant-house`直下で開いているか確認。
 
 **コピーして実行する確認コマンド：**
@@ -39,8 +41,8 @@ Nodeが違う版の場合は、まずバージョン切替を行う。複数のN
 
 **PR #63はmainにマージ済みです。Node v26.13.1のセットアップが終わった人から実行してください。**
 
-1. GitHub Desktopで`main`に切り替え、**Fetch origin → Pull origin**。
-2. 自分の担当ブランチを選ぶ（下の表）。作成済みなので**新しいブランチを作らなくてよい**。担当ブランチが最新mainより古ければ、GitHub Desktopの **Branch → Update from main** などでmainの変更を取り込む（**自分の未コミット変更がない状態で**実行。競合したら自分で強制上書きせず相談）。
+1. PowerShell + Gitで`main`に切り替え、**Fetch origin → Pull origin**。
+2. 自分の担当ブランチを選ぶ（下の表）。作成済みなので**新しいブランチを作らなくてよい**。担当ブランチが最新mainより古ければ、PowerShell + Gitの **Branch → Update from main** などでmainの変更を取り込む（**自分の未コミット変更がない状態で**実行。競合したら自分で強制上書きせず相談）。
 3. ターミナルで`package-lock.json`があるか確認し、次を**1行ずつ**実行。
 
 ```powershell
@@ -72,7 +74,7 @@ npm run dev
 【A〜D PC準備の確認】
 担当：A / B / C / D
 OS：Windows / macOS / その他
-GitHub DesktopでClone：OK / まだ
+PowerShell + GitでClone：OK / まだ
 自分のブランチに切替：OK / まだ
 git --version：
 node --version：
@@ -99,4 +101,4 @@ npm run dev：成功 / 未実施 / 失敗
 
 **やらないこと**：`git add .`で何でもコミットする／`node_modules`・`dist`や秘密情報をPushする／mainに直接Pushする／勝手にCI・デプロイ・外部公開する。
 
-詳細なGitHub Desktop操作は[基本操作ガイド](BEGINNER_START_HERE.md)、担当の実装とAIへの指示は[担当別ガイド](BEGINNER_OWNER_WORKFLOWS.md)を見てください。
+詳細なPowerShell + Git操作は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)、担当の実装とAIへの指示は[Codex共通スタート](CODEX_START_HERE.md)を見てください。

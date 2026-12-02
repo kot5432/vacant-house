@@ -9,9 +9,9 @@
 | **Codexで開発を始める** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** ／ [AGENTS.md](../AGENTS.md) |
 | PCの準備・自分の実行結果の報告 | [ALL_MEMBERS_PC_SETUP.md](ALL_MEMBERS_PC_SETUP.md) → [Issue #55](https://github.com/kot5432/vacant-house/issues/55) |
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
-| 11/23までの残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
+| 開発中の残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
 
-GitHub DesktopやPRの操作が分からない場合だけ [BEGINNER_START_HERE.md](BEGINNER_START_HERE.md)／[担当別の詳細説明](BEGINNER_OWNER_WORKFLOWS.md) へ。
+**Git操作はPowerShellを使います。** コマンドとPR操作の説明は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md) へ。GitHub Desktopは使用しません。
 
 ## 担当者の最初のIssue
 
@@ -35,6 +35,6 @@ Eは [#43 一次資料](https://github.com/kot5432/vacant-house/issues/43)・[#4
 - [共通UI/チーム開発ルール](v3/TEAM_SHARED_DEVELOPMENT_AND_UI_RULES_20261121.md)
 - [GitとPRの詳しいルール](v3/GIT_WORKFLOW_AND_BRANCH_RULES.md)・[CONTRIBUTING](../CONTRIBUTING.md)
 
-**予定**：11/23開発開始、11/29最初の小PR提出（各人の状況で調整）。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別の許可・確認が必要です。
+**開発進行中**：初週11/23〜29の提出目標は過去の計画です。現在の作業・期限は担当Issueと最新PRを確認してください。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別途判断します。
 
 **迷ったら**：Codexにはまず [AGENTS.md](../AGENTS.md) と [CODEX_START_HERE.md](CODEX_START_HERE.md)、**自分のIssue本文と最新コメント**を読ませてください。昔のSTEPを全部読ませないこと。

@@ -33,27 +33,15 @@
 - **B/C/Dの接続の最初の期限：11/25**。Dは型/APIの名称、引数、返り値、エラーと「まだmockの箇所」をIssue #40へ記載しB/Cへ知らせる。未完成の間は型に沿ったmockでUIを開発してよいが、本物の保存成功表示はしない。
 - 共通API変更時：まずIssueに変更理由→使用者全員（特にB/C/D）に連絡→型と呼び出し側を調整→テスト結果をPRへ記載。
 
-## 4. GitHub Desktopでの共同開発手順（全員）
+## 4. PowerShell + Git で共同開発する（2026-12-02 更新）
 
-### 初回
-1. [セットアップ](../ALL_MEMBERS_PC_SETUP.md)に従い、一度だけClone。すでにclone済みなら複製しない。
-2. GitHub Desktopで **main → Fetch origin → Pull origin**。
-3. 各自に配布済みの最初のブランチに切替。A `feature/34-participation-entry`／B `feature/36-organizer-input`／C `feature/38-parent-progress`／D `feature/40-domain-types`。
-4. メニュー **Branch → Update from main** などで最新mainを作業ブランチへ取り込む。未コミット変更がある場合は先に確認。競合したら勝手に上書きせずE・関係者へ相談。
-5. `npm ci`（共通lockfile）、`npm run doctor`、`npm run typecheck`、`npm run build`、`npm run dev` を必要に応じて確認。PCセットアップの結果はIssue #55へ。
+**GitHub Desktopは使いません。** 現在の標準手順は [Codex開発5段階](../CODEX_START_HERE.md) と [PowerShell + Git操作ガイド](../POWERSHELL_GIT_GUIDE.md) に一本化しています。この文書では役割・共有API・UIのルールのみ正本とします。
 
-### 日々の作業
-1. 作業開始時と**他メンバーのPRがmainへマージされた後**：最新mainを取得して自分のブランチへ取り込む。少なくとも開発日ごとに一度は更新を確認。
-2. Issueに紐づく小さな編集だけ実行。AIコーディングには「担当Issue・既決ADR・本共通ルールを読み、変更予定のファイル一覧を先に示し、担当外/共有ファイルには無断で触れない」と明記。
-3. 変更点を確認→手元で動かす→コミット→Push→PR→レビュー。**更新を取り込んだらtypecheck/buildと影響画面を再確認**する。
-4. PRがmainへ入ったら、その担当者はIssueと関係者へ報告。「どこが完成」「何はmock/未実装」「残る課題」を分ける。
-5. 競合時に `force push`、他人の作業破棄、「ours/theirs」で全選択しない。作業中の未コミット変更は消さず、状態を共有する。
-
-### PRとレビュー
-- PRにはIssue、変更ファイル、画面画像（機密や個人情報なし）、動作確認、失敗時/スマホ確認、設計との差分、影響先を記入。
-- 未実行は`not_run`。AI生成コードの意味が分からないままレビュー依頼をしない。
-- UIを変更したPRは共通UIルール準拠をチェック。保存/判定/公式情報を変えたPRはそれぞれD/B/Eの確認を追加。
-- PR提出はDoneではない。別人レビュー・指摘対応・必要テスト・mainマージを確認して完了。
+- 作業前：`git fetch origin`、`git switch main`、`git pull --ff-only origin main`、担当ブランチに切り替えて`git merge origin/main`。
+- 作業時：Codexに担当Issue・ADRを読ませ、編集前に変更予定を説明させる。型チェック・ビルド・画面確認を行う。
+- PR：PowerShellで差分を確認してCommit/Push。GitHubのWebでPRを作り、Eのレビューを経てマージ。
+- マージ後：`git switch main`、`git pull --ff-only origin main`。次のIssueでは新しいブランチを作る。
+- 競合を無理に解消せずE/関係担当に相談。force pushや既存変更の破棄はしない。
 
 ## 5. UI/UXを統一するルール（必須の原則）
 1. **全画面で同じヘッダー・戻る導線・本文最大幅・主ボタン・カード・フォーム部品を使う**。共通部品が完成するまでは同じ暫定スタイルを使い、後で画面ごとに違う独自CSS体系を残さない。
@@ -114,7 +102,7 @@
 ## 関連文書
 - [A〜D期限入り個別計画](TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)
 - [Git操作ルール](GIT_WORKFLOW_AND_BRANCH_RULES.md)
-- [初心者向け操作ガイド](../BEGINNER_OWNER_WORKFLOWS.md)
+- [PowerShell + Git操作ガイド](../POWERSHELL_GIT_GUIDE.md)
 - [PCセットアップ](../ALL_MEMBERS_PC_SETUP.md)
 - [機能間API](STEP13_CROSS_FEATURE_INTERFACE_CONTRACT_20261119.md)
 - [二入口UXと論理アーキテクチャ](DUAL_ENTRY_UX_SEARCH_ARCHITECTURE_REVIEW_20261121.md)
