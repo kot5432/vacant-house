@@ -1,11 +1,12 @@
 # 開発者向けドキュメントの入口
 
-**A〜Dが開発する際は、最初に [Codex開発スタートガイド](CODEX_START_HERE.md) を開いてください。** この1ページから担当Issue・最初のブランチ・Codexへの指示・PRまで進めます。
+**A〜Dは最初に [自分の担当ページ（A/B/C/D）](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
 
-## まず見る4つ（全員共通）
+## 最初に見るページ
 
 | 目的 | 開くページ |
 |---|---|
+| **自分の担当・今の作業を確認する** | **[A〜Dの担当別ガイド](roles/README.md)** |
 | **Codexで開発を始める** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** ／ [AGENTS.md](../AGENTS.md) |
 | PCの準備・自分の実行結果の報告 | [ALL_MEMBERS_PC_SETUP.md](ALL_MEMBERS_PC_SETUP.md) → [Issue #55](https://github.com/kot5432/vacant-house/issues/55) |
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
