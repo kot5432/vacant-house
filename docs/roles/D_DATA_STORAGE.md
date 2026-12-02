@@ -1,0 +1,62 @@
+# D担当｜共通型・保存・バックアップ
+
+> **2026-12-02版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
+
+## 最初に毎回すること
+1. **下の「今のIssue」と「PRの状態」を確認**。すでに提出したPRがあるなら、同じ機能を作り直さない。
+2. PowerShellで `git branch --show-current` と `git status` を実行。**mainで開発せず、未Commitの変更を勝手に破棄しない**。
+3. Codexには `AGENTS.md`、このページ、担当Issueの**本文と最新コメント**、関係するADRを読ませる。読めない場合は本文を共有。
+4. **まず実装計画だけ**出してもらい、変更ファイル・完了条件を自分で確認してから小さく実装。
+5. `npm run typecheck`、`npm run build`、必要な操作確認を実施。失敗や未実施（`not_run`）は隠さずPRに書く。
+6. 差分確認→Commit・Push→GitHubでPR→**E @kot5432**へレビュー依頼。レビューが必要なPRはEの確認なしにmainへマージしない。
+
+**困ったら：** 担当Issueへ「何をした／何が起きた／どの判断が必要か」を書いてEへ相談。型や共通UIに関係することは他担当にも共有します。
+
+## 自分は何を作る？
+**A〜Dのアプリが共通に使う主催イベントのデータ構造と、保存・読み出し・バックアップ機能**です。最初はデータ型の契約を確定し、次にIndexedDB/Dexie、最後にJSONバックアップへ進みます。
+
+- **今のIssue：[ #40 共通データ型](https://github.com/kot5432/vacant-house/issues/40)**。[PR #70（共通型・Repository契約）](https://github.com/kot5432/vacant-house/pull/70)は**提出済み・レビュー待ち**（2026-12-02確認）。**同じ型を作り直さず、まずレビュー対応**。
+- **次のIssue：[ #41 Dexie保存・U01](https://github.com/kot5432/vacant-house/issues/41)**、その次は[ #42 JSONバックアップ](https://github.com/kot5432/vacant-house/issues/42)。それぞれ**別ブランチ・別PR**。
+- 初回ブランチ：`feature/40-domain-types`。
+
+## #40で確かめること
+1. `EventInput`、`EventRecord`、`ParentTaskProgress`、JSON v1の型が**ADR-029〜032**と一致する。
+2. `input.date`・親タスクの進捗・`needsRecheck`等が仕様どおり。子チェックは存在しない。
+3. Repositoryの**正式契約の10メソッド**と結果型を確認。昔の「9個」という記述より現行契約を優先。
+4. B/Cと型・関数名・引数・返り値を合意。変更が必要なら勝手に変えず、Issue/PRでEへ相談。
+
+**現在のPR #70の範囲**はTypeScript型とRepositoryインターフェースであり、**データの保存・実行時バリデーション・画面は未実装**と申告されています。
+
+## #41で作るもの
+- `IndexedDB`＋`Dexie`でイベント作成・取得・一覧・更新・削除・U01一覧などを実装。
+- revisionを確認して保存するCAS（更新競合の防止）。競合／対象なし／容量不足などを区別。
+- B/Cへ実際のAPIを公開。保存できない場合は成功と返さない。
+
+## #42で作るもの
+- JSON v1のバックアップ書き出し、事前確認（プレビュー）、明示的な復元承認。
+- 上限は**100件・2MiB**。厳密な検証を済ませ、問題があれば全件を変更せず中止。ID衝突時の扱いなど正式仕様を守る。
+
+**まだ作らない**：Bの入力画面、Cの進捗カード操作、Aの公開活動カタログ、クラウド同期・公開デプロイ。
+
+## 他担当とのつながり
+- **B**：U02が出力する`EventInput`と`createEvent`。保存されていないのに成功画面へ進めない。
+- **C**：親進捗と編集時の更新、revision競合の返し方。
+- **E**：正式契約・JSON検証と実装境界のレビュー。実装の前にB/Cへ契約変更を共有。
+
+## PR前に自分で確認
+- [ ] `npm run typecheck`／`npm run build`を実行し結果記録
+- [ ] 型とRepo APIが現行契約に一致。画面のないPRを画面確認済みと書かない
+- [ ] 保存/バリデーション未実装をPRで明記
+- [ ] B/Cの型確認・Eのレビュー指摘に対応する
+
+## Codexに送る担当専用の指示（まず説明だけ）
+```text
+私はD担当です。AGENTS.md、docs/roles/D_DATA_STORAGE.md、Issue #40とPR #70の
+最新レビューコメント、ADR-029〜032、STEP25の型/API契約を確認してください。
+まずPR #70で実装済みの型と未実装の保存処理を整理し、仕様差分を指摘してください。
+現時点で#41/#42や新たな独自型を作り始めないでください。
+編集前に修正対象ファイルとB/Cに及ぶ影響を説明してください。
+まだ編集・Commit・Pushはしないでください。
+```
+
+関連：[ADR-029](../v3/ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)／[ADR-032](../v3/ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)／[型・API契約](../v3/STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)／[JSON・検証ノート](../v3/contracts/VALIDATION_NOTES.md)
