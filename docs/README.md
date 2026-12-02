@@ -35,6 +35,6 @@ Eは [#43 一次資料](https://github.com/kot5432/vacant-house/issues/43)・[#4
 - [共通UI/チーム開発ルール](v3/TEAM_SHARED_DEVELOPMENT_AND_UI_RULES_20261121.md)
 - [GitとPRの詳しいルール](v3/GIT_WORKFLOW_AND_BRANCH_RULES.md)・[CONTRIBUTING](../CONTRIBUTING.md)
 
-**予定**：11/23開発開始、11/29最初の小PR提出（各人の状況で調整）。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別の許可・確認が必要です。
+**開発進行中**：初週11/23〜29の提出目標は過去の計画です。現在の作業・期限は担当Issueと最新PRを確認してください。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別途判断します。
 
 **迷ったら**：Codexにはまず [AGENTS.md](../AGENTS.md) と [CODEX_START_HERE.md](CODEX_START_HERE.md)、**自分のIssue本文と最新コメント**を読ませてください。昔のSTEPを全部読ませないこと。
