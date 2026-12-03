@@ -158,3 +158,34 @@
 
 | [`VALUE_PROPOSITION_V31.md`](VALUE_PROPOSITION_V31.md) | 1 | [`STEP2_VALUE_DIFFERENTIATION.md`](STEP2_VALUE_DIFFERENTIATION.md) |
 | [`WORK_PACKAGE_DEPENDENCIES_AND_START_GUIDES_20261119.md`](WORK_PACKAGE_DEPENDENCIES_AND_START_GUIDES_20261119.md) | 0 | — |
+
+## 統合結果と次の扱い（2026-12-04）
+
+**履歴134件の本文をすべて確認し、先行の現行docs・Issue/PR本文参照調査で未検出だった47件のファイル名を検索**しました。
+
+| 判定 | 件数 | 今回の扱い |
+|---|---:|---|
+| 履歴134件のうち、候補47件のファイル名を本文で言及する参照元 | **37件** | 既存リンク・判断経緯を保持 |
+| 対象47件のうち、別の履歴本文からファイル名を言及される資料 | **39件** | 自動移動・削除しない |
+| 対象47件のうち、今回の履歴本文の直接言及も未検出だった資料 | **8件** | **個別の正式決定記録なので保持** |
+| 候補47件へののべファイル名言及 | **103件** | 同一ファイル中で同じ対象を複数回言及しても1件 |
+| 削除・移動を安全と確定した資料 | **0件** | ファイルのパス・本文は維持 |
+
+### 最後まで直接言及を検出しなかった8件
+
+この8件は**不要という意味ではありません**。以下は文書の内容上の判断です。
+
+| 資料 | 保持する理由 |
+|---|---|
+| [`STEP1_E_REGIONAL_INFO_OWNER_DECISION_20261121.md`](STEP1_E_REGIONAL_INFO_OWNER_DECISION_20261121.md) | **Eが地域一次情報の主担当となる決定と、別人確認を分ける方針**を記録 |
+| [`STEP2_SURVEY_Q11_ADOPTED_Q12_OPTIONS_20261121.md`](STEP2_SURVEY_Q11_ADOPTED_Q12_OPTIONS_20261121.md) | **Q11の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q1_ADOPTED_Q2_OPTIONS_20261121.md`](STEP2_SURVEY_Q1_ADOPTED_Q2_OPTIONS_20261121.md) | **Q1の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q2_ADOPTED_Q3_OPTIONS_20261121.md`](STEP2_SURVEY_Q2_ADOPTED_Q3_OPTIONS_20261121.md) | **Q2の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q4_ADOPTED_Q5_OPTIONS_20261121.md`](STEP2_SURVEY_Q4_ADOPTED_Q5_OPTIONS_20261121.md) | **Q4の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q5_ADOPTED_Q6_OPTIONS_20261121.md`](STEP2_SURVEY_Q5_ADOPTED_Q6_OPTIONS_20261121.md) | **Q5の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q6_ADOPTED_Q7_OPTIONS_20261121.md`](STEP2_SURVEY_Q6_ADOPTED_Q7_OPTIONS_20261121.md) | **Q6の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+| [`STEP2_SURVEY_Q8_ADOPTED_Q9_OPTIONS_20261121.md`](STEP2_SURVEY_Q8_ADOPTED_Q9_OPTIONS_20261121.md) | **Q8の設問採用過程**を記録。統合[Googleフォーム設計](STEP2_GOOGLE_FORM_FINAL_STRUCTURE_AND_BRANCHING_20261121.md)は最新の作成用正本だが、個々の決定理由・当時の比較履歴も保存する |
+
+**結論**：今回の本文参照調査では、候補47件中39件に履歴相互のファイル名言及を検出しました。残る8件も正式採用した判断を保持しており、**根拠喪失・歴史資料からのパス切れを起こさず削除できる資料は今回見つかりませんでした**。GitHubのコメント・review・PR差分、外部URL、コード内参照や意味的な重複をすべて検索し尽くしたという意味ではありません。実際に**資料ファイルは移動・削除していません**。
+
+今後の優先事項は物理的なファイル削減ではなく、[現行開発の入口](../roles/README.md)を保ち、[正本の索引](README.md)を維持することです。
