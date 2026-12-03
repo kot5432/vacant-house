@@ -73,6 +73,37 @@
 
 **整理済み件数**：前回まで33件の履歴資料に個別の現行参照案内を追加。今回、履歴分類の12件を追加して**計45件**。残る89件は「不要」や「削除可能」の意味ではありません。
 
+## 第5回：旧仕様と判断根拠を区別する個別監査（2026-12-04）
+
+今回、履歴134件のうち**次の20件の冒頭・内容**を個別に確認しました。「保持」は最新の指示としての採用ではなく、設計根拠を消さないという意味です。完全一致ファイルの不在は内容の重複がない証拠ではありません。
+
+| 資料 | 監査判定 | 理由と次の対応 |
+|---|---|---|
+| [DECISION_RULES](DECISION_RULES.md) | **旧案：現行として使用禁止** | 障壁→最初の一歩中心の旧モデル。[ADR-003/027/028](README.md)と[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)優先。冒頭警告追加 |
+| [ARCHITECTURE_DATA_V1_PROPOSAL](ARCHITECTURE_DATA_V1_PROPOSAL.md) | **旧案：現行として使用禁止** | 旧4画面・旧フォルダ案。[担当表](../roles/FILE_OWNERSHIP.md)とADR-032優先。冒頭警告追加 |
+| [REQUIREMENTS_V1_DRAFT](REQUIREMENTS_V1_DRAFT.md) | **旧案：現行として使用禁止** | 参加機能追加前の要件草案。[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)優先。冒頭警告追加 |
+| [DESIGN_REVIEW_AND_DECISIONS](DESIGN_REVIEW_AND_DECISIONS.md) | **旧案：現行として使用禁止** | 旧相談文中心UXの設計判断。[現行画面契約](STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)優先。冒頭警告追加 |
+| [DESIGN_DELIVERABLES_ROADMAP](DESIGN_DELIVERABLES_ROADMAP.md) | **旧案：現行として使用禁止** | 技術・実装の旧状況。[現行開発入口](../roles/README.md)優先。冒頭警告追加 |
+| [PREIMPLEMENTATION_UI_SERVICES_AND_ERROR_CONTRACT](PREIMPLEMENTATION_UI_SERVICES_AND_ERROR_CONTRACT.md) | **旧案：現行として使用禁止** | 旧4画面API案。[現行画面/エラー](STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)・ADR-032優先。冒頭警告追加 |
+| [DECISION_AND_AI_LOG](DECISION_AND_AI_LOG.md) | **判断履歴として保持** | 初期のターゲット変更・AI利用判断の記録。採否の証拠を失わない |
+| [FINAL_SOURCE_OF_TRUTH_AND_LEGACY_CONFLICT_AUDIT](FINAL_SOURCE_OF_TRUTH_AND_LEGACY_CONFLICT_AUDIT_20261119.md) | **矛盾監査として保持** | 子チェック・JSON・識別子の旧仕様との衝突根拠。現行ADRを上書きしない |
+| [STATIC_VALIDATION_AUDIT_AND_GAP_REGISTER](STATIC_VALIDATION_AUDIT_AND_GAP_REGISTER_20261119.md) | **監査証拠として保持** | 実行試験ではないことを記録している。未実施テストを合格扱いしない |
+| [PREDEV_MULTI_FACILITY_COMPARISON](PREDEV_MULTI_FACILITY_COMPARISON_20261117.md) | **一次資料比較の履歴として保持** | 4施設の机上比較。個別施設の利用承認・最新確認を保証しない |
+| [PERSONAS_AND_PARTICIPATION_TO_ORGANIZATION_JOURNEY](PERSONAS_AND_PARTICIPATION_TO_ORGANIZATION_JOURNEY_20261121.md) | **設計仮説として保持** | 参加→主催のユーザー像は実利用者の需要検証ではない |
+| [PREIMPLEMENTATION_FIXED_ACCEPTANCE_VECTORS](PREIMPLEMENTATION_FIXED_ACCEPTANCE_VECTORS_20261118.md) | **試験期待値の履歴として保持** | 全件`not_run`の固定ケース。後継[正式受入契約](STEP27_TEAM_TASK_ACCEPTANCE_AND_RELEASE_GATES_20261119.md)と照合前に削除しない |
+| [PREIMPLEMENTATION_INPUT_AND_ID_AUDIT](PREIMPLEMENTATION_INPUT_AND_ID_AUDIT_20261118.md) | **契約策定経緯として保持** | JSON ID・日時・子ID検討。後続ADR-029/031/032が正本 |
+| [PREIMPLEMENTATION_SHARED_DATA_CONTRACT_REVIEW](PREIMPLEMENTATION_SHARED_DATA_CONTRACT_REVIEW.md) | **契約策定経緯として保持** | `checkedItemIds`等の旧設計を含む。ADR-031の採用記録と突合が必要 |
+| [PREIMPLEMENTATION_TECHNICAL_FREEZE_CANDIDATES](PREIMPLEMENTATION_TECHNICAL_FREEZE_CANDIDATES_20261118.md) | **契約策定経緯として保持** | 技術値の候補を記録。採用済みADR-032の値だけを実装する |
+| [ACTION_CHECKLIST_OWNER_DELIVERABLES](ACTION_CHECKLIST_OWNER_DELIVERABLES_20261119.md) | **旧運用の履歴として保持** | 運用タスクと日程は固定のスナップショット。現在は[担当Issue](../roles/README.md)優先 |
+| [HUMAN_ONLY_ACTIONS_AND_FINAL_GATE](HUMAN_ONLY_ACTIONS_AND_FINAL_GATE_20261119.md) | **旧運用の履歴として保持** | 未割当・未承認時代の残件。現在の作業進捗の根拠にしない |
+| [OFFICIAL_SOURCES_REVIEW_CADENCE_PROPOSAL](OFFICIAL_SOURCES_REVIEW_CADENCE_PROPOSAL.md) | **採用前比較として保持** | [ADR-009](ADR_009_OFFICIAL_SOURCE_MONTHLY_RELEASE_REVIEWS.md)と後続の期限・更新ADRが正本 |
+| [ONLINE_SCOPE_OPTIONS_V1](ONLINE_SCOPE_OPTIONS_V1.md) | **採用前比較として保持** | [ADR-002](ADR_002_NO_PHYSICAL_VENUE_SCOPE.md)の採否を説明する履歴 |
+| [PREDEV_NON_SURVEY_ACTIONS](PREDEV_NON_SURVEY_ACTIONS_20261117.md) | **採用前比較として保持** | 旧3〜4人体制・JSON・施設比較の変更経緯。現在の担当と混同しない |
+
+**安全な物理整理の判断**：この20件について、現時点で**無条件の削除可と確定したファイルは0件**。上記6件には現行仕様との衝突を防ぐ警告を追加しました。残り14件は固有の経緯や証拠が含まれるため、リンクやIssue/PR参照の検査を経ずに移動・削除しません。
+
+**個別の現行誘導追加件数**：従来45件＋今回6件＝**51件**。これは履歴134件中51件が「安全に削除可能」という意味ではありません。
+
 ## 残る履歴134件の物理整理に向けた分類
 
 [全240ファイル分類台帳](DOCUMENT_INVENTORY_20261204.md)に記載した「設計履歴・比較案」134件を、**名前と役割に基づく確認の優先度**で分けます。これらは**削除してよいという結論ではありません**。
