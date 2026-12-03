@@ -1,3 +1,6 @@
+> **⚠️ 過去資料の判定（2026-12-04）。現行仕様として実装しないでください。** 技術未決・機能未実装だった時点のロードマップ。注記の後継リンクにも旧草案が含まれる。
+> **代わりに参照**：[担当別7ステップ](../roles/README.md)・[現行スケジュール](TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)・[現行仕様一覧](README.md)。本文は設計上の判断経緯として保持しています。
+
 > **2026-11-15更新：後続の正式決定を優先してください。** 技術は[ADR-001](ADR_001_TECH_STACK_ADOPTED.md)により**React + TypeScript + Vite、IndexedDB + Dexie、Vercel**を正式採用。生成後の進捗、同一ブラウザへの後日保存、複数イベント対応はSTEP4-⑥・⑨・⑫で採用済み。本書の「後日保存未決」「技術未決」「6分類T01-T12」などは**以前の検討時点の記録**です。現在の設計は[要件定義v1草案](REQUIREMENTS_V1_DRAFT.md)、[判定エンジン契約草案](RULE_ENGINE_CONTRACT_V1.md)、[データ](DATA_DESIGN_V1.md)、[アーキテクチャ](ARCHITECTURE_V1.md)、[テスト](TEST_PLAN_V1_DRAFT.md)、[開発・運用計画](DEVELOPMENT_OPERATIONS_PLAN_V1.md)を参照。**P01〜P12の細かい判定ルールや初回下書き保存は未決。実装・テスト・Vercel公開は未実施。**
 
 # 現行プロダクトの境界・設計成果物ロードマップ（2026-11-14）
