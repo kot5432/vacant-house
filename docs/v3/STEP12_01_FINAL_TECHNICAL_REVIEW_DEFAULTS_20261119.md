@@ -1,3 +1,6 @@
+> **⚠️ 履歴監査注記（2026-12-04）**：当時『人のレビュー待ち』だったenum・API・保存契約は後続ADR-032で正式決定済み。未採用候補を流用しない。以下の表で『現行』『未決』『最終』『未作成』とあっても執筆時点の記録です。
+> **実装に使う正本**：[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[現行型・Repository契約](STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)。本文は設計過程の証拠として保存します。
+
 # STEP12-①｜実装前の技術仕様一本化・暫定凍結候補（2026-11-19）
 
 **状態：設計レビュー用の一本化案。ADR-001〜031は正式決定、以下の未採用技術値を自動的にADR化しない。**
