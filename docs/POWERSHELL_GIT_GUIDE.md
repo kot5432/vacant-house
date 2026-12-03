@@ -135,10 +135,10 @@ git switch -c feature/35-activity-detail
 
 ### 2-2. 共通の「最初の指示」をCodexに送る（まだ編集させない）
 
-**最新版の指示は[CODEX_START_HERE.md「Codexへの最初の指示」](CODEX_START_HERE.md#codexへの最初の指示ad共通この1つを使う)に1つだけ置いています。** このページに古い指示文を重複して掲載しません。
+**最新版の指示は[CODEX_START_HERE.md「Codexへの最初の指示」](CODEX_START_HERE.md)に1つだけ置いています。** このページに古い指示文を重複して掲載しません。
 
 1. [A〜Dファイル担当表](roles/FILE_OWNERSHIP.md)から、自分の担当ファイルを確認。
-2. [共通の指示文](CODEX_START_HERE.md#codexへの最初の指示ad共通この1つを使う)をコピーし、担当A/B/C/DとIssue #XXを置き換えてCodexに送る。
+2. [共通の指示文](CODEX_START_HERE.md)をコピーし、担当A/B/C/DとIssue #XXを置き換えてCodexに送る。
 3. Codexの回答を確認し、**計画だけ**出た段階で止める。編集開始は本人が確認してから。
 
 **すでにPR提出済みのB（#71）・D（#70）は最新PRとコメントを確認してから修正**。状態は毎回GitHubで再確認してください。Issueにアクセスできなければ、そのことを伝え、Issue本文とコメントをCodexへ共有してください。
