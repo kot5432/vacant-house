@@ -19,6 +19,9 @@
 **困ったら：** 担当Issueへ「何をした／何が起きた／どの判断が必要か」を書いてEへ相談。型や共通UIに関係することは他担当にも共有します。
 
 ## 自分は何を作る？
+
+**現在のファイル**：PR #70に `src/domain/types.ts` と `src/domain/repository.ts` が存在（**mainには未統合**）。まずレビュー対応。次の#41で `src/storage/organizerDb.ts` 等を作る案。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
+
 **A〜Dのアプリが共通に使う主催イベントのデータ構造と、保存・読み出し・バックアップ機能**です。最初はデータ型の契約を確定し、次にIndexedDB/Dexie、最後にJSONバックアップへ進みます。
 
 - **今のIssue：[ #40 共通データ型](https://github.com/kot5432/vacant-house/issues/40)**。[PR #70（共通型・Repository契約）](https://github.com/kot5432/vacant-house/pull/70)は**提出済み・レビュー待ち**（2026-12-02確認）。**同じ型を作り直さず、まずレビュー対応**。
