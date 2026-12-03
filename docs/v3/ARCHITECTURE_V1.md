@@ -1,3 +1,8 @@
+> **⚠️ 設計履歴・現行の実装指示ではありません（2026-12-04整理）。** この文書は「旧アーキテクチャ草案」です。本文にある「現行」「MVP」「未実装」「まだ作成していない」などは**執筆時点の表現**であり、現在の状態を保証しません。
+> **今使う資料**：[現行のA〜D担当ファイル表](../roles/FILE_OWNERSHIP.md)、[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[画面・APIの接続契約](STEP13_CROSS_FEATURE_INTERFACE_CONTRACT_20261119.md)。
+> **注意**：古い `features/events` / `features/plan` などの配置案を、現在の作成済みファイルや実装先として扱わない。参加側D00〜D02が増えた現行構成とは範囲が違う。
+> この注意書きは過去の文章を削除・改変するものではありません。経緯として保存します。
+
 # アーキテクチャ設計書 v1｜採用技術に基づく構成（2026-11-15）
 
 > **React + TypeScript + Vite、IndexedDB + Dexie、Vercelは正式採用。** ルーティング、テスト補助、デザイントークン等は推奨・未決。設計文書のみで、コード／CI／デプロイは作成していない。
