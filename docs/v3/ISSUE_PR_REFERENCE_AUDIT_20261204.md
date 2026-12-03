@@ -258,3 +258,22 @@
 | [invalid-recheck-without-reason.json](contracts/fixtures/invalid-recheck-without-reason.json) | 0 | — |
 | [valid-one-event.json](contracts/fixtures/valid-one-event.json) | 0 | — |
 | [valid-parent-recheck.json](contracts/fixtures/valid-parent-recheck.json) | 0 | — |
+
+## 追加監査：入口・調査根拠の実文書から履歴への参照（入口・根拠第1群・1〜12件目）
+
+分類「入口・運用」19件と「調査・応募・根拠」29件の計48件から、**索引として全ファイルを列挙するHISTORY_INDEX・DOCUMENT_INVENTORY・ISSUE_PR_REFERENCE_AUDITの3件を除外**し、残る45件を本文のファイル名一致で調査します。索引内の全履歴リンクは実装上の依存関係ではないため、この調査の参照数に含めません。
+
+| 現行の入口・根拠資料 | 履歴へのファイル名言及数 | 言及された歴史資料 |
+|---|---:|---|
+| [ALL_MEMBERS_PC_SETUP.md](../ALL_MEMBERS_PC_SETUP.md) | 0 | — |
+| [CODEX_START_HERE.md](../CODEX_START_HERE.md) | 0 | — |
+| [FILE_OWNERSHIP.md](../roles/FILE_OWNERSHIP.md) | 0 | — |
+| [DEVELOPMENT_READINESS_20261121.md](../DEVELOPMENT_READINESS_20261121.md) | 0 | — |
+| [DOCUMENT_POLICY.md](../DOCUMENT_POLICY.md) | 0 | — |
+| [POWERSHELL_GIT_GUIDE.md](../POWERSHELL_GIT_GUIDE.md) | 0 | — |
+| [README.md](../README.md) | 0 | — |
+| [A_PARTICIPATION.md](../roles/A_PARTICIPATION.md) | 0 | — |
+| [B_ORGANIZER_INPUT.md](../roles/B_ORGANIZER_INPUT.md) | 0 | — |
+| [C_PROGRESS_EDIT.md](../roles/C_PROGRESS_EDIT.md) | 0 | — |
+| [D_DATA_STORAGE.md](../roles/D_DATA_STORAGE.md) | 0 | — |
+| [README.md](../roles/README.md) | 0 | — |
