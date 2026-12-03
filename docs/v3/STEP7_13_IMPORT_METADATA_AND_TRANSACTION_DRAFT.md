@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** 復元時の由来・日時・版の技術候補。固定値は後続ADRが正本。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-018](ADR_018_RESTORED_EVENT_REVISION_AND_PROVENANCE.md)、[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP7-⑬｜JSON復元の保存メタデータ・トランザクション・版の設計細則（草案）
 
 作成：2026-11-15。**正式採用済みの前提**：[ADR-015](ADR_015_JSON_BACKUP_EXPORT_IMPORT.md) JSON書出し・復元両方、[ADR-016](ADR_016_IMPORT_COLLISION_AS_COPY.md) 衝突時の別IDコピー・既存不変・全件原子的追加。以下のデータ型・初期番号・時間の厳密値は実装前の技術設計案。現行イベント開催準備支援Webアプリのみ。旧空き家データ移行なし。コード／テスト実行／デプロイなし。

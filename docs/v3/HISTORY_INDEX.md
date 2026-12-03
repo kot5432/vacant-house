@@ -43,6 +43,22 @@
 
 **整理の進捗**：前回8件＋今回12件＝**合計20件の履歴資料**に個別の警告と後継資料案内を付けました。残る履歴資料の内容重複・現行資料からの参照・Issue/PRからのパス参照は一律に確定しておらず、**ファイル移動・削除が安全であるという判断はまだしていません。**
 
+## 第3回：STEP6〜STEP8の旧案と正式決定の対応（2026-12-04）
+
+**STEP6〜STEP8の資料は、採用前の選択肢・設計レビューを含む履歴です。** 当時の「未決」「A/B/C案」「現行」より、**正式ADRと現在の機能契約**を優先してください。
+
+| 旧資料の範囲 | 現在参照する決定・契約 | 注意点 |
+|---|---|---|
+| `STEP6_03〜06` 入力・検証・人数・メモ | [ADR-005](ADR_005_CLEAR_INAPPLICABLE_FACILITY_INPUT.md)、[ADR-006](ADR_006_ALLOW_PAST_SCHEDULE.md)、[ADR-007](ADR_007_ATTENDEE_COUNT_WARNING.md)、[ADR-008](ADR_008_OPTIONAL_TEXT_LIMITS.md) | 旧文書の選択肢や未決表記は採用前 |
+| `STEP6_07` と `STEP7_01〜05` 公式情報・更新 | [ADR-009](ADR_009_OFFICIAL_SOURCE_MONTHLY_RELEASE_REVIEWS.md)〜[ADR-013](ADR_013_MANUAL_REFRESH_ON_AUTO_VERSION_DETECTION.md) | 月末超過・静的カタログ・手動更新などの既決方針を優先 |
+| `STEP7_06〜08` 旧タブ・ブラウザー | [ADR-014](ADR_014_MAJOR_DESKTOP_MOBILE_BROWSER_SUPPORT.md)、[保存状態遷移](STEP26_SAVE_EDIT_RECHECK_STATE_TRANSITIONS_20261119.md) | テスト計画はテスト実行結果ではない |
+| `STEP7_09〜18` JSONバックアップ | [ADR-015](ADR_015_JSON_BACKUP_EXPORT_IMPORT.md)〜[ADR-022](ADR_022_BACKUP_KNOWN_VERSION_COMPATIBILITY.md)、[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md) | 仮のformatIdや型、未決の版番号は採用しない |
+| `STEP7_19〜21` 日時・バイト上限 | [ADR-023](ADR_023_BACKUP_TIMESTAMP_STRICT_WITH_FUTURE_WARNING.md)〜[ADR-025](ADR_025_LEGACY_OVERSIZED_RECORD_READ_ONLY_UNTIL_FIXED.md) | 旧比較表でなく正式決定を優先 |
+| `STEP8_01〜08` 進捗・優先順位・理由 | [ADR-026](ADR_026_U03_PROGRESS_CAS_INDEPENDENT_OF_INVALID_INPUT.md)〜[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)、[ADR-003](ADR_003_PRIORITY_RULES_ADOPTED.md) | P08の施設条件によるP1自動昇格は禁止 |
+| `STEP8_11〜22` UI/JSON/技術統合・受入 | [ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)〜[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[画面契約](STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)、[受入契約](STEP27_TEAM_TASK_ACCEPTANCE_AND_RELEASE_GATES_20261119.md) | 草案の後継契約にない実装詳細を自動採用しない |
+
+今回、既存の決定後注記が足りなかった**13資料**（STEP7の技術草案4件とSTEP8の検討・画面・受入9件）に冒頭警告と正本へのリンクを追加しました。これで以前の20件と合わせて**計33件**に個別の現行案内を整備しています。注記済み資料が33件であり、残る101件が無確認・不要・削除可能という意味ではありません。
+
 ## 残る履歴134件の物理整理に向けた分類
 
 [全240ファイル分類台帳](DOCUMENT_INVENTORY_20261204.md)に記載した「設計履歴・比較案」134件を、**名前と役割に基づく確認の優先度**で分けます。これらは**削除してよいという結論ではありません**。

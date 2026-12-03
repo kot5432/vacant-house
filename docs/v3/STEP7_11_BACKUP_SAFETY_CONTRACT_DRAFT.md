@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** バックアップ技術草案。ID衝突の未決記述は後続ADRで決定済み。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-016](ADR_016_IMPORT_COLLISION_AS_COPY.md)、[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[JSON検証契約](contracts/VALIDATION_NOTES.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP7-⑪｜JSONバックアップの技術・安全境界レビュー
 
 作成：2026-11-15。**仕様草案・実装前**。MVPにローカルJSONエクスポート＋インポートを含める判断は[ADR-015](ADR_015_JSON_BACKUP_EXPORT_IMPORT.md)で正式採用。ID衝突時の具体的な挙動は[STEP7-⑩](STEP7_10_BACKUP_IMPORT_CONFLICT_OPTIONS.md)でユーザー承認待ち。旧空き家関連のスキーマ・データは一切引き継がない。
