@@ -1,5 +1,8 @@
 # 🔰 A〜D・Codex開発のスタート地点
 
+**どのファイルを作成・編集する？**：[A〜Dファイル担当表](roles/FILE_OWNERSHIP.md)（既存PR内のファイルと新規作成候補を区別）。
+
+
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
