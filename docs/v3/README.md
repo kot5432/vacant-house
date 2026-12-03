@@ -40,7 +40,7 @@
 - [競合する旧仕様の監査](FINAL_SOURCE_OF_TRUTH_AND_LEGACY_CONFLICT_AUDIT_20261119.md)
 
 ## 古い資料をどう扱う？
-- **[履歴資料の分類・危険な旧8資料と後継先](HISTORY_INDEX.md)** を別ページにまとめました。普段の開発中は開かなくてよい資料と、現在の代わりに読む正本が分かります。
+- **[履歴資料の分類・個別監査結果と後継先](HISTORY_INDEX.md)** を別ページにまとめました。普段の開発中は開かなくてよい資料と、現在の代わりに読む正本が分かります。
 - 本ディレクトリの `PREDEV_*`、`PREIMPLEMENTATION_*`、`STEP2_SURVEY_Q*_OPTIONS*`、`FOUR_PERSON_*` や `STEP6〜STEP12` の採用前の選択肢ファイルは**設計履歴です**。通常の実装時に全件を読む必要はなく、正式決定を上書きしません。
 - [以前の長いREADMEの履歴](README_HISTORY_20261121.md)を保持。過去の課題整理・提案・不採用案は歴史的背景として参照。
 - 現行・履歴の区分と安全な整理基準は [DOCUMENT_POLICY](../DOCUMENT_POLICY.md)。
