@@ -13,8 +13,8 @@
 2. PowerShellで `git branch --show-current` と `git status` を実行。**mainで開発せず、未Commitの変更を勝手に破棄しない**。
 3. Codexには `AGENTS.md`、このページ、担当Issueの**本文と最新コメント**、関係するADRを読ませる。読めない場合は本文を共有。
 4. **まず実装計画だけ**出してもらい、変更ファイル・完了条件を自分で確認してから小さく実装。
-5. `npm run typecheck`、`npm run build`、必要な操作確認を実施。失敗や未実施（`not_run`）は隠さずPRに書く。
-6. 差分確認→Commit・Push→GitHubでPR→**E @kot5432**へレビュー依頼。レビューが必要なPRはEの確認なしにmainへマージしない。
+5. **実装後は必ずCodexにコードレビューを依頼**し、重大な指摘を修正する。次に自分で`npm run typecheck`、`npm run build`、可能な場合は`npm run dev`で画面を確認する。失敗・未実施（`not_run`）・画面未接続（`not_connected`）はPRに書く。
+6. Codexレビューと自分の確認が終わったら、差分確認→Commit・Push→GitHubでPR→**E @kot5432**へレビュー依頼。レビューが必要なPRはEの確認なしにmainへマージしない。
 
 **困ったら：** 担当Issueへ「何をした／何が起きた／どの判断が必要か」を書いてEへ相談。型や共通UIに関係することは他担当にも共有します。
 
@@ -52,7 +52,22 @@
 - **C**：親進捗と編集時の更新、revision競合の返し方。
 - **E**：正式契約・JSON検証と実装境界のレビュー。実装の前にB/Cへ契約変更を共有。
 
+## 実装後からPRまで（初心者向け）
+
+**作り終わったら、次の順番です。Codexの「大丈夫」という回答だけではPRを出しません。**
+
+1. **Codexにコードレビューを依頼**：[共通の実装後レビュー指示](../CODEX_START_HERE.md)をコピー。担当Issueと設計どおりか、バグや不要な変更を確認。
+2. **問題を修正して再確認**：重大な指摘を放置しない。意味が分からなければEへ相談。
+3. **自分でコマンドを実行**：PowerShellで`npm run typecheck` → `npm run build`。画面がアプリに接続されている場合は`npm run dev`でブラウザーを開いて操作する。
+4. **確認結果をメモ**：成功・失敗・未実施を区別する。画面未接続は`not_connected`、その画面の操作テストは`not_run`。E管理の`src/App.tsx`を勝手に編集しない。
+5. **差分を見てPRを出す**：`git status`・`git diff`・新規ファイルを確認し、実際のレビュー結果とテスト結果をPRに書く。
+
+**Dの確認例**：型とRepositoryの10メソッドがADRと一致するか。型だけのPR #70では実画面テストは不要だが、typecheck/buildや型のレビュー結果は記録。
+
+詳しい順番とコピー用指示は[Codex共通ガイド](../CODEX_START_HERE.md)の「Codexへの実装後レビュー用の指示」、PowerShellの操作は[手順2-5以降](../POWERSHELL_GIT_GUIDE.md)を参照してください。
+
 ## PR前に自分で確認
+- [ ] **Codexの実装後コードレビューを行い、重大な問題を直した（問題や保留事項があればPRに記載）**
 - [ ] `npm run typecheck`／`npm run build`を実行し結果記録
 - [ ] 型とRepo APIが現行契約に一致。画面のないPRを画面確認済みと書かない
 - [ ] 保存/バリデーション未実装をPRで明記

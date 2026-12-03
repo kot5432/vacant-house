@@ -8,9 +8,9 @@
 
 **まず [A〜Dの担当別ガイド](roles/README.md) から自分の担当ページを開き、今やることを確認してください。** その後、このページをCodexにも読ませてください。 現行MVPは「参加する／企画する」の**1つのWebアプリ**です。旧空き家アプリではありません。
 
-## まずはこの5段階（PowerShell + Git）
+## 開発の6段階（PowerShell + Git + Codex）
 
-**PowerShellでGit操作 → Codexで実装 → GitHubのWeb画面でPR → Eが確認・マージ → PowerShellでPull。**
+**PowerShellでGit操作 → Codexに計画してもらう → 小さく実装 → Codexにコードレビューしてもらう → 自分でテスト・画面確認 → PR → Eがレビュー・マージ → Pull。**
 
 **Fetch・Pull・Mergeの違い、作業途中の変更を守る方法、具体的なコマンド・衝突時の対処は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md#はじめにfetchpullmergeの違い) を最初に確認してください。** 初回のPC確認・Pullが済んでいる場合は再設定は不要です。
 
@@ -31,17 +31,60 @@
 - **画面がApp.tsxに未接続なら**、型チェック／ビルドの成功と画面操作テストを区別する。実画面操作ができない場合は`not_run`とし、Eへ接続相談。
 - **CodexにCommit/Push/PR/デプロイを先回りさせない。** Git操作は次の段階で本人が行う。
 
-### 3. Commit・Push・PR作成
+### 3. Codexレビューと自分の確認（PR前に必ず）
+
+**実装したら、すぐPRではありません。** 次の2つを両方行います。
+
+1. **Codexによるコードレビュー**：下の「実装後レビュー用の指示」を送信して、Issueの条件・変更ファイル・バグ・他担当との衝突・テスト不足を確認します。**重大な問題があれば修正し、もう一度レビュー**します。
+2. **本人による確認**：PowerShellで `npm run typecheck` → `npm run build` を実行。画面が接続されている担当は `npm run dev` でブラウザーを開き、実際に操作します。**自分が実際に試した内容**をメモします。
+
+**画面がまだアプリに接続されていない場合**：`npm run dev` でその画面が見えなくても、勝手に `src/App.tsx` を編集しないでください。Eに接続を相談し、`not_connected`（未接続）、画面テストは`not_run`（未実施）と記載。**Dの型/APIだけの変更では画面操作テストは不要**ですが、仕様・型・テストの確認をしてください。
+
+#### Codexへの実装後レビュー用の指示（A〜D共通・コピペ可）
+
+```text
+今回の担当Issueの実装を終えたので、PR前のコードレビューをお願いします。
+AGENTS.md、docs/roles/FILE_OWNERSHIP.md、自分の担当ガイド、
+担当Issueの受入条件と採用済みADRを基準に、
+git diffと新規作成したファイル（git statusで確認）を調べてください。
+
+次の7点を確認してください。
+1. Issueの仕様・受入条件を満たしているか
+2. バグ・例外時の問題・入力データの扱いに問題がないか
+3. 他担当・E管理の共有ファイルを勝手に変更していないか
+4. 既存の機能や型を重複して作っていないか
+5. mock・保存未接続・画面未接続を完成扱いしていないか
+6. 追加・不足しているテストがないか
+7. 意図しない変更や秘密情報が含まれていないか
+
+問題があれば、重要度（重大／軽微）、ファイル名、原因、
+直し方をわかりやすく教えてください。
+問題が見つからなくても「コードレビューで見つからなかった」と報告し、
+動作が保証されたとは言わないでください。
+
+まだコードの修正・Commit・Push・PR作成はしないでください。
+私が確認した後に修正を指示します。
+```
+
+#### 自分の確認が終わったら
+
+- [ ] Codexレビューの重大な指摘を解消した（不明ならEに相談）
+- [ ] `npm run typecheck`と`npm run build`の実際の結果を確認
+- [ ] 画面接続済みなら`npm run dev`で実際に操作（未接続なら`not_connected`と`not_run`）
+- [ ] `git status`と差分、新規ファイルを自分で確認
+- [ ] やったテスト・やっていないテスト・残課題をPRに正直に記載
+
+### 4. Commit・Push・PR作成
 - PowerShellで `git branch --show-current` と `git diff` を確認。**mainなら停止**。
 - 意図したファイルのみ `git add <ファイル名>` → `git diff --cached` → `git commit -m "feat: ..."` → `git push -u origin HEAD`。
 - [GitHubのPull requests](https://github.com/kot5432/vacant-house/pulls)から**base: main / compare: 自分のブランチ**でPRを作り、Issue・変更内容・実行結果と`not_run`を書いてEにレビュー依頼。
 
-### 4. Eがレビューし、mainへマージ
+### 5. Eがレビューし、mainへマージ
 - EがFiles changed・仕様・型チェック・操作結果・共有ファイルへの影響を確認する。
 - 修正依頼があれば**同じブランチで修正 → Commit → Push**。同じPRへ自動反映される。**作成者は勝手にmainへマージしない**。
 - Eが確認後にmainへマージして担当に連絡。
 
-### 5. Pullして次のIssueへ
+### 6. Pullして次のIssueへ
 - A〜DはPowerShellで `git switch main` → `git pull --ff-only origin main`。
 - **次のIssueは最新mainから新しいブランチを作成**する。マージ済みブランチは使い回さない。
 - 並行作業中の別ブランチがあれば、`git fetch origin` のあとそのブランチへ切替えて `git merge origin/main`。詳細は[操作ガイド](POWERSHELL_GIT_GUIDE.md)参照。
@@ -123,6 +166,7 @@
 - PowerShellでの操作は[PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md)を参照。
 
 ## PR前の確認
+- **[Codexの実装後レビュー](#codexへの実装後レビュー用の指示ad共通コピペ可)を実施**し、重大な指摘を確認・修正したか。
 - Issueの受入条件を満たしたか。担当外のファイル変更や無断追加依存はないか。
 - `npm run typecheck`、`npm run build`、必要な画面確認を**自分のPCで可能な範囲で実施**。未実行は`not_run`と理由を書く。
 - 本物のデータ保存とmock、実在・掲載承認済み活動と例示を区別する。
