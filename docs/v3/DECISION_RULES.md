@@ -1,3 +1,6 @@
+> **⚠️ 過去資料の判定（2026-12-04）。現行仕様として実装しないでください。** 旧v3.1の障壁から確認事項を選ぶルール。現在のP01〜P12優先度モデルと画面範囲の正本ではない。
+> **代わりに参照**：[ADR-003](ADR_003_PRIORITY_RULES_ADOPTED.md)・[ADR-027](ADR_027_P08_P2_NO_FACILITY_AUTO_ESCALATION.md)・[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)・[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)。本文は設計上の判断経緯として保持しています。
+
 # 現行判断ルール v3.1 — 障壁から最初の事前確認へ
 更新：2026-11-12／**コードなし・実行テストなし**。旧v3.0のルールはGit履歴で参照。v1所有者向けA/B診断・v2の施設適合判断は使用しない。
 
