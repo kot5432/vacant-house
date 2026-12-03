@@ -211,6 +211,12 @@
 - **親タスクP01〜P12だけ**：[ADR-031](ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md)。旧子チェック案は採用しない。
 - **保存型・JSON契約**：[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)・[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)。
 
+## Issue/PRからの実際の参照状況（2026-12-04）
+
+[履歴134件のGitHub Issue/PR本文参照監査](ISSUE_PR_REFERENCE_AUDIT_20261204.md)では、**1件がOPEN Issue本文、43件がCLOSED IssueまたはPR本文から参照され、90件は今回の本文検索では未検出**でした。特に旧[WORK_PACKAGE](WORK_PACKAGE_DEPENDENCIES_AND_START_GUIDES_20261119.md)は現在OPENの#34〜#45で参照されており、**パスを変更しません**。
+
+**90件は削除候補として確定した件数ではありません。** docs内リンク、Issue/PRコメント、差分、外部資料、判断根拠の固有性は別途確認が必要です。通常の開発担当はこの監査ファイルを読む必要はありません。
+
 ## 削除・整理するときの方針
 
 歴史資料を整理する際は、**現行のADR・型契約・検証fixture・出典台帳からの参照だけでなく、docsの他の資料やGitHub Issue・PRの参照も確認し、リンクを更新・検証してから削除を検討**します。資料名だけで不要と判断しません。削除されたファイルはGit履歴から復元可能です。
