@@ -19,6 +19,9 @@
 **困ったら：** 担当Issueへ「何をした／何が起きた／どの判断が必要か」を書いてEへ相談。型や共通UIに関係することは他担当にも共有します。
 
 ## 自分は何を作る？
+
+**最初に作る予定のファイル**：`src/features/participation/ParticipationEntry.tsx`（二入口）と `src/features/participation/ActivityList.tsx`（一覧/0件）。どちらも**提案パス・mainには未作成**。`src/App.tsx`の接続はEへ依頼。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
+
 **「イベントに参加したい人」が、アプリの入口から地域活動を探し、正しい公式情報へ進める画面**です。主催者の入力・保存機能は担当しません。
 
 - **今のIssue：[ #34 D00・D01](https://github.com/kot5432/vacant-house/issues/34)**。最初の小PRは「参加する／企画する」の2入口と、公開承認された活動が**0件でも使える一覧**。
