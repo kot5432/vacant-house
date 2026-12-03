@@ -1,6 +1,6 @@
 # Git・GitHubチーム開発ルール（5人用）
 
-> **2026-12-02 現行運用**：A〜DがCodexで実装し、**PowerShell + Git**でCommit/Push、PRをEがレビュー・mainへマージ、全員がPowerShellでPullします。操作は[PowerShellガイド](docs/POWERSHELL_GIT_GUIDE.md)、着手入口は[Codexスタート](docs/CODEX_START_HERE.md)を参照。
+> **2026-12-04 現行運用**：A〜Dは[初心者向けの7ステップ](docs/roles/README.md)から開始。**Codexで計画→実装→Codexコードレビュー→本人がtypecheck/build・可能なら画面操作→PowerShellでCommit/Push→EにPRレビュー依頼→mainへ統合→Pull**。操作は[PowerShellガイド](docs/POWERSHELL_GIT_GUIDE.md)、コピペ指示は[Codexスタート](docs/CODEX_START_HERE.md)を参照。
 >
 > 詳しい操作とトラブル対応は [docs/v3/GIT_WORKFLOW_AND_BRANCH_RULES.md](docs/v3/GIT_WORKFLOW_AND_BRANCH_RULES.md) を参照。
 
@@ -17,7 +17,7 @@
 2. **1 Issue ≒ 1短命ブランチ ≒ 1PR**。別々の課題を1PRへ詰めない。巨大Issueは分割してから着手。
 3. ブランチは常に最新の`main`から作る。個人の長期固定ブランチ（`alice-dev`、`feature/participation`を使い回す等）は避ける。
 4. **機能単位で意味のあるコミット**：作業の節目で複数回。コミット前に`git status`で変更内容を確認する。PR上のコミットで何が変わったか追えるようにする。
-5. **PRを出す前に本人が内容・差分・動作範囲を確認**。テストを実行していないなら「未実施」と記載。Eが主レビュー、データ/保存はC↔D、判定と保存の整合はB↔C/Dもレビューする。
+5. **PR前にはCodexで実装後レビューを行い、重大な指摘を修正。その後、本人が内容・差分・動作範囲を確認**。`npm run typecheck`・`npm run build`を本人が確認し、接続済み画面は`npm run dev`で操作。画面未接続は`not_connected`、操作未実施は`not_run`。テストを実行していないなら「未実施」と記載。Eが主レビュー、データ/保存はC↔D、判定と保存の整合はB↔C/Dもレビューする。
 6. Eは最終品質の確認者で、**不具合修正は原則その機能の担当者**。PR作成者は自分のPRを単独承認・マージしない。全員で合意した例外はIssueに理由記録。
 7. Eまたは関連担当の承認と必要な確認が済むまで`main`へマージしない。マージ後は元ブランチを削除。保護対象`main`は削除しない。
 8. コンフリクトはブランチ担当者が他担当に内容を確認しながら解決。自分に分からない差分を一括で「自分側を採用」にしない。
@@ -65,10 +65,16 @@ Closes #（番号） / 関連するIssue（番号）
 ## 変更した画面・データ・仕様
 -
 
+## Codexの実装後レビュー
+- レビューで確認したこと：
+- 重大な指摘・修正結果：
+- 残った問題・Eへの相談：
+
 ## 確認したこと（実際に実行したものだけ）
-- [ ] 操作を確認
-- [ ] 必要なテストを実行
-- [ ] 他画面・既存保存への影響を確認
+- typecheck：成功／失敗／not_run
+- build：成功／失敗／not_run
+- dev/画面操作：成功／失敗／not_connected・not_run／画面なしの変更
+- 他画面・既存保存への影響：
 実行していなければ「未実施」と書く。
 
 ## 未完了・注意点
