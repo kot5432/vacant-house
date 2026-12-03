@@ -11,6 +11,8 @@
 - **[12月7日開始のスケジュール](TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)**：いつ作るか
 - **[PowerShell + Codexガイド](../POWERSHELL_GIT_GUIDE.md)**：どう開発するか
 
+**履歴への誤誘導防止**：[履歴索引](HISTORY_INDEX.md)に現行仕様と混同しやすい旧8資料の後継先を列挙し、各文書の冒頭に警告を追加しました。**この分類は削除可能性の確定ではありません。**
+
 **追加の参照監査**：2026-12-04にdocs全240件の相対Markdownリンク計1,964件を確認し、参照先ファイルの欠落0件。ルート旧構想`PROJECT_CONCEPT.md`の削除済み旧docsへの35リンクはクリックできない旧パスの記録に修正。blob SHAの完全一致重複なし。詳細と今後の保守手順は[DOCUMENT_POLICY](../DOCUMENT_POLICY.md)を参照。見出しアンカーと外部URL、GitHub Issue/PR本文からのリンクは未検証です。
 
 ## 分類の意味
