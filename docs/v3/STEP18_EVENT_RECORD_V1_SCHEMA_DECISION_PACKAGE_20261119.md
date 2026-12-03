@@ -1,3 +1,6 @@
+> **⚠️ 履歴監査注記（2026-12-04）**：JSON Schema・型の決定前候補。機械可読契約は後続のSchemaを参照する。以下の表で『現行』『未決』『最終』『未作成』とあっても執筆時点の記録です。
+> **実装に使う正本**：[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[実際のJSON Schema](contracts/backup-v1.schema.json)。本文は設計過程の証拠として保存します。
+
 # STEP18｜EventRecord v1・JSONバックアップ仕様の決定パッケージ
 
 2026-11-19。**仕様候補のレビュー用。未承認の具体的リテラルを正式決定に変えない。** 既決はADR-029/030/031とSTEP11-①・STEP12-①。コード・実行テストなし。
