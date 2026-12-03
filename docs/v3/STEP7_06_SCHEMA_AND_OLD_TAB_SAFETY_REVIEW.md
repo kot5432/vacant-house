@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** 旧版タブとスキーマ移行の提案。未試験の技術細部を実装済みとしない。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-013](ADR_013_MANUAL_REFRESH_ON_AUTO_VERSION_DETECTION.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[保存状態遷移](STEP26_SAVE_EDIT_RECHECK_STATE_TRANSITIONS_20261119.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP7-⑥｜旧版タブ・IndexedDBスキーマ移行の安全契約（実装前レビュー）
 
 作成日：2026-11-15。**提案・未承認の技術詳細**。ADR-001のDexie/IndexedDB、ADR-004の明示的再確認解除、ADR-005の施設値クリア、ADR-012の公式出典同梱、ADR-013の新版検知／手動リロードは正式採用済み。現行地域イベント主催者支援のみ。旧空き家モデルなし。実装・テストは未実施。
