@@ -127,6 +127,29 @@
 
 **削除・移動可と確定したものは0件**。Issue/PRに記載されたパスや個々の設計判断の根拠を失わないため、物理的な変更はしていません。個別の現行参照案内は既存51件＋今回5件＝**56件**です。
 
+## 第7回：初期STEP1〜6の資料14件を個別監査（2026-12-04）
+
+初期のターゲット・中心価値・画面・検証・応募計画の14件を確認しました。**6件は旧案のまま実装すると現行ADRと衝突するため、冒頭に警告と後継資料へのリンクを追加**しました。**8件は決定・比較の経緯として保持**し、本文の検討結果は現在の仕様を上書きしません。
+
+| 資料 | 扱い | 理由 |
+|---|---|---|
+| [STEP1_E_REGIONAL_INFO_OWNER_DECISION_20261121](STEP1_E_REGIONAL_INFO_OWNER_DECISION_20261121.md) | **正式なE地域情報責任の決定として保持** | 掲載候補は別人レビュー必須。文書内の当時のIssue割当は最新状態を確認 |
+| [STEP1_PROBLEM_TARGET](STEP1_PROBLEM_TARGET.md) | **課題・ターゲットの最初の決定として保持** | 中心価値の原点。参加側追加はADR-030 |
+| [STEP2_VALUE_DIFFERENTIATION](STEP2_VALUE_DIFFERENTIATION.md) | **中心価値の決定として保持** | 準備全体像と優先順位。実際の需要実証ではない |
+| [STEP3_MVP_BOUNDARY](STEP3_MVP_BOUNDARY.md) | **旧MVP境界：現行仕様として使用禁止** | 当時の検討中の範囲。ADR-030へ誘導済み |
+| [STEP4_11_MVP_REQUIREMENTS_DRAFT](STEP4_11_MVP_REQUIREMENTS_DRAFT.md) | **旧要件草案：現行仕様として使用禁止** | 技術未決時代の資料。ADR-001/015/030へ誘導済み |
+| [STEP4_12_MVP_REQUIREMENTS_V01](STEP4_12_MVP_REQUIREMENTS_V01.md) | **旧要件初版：現行仕様として使用禁止** | 当時JSONをMVP外としたがADR-015で採用。警告追加 |
+| [STEP4_INPUT_OUTPUT_EVIDENCE](STEP4_INPUT_OUTPUT_EVIDENCE.md) | **優先度設計の経緯として保持** | 未承認の詳細判定を含む。ADR-003/027/028優先 |
+| [STEP4_RULE_REVIEW_V12](STEP4_RULE_REVIEW_V12.md) | **判定仕様レビューとして保持** | P01〜P12の古い候補。ADR-003/027/028が正式 |
+| [STEP5_05_UI_DECISIONS](STEP5_05_UI_DECISIONS.md) | **UI細則の比較・経緯として保持** | 複数タスク開閉など未承認の提案。現行画面契約を優先 |
+| [STEP5_SCREEN_DESIGN_V01](STEP5_SCREEN_DESIGN_V01.md) | **旧画面設計：現行仕様として使用禁止** | 参加側追加前の画面正本。現行7画面のSTEP14へ誘導済み |
+| [STEP5_USER_EXPERIENCE](STEP5_USER_EXPERIENCE.md) | **旧UXの不採用経緯として保持** | 既存の注意で旧画面と明記済み |
+| [STEP6_01_PROGRESS_RECHECK_SPEC](STEP6_01_PROGRESS_RECHECK_SPEC.md) | **進捗・再確認の設計経緯として保持** | 子チェック案が混ざる。親のみADR-031優先 |
+| [STEP6_02_VALIDATION_CONTRACT](STEP6_02_VALIDATION_CONTRACT.md) | **旧検証契約：現行仕様として使用禁止** | scheduleとinput.dateの混同に注意。ADR-029/032を優先 |
+| [STEP6_CONTEST_READINESS](STEP6_CONTEST_READINESS.md) | **旧応募・デモ構想：現行仕様として使用禁止** | 旧相談文中心。最新の参加・主催設計へ誘導済み |
+
+**個別案内の累計**：これまでの56件＋今回6件＝**62件**。この14件について、Issue/PR参照先と固有の意思決定根拠を安全に置換できると確認された削除対象は**0件**です。ファイルは移動せず、元のURLを保ちます。
+
 ## 残る履歴134件の物理整理に向けた分類
 
 [全240ファイル分類台帳](DOCUMENT_INVENTORY_20261204.md)に記載した「設計履歴・比較案」134件を、**名前と役割に基づく確認の優先度**で分けます。これらは**削除してよいという結論ではありません**。

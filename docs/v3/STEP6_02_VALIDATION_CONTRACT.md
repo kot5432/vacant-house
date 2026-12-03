@@ -1,3 +1,6 @@
+> **⚠️ 旧設計参照時の注意（2026-12-04整理）。現行仕様の正本ではありません。** 旧保存キーscheduleや技術上限の未決値を含む。現在の正式入力キーはinput.dateであり、JSON検証は後続契約を優先する。
+> **現在の参照先**：[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[JSON検証注記](contracts/VALIDATION_NOTES.md)。過去の決定過程は本文に残します。
+
 # STEP 6-②｜入力バリデーション・保存データ検証契約 v0.1（2026-11-15）
 
 > **状態：実装前の推奨仕様。** 現行イベント準備支援Webアプリのみ。旧空き家・物件データと混ぜない。React+TypeScript+Vite／IndexedDB+Dexie／Vercelは正式採用済み。以下は入力制約・正規化の設計案であり未承認の閾値を含む。実装と実行試験なし。
