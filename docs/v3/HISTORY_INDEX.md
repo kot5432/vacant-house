@@ -150,6 +150,32 @@
 
 **個別案内の累計**：これまでの56件＋今回6件＝**62件**。この14件について、Issue/PR参照先と固有の意思決定根拠を安全に置換できると確認された削除対象は**0件**です。ファイルは移動せず、元のURLを保ちます。
 
+## 第8回：旧構想・検証・一次根拠15件の個別監査（2026-12-04）
+
+**歴史資料15件の本文冒頭と判断の位置付けを確認**し、最新仕様として誤使用する危険の高い5件に冒頭警告を追加しました。過去の技術比較、公式資料の当時の確認、受入シナリオなどの**固有の根拠は保持**しています。
+
+| 資料 | 監査判定 | 理由 |
+|---|---|---|
+| [DATA_DESIGN_V1](DATA_DESIGN_V1.md) | **旧データ型・移行の判断経緯として保持** | 現行ADR-031/032とJSON Schemaが正本。既存注意あり |
+| [TECH_SELECTION_V1_PROPOSAL](TECH_SELECTION_V1_PROPOSAL.md) | **採用前の技術比較として保持** | Cloudflare Pages案を含み、ADR-001でVercel採用。既存注意あり |
+| [TECH_STACK_COMPARISON_VERCEL](TECH_STACK_COMPARISON_VERCEL.md) | **技術選定の根拠として保持** | ADR-001の採用経緯。既存注意あり |
+| [TOYAMA_PARTICIPATE_ORGANIZE_MVP_PROPOSAL_20261118](TOYAMA_PARTICIPATE_ORGANIZE_MVP_PROPOSAL_20261118.md) | **旧参加＋主催MVP提案として保持・警告追加** | ADR-030の採用より前の候補。掲載数等は決定事項ではない |
+| [VALUE_PROPOSITION_V31](VALUE_PROPOSITION_V31.md) | **旧中心価値案として保持・警告追加** | 障壁と相談文中心の旧案。現行の準備全体像・優先度とは異なる |
+| [VALIDATION_PROTOCOL_V31](VALIDATION_PROTOCOL_V31.md) | **旧需要調査の設計として保持・警告追加** | 実行前の比較計画。現行Q1〜Q13と初主催者研究を優先 |
+| [TABLETOP_SCENARIOS](TABLETOP_SCENARIOS.md) | **旧机上ケースとして保持・警告追加** | blocker入力と旧相談文の想定。コードテスト結果ではない |
+| [STEP8_14_FIRST_ORGANIZER_USABILITY_RESEARCH_PLAN](STEP8_14_FIRST_ORGANIZER_USABILITY_RESEARCH_PLAN.md) | **初主催者の検証計画として保持** | ユーザー調査の実施記録ではない |
+| [STEP8_16_USER_RESEARCH_SESSION_KIT](STEP8_16_USER_RESEARCH_SESSION_KIT.md) | **利用者検証実施用の質問票として保持** | 非誘導・同意・記録形式の根拠。実施済みではない |
+| [STEP8_20_PRIORITY_DESK_WALKTHROUGH](STEP8_20_PRIORITY_DESK_WALKTHROUGH.md) | **優先順位の机上期待例として保持** | 実行テスト合格ではない。ADR-028参照 |
+| [STEP8_21_OFFICIAL_PRIMARY_SOURCE_VERIFICATION](STEP8_21_OFFICIAL_PRIMARY_SOURCE_VERIFICATION.md) | **当時の一次出典確認として保持** | 2026年11月時点の資料。現時点の最新掲載保証ではない |
+| [STEP8_17_OFFICIAL_SOURCE_APPLICABILITY_REVIEW](STEP8_17_OFFICIAL_SOURCE_APPLICABILITY_REVIEW.md) | **施設の適用範囲の監査根拠として保持** | 施設管理者の承認や個別許可を保証しない |
+| [STEP8_13_OFFICIAL_SOURCE_PARTIAL_RECHECK_20261116](STEP8_13_OFFICIAL_SOURCE_PARTIAL_RECHECK_20261116.md) | **出典の再照合履歴として保持** | 当時の部分照合。本文に既存後続追記あり |
+| [STEP8_15_READINESS_AND_EVIDENCE_GATES](STEP8_15_READINESS_AND_EVIDENCE_GATES.md) | **旧着手ゲートとして保持・警告追加** | 実装前・ADR-029/032前の情報で現況を表さない |
+| [STEP8_19_ACCEPTANCE_CASES_AND_EVIDENCE_TEMPLATE](STEP8_19_ACCEPTANCE_CASES_AND_EVIDENCE_TEMPLATE.md) | **受入期待値・記録の雛形として保持** | 試験結果は未記録。後続STEP27と実際のテスト結果を優先 |
+
+**今回の扱い**：15件のうち、5件に警告追加、残り10件は既存注記または内容の「歴史・未実証」の明記を維持。**削除可・移動可と確定した資料は0件**です。外部の公式資料は当時の確認結果であり、2026年12月現在の鮮度をこの監査で再検証したわけではありません。
+
+**累計の個別旧資料案内：62件＋今回5件＝67件**。これは134件の意味的な重複解消率でも、削除可能数でもありません。
+
 ## 残る履歴134件の物理整理に向けた分類
 
 [全240ファイル分類台帳](DOCUMENT_INVENTORY_20261204.md)に記載した「設計履歴・比較案」134件を、**名前と役割に基づく確認の優先度**で分けます。これらは**削除してよいという結論ではありません**。
