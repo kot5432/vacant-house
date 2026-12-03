@@ -242,3 +242,19 @@
 | [STEP5_02_HOME_SETUP_WIREFRAMES.md](STEP5_02_HOME_SETUP_WIREFRAMES.md) | 4 | [`STEP4_12_MVP_REQUIREMENTS_V01.md`](STEP4_12_MVP_REQUIREMENTS_V01.md)、[`STEP5_SCREEN_DESIGN_V01.md`](STEP5_SCREEN_DESIGN_V01.md)、[`STEP7_10_BACKUP_IMPORT_CONFLICT_OPTIONS.md`](STEP7_10_BACKUP_IMPORT_CONFLICT_OPTIONS.md)、[`STEP7_17_EXPORT_SELECTION_UI_OPTIONS.md`](STEP7_17_EXPORT_SELECTION_UI_OPTIONS.md) |
 | [STEP5_03_PREPARATION_PLAN_UI.md](STEP5_03_PREPARATION_PLAN_UI.md) | 9 | [`STEP10_09_PARENT_ONLY_SAVE_BACKUP_UI_IMPACT_20261118.md`](STEP10_09_PARENT_ONLY_SAVE_BACKUP_UI_IMPACT_20261118.md)、[`STEP4_12_MVP_REQUIREMENTS_V01.md`](STEP4_12_MVP_REQUIREMENTS_V01.md)、[`STEP5_SCREEN_DESIGN_V01.md`](STEP5_SCREEN_DESIGN_V01.md)、[`STEP6_01_PROGRESS_RECHECK_SPEC.md`](STEP6_01_PROGRESS_RECHECK_SPEC.md)、[`STEP7_05_OLD_TAB_UPDATE_CHOICES.md`](STEP7_05_OLD_TAB_UPDATE_CHOICES.md)、[`STEP8_02_RULES_CORE_VALUE_AUDIT.md`](STEP8_02_RULES_CORE_VALUE_AUDIT.md)、[`STEP8_03_FACILITY_P08_PRIORITY_GATE.md`](STEP8_03_FACILITY_P08_PRIORITY_GATE.md)、[`STEP8_05_RULE_UI_CONSISTENCY_REVIEW.md`](STEP8_05_RULE_UI_CONSISTENCY_REVIEW.md)、[`STEP8_11_U03_STATE_COPY_AND_USABILITY_PLAN.md`](STEP8_11_U03_STATE_COPY_AND_USABILITY_PLAN.md) |
 | [STEP5_04_EDIT_SAVE_ERROR_UI.md](STEP5_04_EDIT_SAVE_ERROR_UI.md) | 6 | [`ARCHITECTURE_V1.md`](ARCHITECTURE_V1.md)、[`DATA_DESIGN_V1.md`](DATA_DESIGN_V1.md)、[`STEP4_12_MVP_REQUIREMENTS_V01.md`](STEP4_12_MVP_REQUIREMENTS_V01.md)、[`STEP5_SCREEN_DESIGN_V01.md`](STEP5_SCREEN_DESIGN_V01.md)、[`STEP6_01_PROGRESS_RECHECK_SPEC.md`](STEP6_01_PROGRESS_RECHECK_SPEC.md)、[`TEST_PLAN_V1_DRAFT.md`](TEST_PLAN_V1_DRAFT.md) |
+
+## 追加監査：正式決定・契約から履歴への参照（第5群・49〜59件目）
+
+| 現行契約側の文書 | 履歴ファイル名への言及数 | 参照される歴史資料 |
+|---|---:|---|
+| [STEP8_09_PRIORITY_TRACEABILITY_MATRIX.md](STEP8_09_PRIORITY_TRACEABILITY_MATRIX.md) | 1 | [`STEP6_02_VALIDATION_CONTRACT.md`](STEP6_02_VALIDATION_CONTRACT.md) |
+| [STEP8_10_CANONICAL_INPUT_MAPPING_AND_ENUM.md](STEP8_10_CANONICAL_INPUT_MAPPING_AND_ENUM.md) | 2 | [`DATA_DESIGN_V1.md`](DATA_DESIGN_V1.md)、[`STEP6_02_VALIDATION_CONTRACT.md`](STEP6_02_VALIDATION_CONTRACT.md) |
+| [VALIDATION_NOTES.md](contracts/VALIDATION_NOTES.md) | 0 | — |
+| [backup-v1.schema.json](contracts/backup-v1.schema.json) | 0 | — |
+| [invalid-child-checkbox.json](contracts/fixtures/invalid-child-checkbox.json) | 0 | — |
+| [invalid-duplicate-json-key.json](contracts/fixtures/invalid-duplicate-json-key.json) | 0 | — |
+| [invalid-extra-schedule.json](contracts/fixtures/invalid-extra-schedule.json) | 0 | — |
+| [invalid-progress-task-mismatch.json](contracts/fixtures/invalid-progress-task-mismatch.json) | 0 | — |
+| [invalid-recheck-without-reason.json](contracts/fixtures/invalid-recheck-without-reason.json) | 0 | — |
+| [valid-one-event.json](contracts/fixtures/valid-one-event.json) | 0 | — |
+| [valid-parent-recheck.json](contracts/fixtures/valid-parent-recheck.json) | 0 | — |
