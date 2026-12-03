@@ -1,12 +1,12 @@
 # docs 全ファイル分類台帳（2026年12月4日）
 
-> **対象：mainにあるdocsの238ファイルをすべて分類した一覧です。** 新しく作るこの台帳自身と[ファイル担当表](../roles/FILE_OWNERSHIP.md)は、この集計後に追加されるため238件の集計には含まれていません。
+> **対象：2026-12-04時点でのdocs/内240ファイルです。** もとの238ファイルを以下の4区分に分類し、その後に追加された本台帳と[ファイル担当表](../roles/FILE_OWNERSHIP.md)の**2ファイルも「入口・運用」に補足分類**しました。以下の一覧と件数はこの時点のスナップショットです。以後ファイルの追加・削除があれば更新が必要です。
 >
 > **分類は「読む優先度・目的」の整理であり、正式な仕様の採否を変更するものではありません。** 採用済みADR・現在の担当Issue・実際のソースコードを優先します。以前の設計履歴も、理由を追うために残しています。
 
-## まず読む4つの入口
+## A〜Dの入口は1つ（必要な資料へ進めます）
 
-- **[A〜D担当別ガイド](../roles/README.md)**：今作る機能を確認
+- **[A〜D初心者向け7ステップ](../roles/README.md)**：今作る機能・次へ進んでよい目安を確認
 - **[ファイル担当表](../roles/FILE_OWNERSHIP.md)**：どこに作るか・共有ファイルの編集境界
 - **[12月7日開始のスケジュール](TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)**：いつ作るか
 - **[PowerShell + Codexガイド](../POWERSHELL_GIT_GUIDE.md)**：どう開発するか
@@ -15,18 +15,21 @@
 
 | 分類 | 何が含まれる？ | 件数（2026-12-04時点） |
 |---|---|---:|
-| **入口・運用** | 日常的に参照する担当/操作/スケジュール資料 | 17 |
+| **入口・運用** | 日常的に参照する担当/操作/スケジュール資料 | 19 |
 | **正式決定・契約** | 現行の正式ADR、Schema、実装/受入の契約 | 59 |
 | **調査・応募・根拠** | アンケート最終構成、公式根拠、利用者調査や提出準備の記録 | 28 |
 | **設計履歴・比較案** | 過去の案、決定過程、旧スケジュール。実装時は必要な時だけ参照 | 134 |
-| **合計** | **docs/以下の既存ファイルを漏れなく分類** | **238** |
+| **合計** | **docs/以下の240ファイルを分類** | **240** |
+
+**削除前の必須確認**：設計履歴134件は、参照されていないと証明されたわけではありません。関連ADR・正式契約・fixture・出典の参照、GitHub Issue/PRの参照、Git履歴上の意思決定根拠を個別に確認するまで移動・削除しません。分類だけでは安全な削除候補を確定できません。
 
 **要注意**：正式契約として使うことのある古い名称のファイル（例：RULE_ENGINE_CONTRACT_V1.md）は、この台帳上では契約に分類していますが、**新しいADR-029〜032と矛盾する旧文言は採用しません**。正式決定として分類したすべてのファイルが同等の優先順位を持つわけではありません。
 
-## 入口・運用（17件）
+## 入口・運用（19件）
 
 - [`ALL_MEMBERS_PC_SETUP.md`](../ALL_MEMBERS_PC_SETUP.md)
 - [`CODEX_START_HERE.md`](../CODEX_START_HERE.md)
+- [`roles/FILE_OWNERSHIP.md`](../roles/FILE_OWNERSHIP.md)
 - [`DEVELOPMENT_READINESS_20261121.md`](../DEVELOPMENT_READINESS_20261121.md)
 - [`DOCUMENT_POLICY.md`](../DOCUMENT_POLICY.md)
 - [`POWERSHELL_GIT_GUIDE.md`](../POWERSHELL_GIT_GUIDE.md)
@@ -36,6 +39,7 @@
 - [`roles/C_PROGRESS_EDIT.md`](../roles/C_PROGRESS_EDIT.md)
 - [`roles/D_DATA_STORAGE.md`](../roles/D_DATA_STORAGE.md)
 - [`roles/README.md`](../roles/README.md)
+- [`v3/DOCUMENT_INVENTORY_20261204.md`](DOCUMENT_INVENTORY_20261204.md)（この台帳自身）
 - [`v3/GIT_WORKFLOW_AND_BRANCH_RULES.md`](../v3/GIT_WORKFLOW_AND_BRANCH_RULES.md)
 - [`v3/HISTORY_INDEX.md`](../v3/HISTORY_INDEX.md)
 - [`v3/README.md`](../v3/README.md)

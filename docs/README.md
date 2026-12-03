@@ -1,6 +1,6 @@
 # 開発者向けドキュメントの入口
 
-**docsの全ファイル分類**：[238ファイルの分類台帳](v3/DOCUMENT_INVENTORY_20261204.md)（入口・正式決定/契約・調査/根拠・過去の設計履歴）。
+**docsの全ファイル分類**：[240ファイルの分類台帳](v3/DOCUMENT_INVENTORY_20261204.md)（入口・正式決定/契約・調査/根拠・過去の設計履歴）。
 
 **どのファイルを作成・編集する？**：[A〜Dファイル担当表](roles/FILE_OWNERSHIP.md)（既存PR内のファイルと新規作成候補を区別）。
 
@@ -8,7 +8,7 @@
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
-**A〜Dは最初に [自分の担当ページ（A/B/C/D）](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
+**A〜Dは最初に [初心者向け7ステップ・担当選択](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
 
 ## 最初に見るページ
 
@@ -39,11 +39,11 @@ Eは [#43 一次資料](https://github.com/kot5432/vacant-house/issues/43)・[#4
 
 ## 共通作業の原則
 
-**同じReactアプリを各自のブランチで編集 → 小PR → Eのレビュー → mainへ統合**。最新mainは各自のブランチに取り込みます。mainへ直接Pushしません。
+**同じReactアプリを各自のブランチで編集 → Codexで実装後レビュー → 本人がtypecheck/build・可能なら画面操作 → 小PR → Eのレビュー → mainへ統合**。最新mainは各自のブランチに取り込みます。mainへ直接Pushしません。
 
 - [共通UI/チーム開発ルール](v3/TEAM_SHARED_DEVELOPMENT_AND_UI_RULES_20261121.md)
 - [GitとPRの詳しいルール](v3/GIT_WORKFLOW_AND_BRANCH_RULES.md)・[CONTRIBUTING](../CONTRIBUTING.md)
 
-**開発進行中**：初週11/23〜29の提出目標は過去の計画です。現在の作業・期限は担当Issueと最新PRを確認してください。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別途判断します。
+**開発進行中**：旧11月の提出目標ではなく12月7日開始の計画を使用します。現在の作業・期限・PR状態は担当Issueと最新PRを確認してください。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別途判断します。
 
 **迷ったら**：Codexにはまず [AGENTS.md](../AGENTS.md) と [CODEX_START_HERE.md](CODEX_START_HERE.md)、**自分のIssue本文と最新コメント**を読ませてください。昔のSTEPを全部読ませないこと。
