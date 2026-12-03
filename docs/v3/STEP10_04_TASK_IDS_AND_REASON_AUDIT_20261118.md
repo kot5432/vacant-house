@@ -1,3 +1,6 @@
+> **⚠️ 履歴監査注記（2026-12-04）**：子チェックIDを保存する旧提案を含む。現在は親タスクのみ、子チェックは初回v1で禁止。以下の表で『現行』『未決』『最終』『未作成』とあっても執筆時点の記録です。
+> **実装に使う正本**：[ADR-031](ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)。本文は設計過程の証拠として保存します。
+
 # STEP10-④｜P01〜P12理由コード・子チェックID・設備カテゴリの照合結果（2026-11-18）
 
 **設計レビューの監査結果。コード/試験未実施。** [ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)採用の参加側とは独立。旧空き家案は対象外。既存[理由コード案](STEP8_04_REASON_CODE_AND_SCREEN_COPY_DRAFT.md)／[データ型](DATA_DESIGN_V1.md)／[入力照合](STEP8_10_CANONICAL_INPUT_MAPPING_AND_ENUM.md)を照合した。
