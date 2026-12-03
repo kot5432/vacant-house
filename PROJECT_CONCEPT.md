@@ -1,5 +1,10 @@
 # 旧設計の検討履歴（v1〜v2：現行仕様ではありません）
 
+> **現在の開発では使用しない旧構想の記録です（2026年12月4日確認）。** 現行製品は「地域活動に参加する／企画する」の単一Webアプリです。**[現行の開発入口](docs/roles/README.md)**・**[採用済み仕様](docs/v3/README.md)**・**[現行の実装状況](docs/DEVELOPMENT_READINESS_20261121.md)**を優先してください。この長文の中に残る旧仕様・日付・「未実装」の表現は当時の記録で、現在の指示ではありません。
+>
+> **旧ファイルへのリンクについて**：以前の整理で削除されたv1/v2 docsを指すリンクは、リンク切れを避けるため**旧パス名の記録（クリック不可）**に置き換えました。内容を探す場合はGitの過去のコミット履歴を確認してください。旧仕様の再実装はしないでください。
+
+
 > **現行仕様の最終更新（2026-11-12、v3.1）**：旧構想の第1〜54章は検討履歴です。**現在の仕様は[docs/v3/README.md](docs/v3/README.md)以下のv3.1**。今回の需要・独自性に関する机上調査と改善は[監査](docs/v3/DEMAND_AND_COMPETITOR_AUDIT.md)、[価値差分](docs/v3/VALUE_PROPOSITION_V31.md)、[検証プロトコル](docs/v3/VALIDATION_PROTOCOL_V31.md)を参照。**開発・ユーザー調査は未実施**。
 
 > **⚠️ 最重要：この文書の第1〜53章は旧v1/v2の検討履歴です。現行v3は別資料に分離しました。**  
@@ -11,7 +16,7 @@
 
 > **重要：2026-11-12 ターゲット変更（v2.0）**。主対象は**空き家所有者ではなく、地域で始めたい活動が決まっている人・団体**です。旧所有者向けの「6用途A/B診断」「建物設備の入力」は現在のMVPから外れました。**第1〜52章は当時の検討履歴であり、現行仕様ではありません。** このファイルを最初から順に実装しないでください。
 
-> **最新の開発用資料**：[製品仕様v2](docs/CURRENT_PRODUCT_SPEC.md)／[画面仕様v2](docs/UI_SPEC.md)／[場所・行動の決定規則v2](docs/DIAGNOSIS_SPEC.md)／[詳細ワイヤーフレームv2](docs/DETAILED_WIREFRAMES.md)／[テストケースv2](docs/VALIDATION_SCENARIOS.md)／[開発計画v2](docs/IMPLEMENTATION_BACKLOG.md)／[ターゲット変更の決定記録](docs/PRODUCT_PIVOT_DECISION.md)。
+> **最新の開発用資料**：製品仕様v2（旧資料：`docs/CURRENT_PRODUCT_SPEC.md`）／画面仕様v2（旧資料：`docs/UI_SPEC.md`）／場所・行動の決定規則v2（旧資料：`docs/DIAGNOSIS_SPEC.md`）／詳細ワイヤーフレームv2（旧資料：`docs/DETAILED_WIREFRAMES.md`）／テストケースv2（旧資料：`docs/VALIDATION_SCENARIOS.md`）／開発計画v2（旧資料：`docs/IMPLEMENTATION_BACKLOG.md`）／ターゲット変更の決定記録（旧資料：`docs/PRODUCT_PIVOT_DECISION.md`）。
 
 > **現状**：設計案。アプリ実装・公式CSV全行監査・活動者への聞き取り・デプロイ・応募は未実施。地域で活動を始める人の需要と競合との差は仮説であり、未検証です。
 
@@ -2127,8 +2132,8 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 この章は第44章の実行用資料への索引。実装、調査、データの全件解析は行っていない。
 
 ### 準備した独立ドキュメント
-- [住民アンケートv0.3](docs/QUESTIONNAIRE_DRAFT.md)：Q1の居住・活動地区区分を修正、Q4と対象用途を対応、Q5希望とQ6利用意向を区別、Q7の対象用途を限定。調査責任者・保存先・保存期間が未定のため**配布不可**。
-- [診断検証シナリオ](docs/VALIDATION_SCENARIOS.md)：架空物件5例、地域の根拠8例。これは**テスト実施結果ではなく、期待結果の定義**。
+- 住民アンケートv0.3（旧資料：`docs/QUESTIONNAIRE_DRAFT.md`）：Q1の居住・活動地区区分を修正、Q4と対象用途を対応、Q5希望とQ6利用意向を区別、Q7の対象用途を限定。調査責任者・保存先・保存期間が未定のため**配布不可**。
+- 診断検証シナリオ（旧資料：`docs/VALIDATION_SCENARIOS.md`）：架空物件5例、地域の根拠8例。これは**テスト実施結果ではなく、期待結果の定義**。
 - [高岡市公開データ監査メモ](docs/PUBLIC_DATA_AUDIT.md)：公共施設公式ページ・CSVのメタデータと取得不可の記録。交通情報に市公営バスGTFS-JP、教育情報に学校所在地一覧があることを別ソース候補として追加。
 
 ### 今回の進捗と到達限界
@@ -2194,10 +2199,10 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 **方針**：アプリの実装・デプロイはユーザーの明示指示があるまで行わない。住民・所有者・団体に勝手に連絡せず、協力の実績はないと明記する。
 
 ### 作成済みの実務資料
-- [あなたにお願いしたい作業一覧（優先順位付き）](docs/FIELDWORK_HANDOFF.md)：調査責任者・回答管理、協力先候補、役割分担、CSV取得、予備調査、聞き取り、公開先テストのゲートを整理。
-- [聞き取り台本・匿名メモ](docs/INTERVIEW_SCRIPT.md)：住民、所有者、活動団体、専門家への質問、同意・記録・引用の確認事項。
-- [アンケートv0.3](docs/QUESTIONNAIRE_DRAFT.md)：回答者の居住・活動関係を分離、希望と利用意向を区別する設問、無回答・用途別母数の扱い。
-- [診断検証シナリオ](docs/VALIDATION_SCENARIOS.md)：架空建物5件、地域ニーズ8件の期待結果。
+- あなたにお願いしたい作業一覧（優先順位付き）（旧資料：`docs/FIELDWORK_HANDOFF.md`）：調査責任者・回答管理、協力先候補、役割分担、CSV取得、予備調査、聞き取り、公開先テストのゲートを整理。
+- 聞き取り台本・匿名メモ（旧資料：`docs/INTERVIEW_SCRIPT.md`）：住民、所有者、活動団体、専門家への質問、同意・記録・引用の確認事項。
+- アンケートv0.3（旧資料：`docs/QUESTIONNAIRE_DRAFT.md`）：回答者の居住・活動関係を分離、希望と利用意向を区別する設問、無回答・用途別母数の扱い。
+- 診断検証シナリオ（旧資料：`docs/VALIDATION_SCENARIOS.md`）：架空建物5件、地域ニーズ8件の期待結果。
 - [高岡市データ監査メモ](docs/PUBLIC_DATA_AUDIT.md)：公式掲載内容と施設CSV取得失敗の事実。実ファイルの内容・行数・欠損・重複は未確認。
 - [既存施設・相談先候補](docs/LOCAL_RESOURCES_AND_CONTACTS.md)：公式情報に掲載される地域交流センター、空き家活用推進協議会など。協力先確保は未実施。
 
@@ -2223,8 +2228,8 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 ## 48. 外部検証結果の採否判断と応募準備（2026-11-12／設計のみ）
 
 **今回作成した独立ドキュメント**
-1. [実証データ受領後の判断手順](docs/EVIDENCE_DECISION_PLAYBOOK.md)：公共施設CSV、匿名アンケート集計、聞き取りメモ、初見操作テストの**採用/保留/不採用**を、出所・同意・地区・母数・カバレッジ・レビューで判定する手順。未確認データをアプリの根拠に使わない。
-2. [応募前チェックリスト](docs/SUBMISSION_READINESS.md)：作品の価値説明、動くMVPの受入ゲート、9分30秒を目標とした動画構成、法的判断や需要推定をしない表現、公式募集要項の再確認項目。
+1. 実証データ受領後の判断手順（旧資料：`docs/EVIDENCE_DECISION_PLAYBOOK.md`）：公共施設CSV、匿名アンケート集計、聞き取りメモ、初見操作テストの**採用/保留/不採用**を、出所・同意・地区・母数・カバレッジ・レビューで判定する手順。未確認データをアプリの根拠に使わない。
+2. 応募前チェックリスト（旧資料：`docs/SUBMISSION_READINESS.md`）：作品の価値説明、動くMVPの受入ゲート、9分30秒を目標とした動画構成、法的判断や需要推定をしない表現、公式募集要項の再確認項目。
 
 ### 48.1 ここまででアシスタントだけで準備できたこと
 - 診断仕様と6用途の基本確認（第32・33章）。
@@ -2241,16 +2246,16 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 - 実チームの人数と利用可能時間の確定、Vercel Hobby等の実アカウントでの運用テスト。
 - 実装・動作テスト・公開・応募については、ユーザーからの明示的な着手指示があるまで行わない。
 
-**次の最小の受け渡し**：ユーザーは[作業一覧](docs/FIELDWORK_HANDOFF.md)を参照。特に、調査責任者・回答管理の決定と、公共施設CSVの取得から始める。受け取ったデータは[判断手順](docs/EVIDENCE_DECISION_PLAYBOOK.md)で監査し、採用できる範囲だけ設計に反映する。
+**次の最小の受け渡し**：ユーザーは作業一覧（旧資料：`docs/FIELDWORK_HANDOFF.md`）を参照。特に、調査責任者・回答管理の決定と、公共施設CSVの取得から始める。受け取ったデータは判断手順（旧資料：`docs/EVIDENCE_DECISION_PLAYBOOK.md`）で監査し、採用できる範囲だけ設計に反映する。
 
 ## 49. 開発引き継ぎ用の現行仕様4文書（2026-11-12／設計のみ）
 
 現行MVPに関する**開発用の参照元（source of truth）**を分離した。歴史的な検討と詳細根拠は本ファイルに残すが、開発担当は以下を先に読む。
 
-1. **[製品要求仕様書](docs/CURRENT_PRODUCT_SPEC.md)**：目的、対象ユーザー、6用途、Must/Should/Later、保存・プライバシー、外部依存。
-2. **[画面・操作仕様書](docs/UI_SPEC.md)**：Home、3段階入力、6用途一覧、地域との接点、2用途比較。正常・不足・未調査・エラー、文字拡大・キーボード対応。
-3. **[診断・質問分岐仕様書](docs/DIAGNOSIS_SPEC.md)**：希望A分類、基本3条件B分類、入力三値、地区データ、地域根拠から確認質問への分岐と不変条件。
-4. **[開発タスク・受入条件](docs/IMPLEMENTATION_BACKLOG.md)**：Issue化できるA〜Dフェーズ、担当案、依存関係、Mustの完成ゲート、実装開始の承認条件。
+1. **製品要求仕様書（旧資料：`docs/CURRENT_PRODUCT_SPEC.md`）**：目的、対象ユーザー、6用途、Must/Should/Later、保存・プライバシー、外部依存。
+2. **画面・操作仕様書（旧資料：`docs/UI_SPEC.md`）**：Home、3段階入力、6用途一覧、地域との接点、2用途比較。正常・不足・未調査・エラー、文字拡大・キーボード対応。
+3. **診断・質問分岐仕様書（旧資料：`docs/DIAGNOSIS_SPEC.md`）**：希望A分類、基本3条件B分類、入力三値、地区データ、地域根拠から確認質問への分岐と不変条件。
+4. **開発タスク・受入条件（旧資料：`docs/IMPLEMENTATION_BACKLOG.md`）**：Issue化できるA〜Dフェーズ、担当案、依存関係、Mustの完成ゲート、実装開始の承認条件。
 
 ### 49.1 文書間の読み方
 - この4文書は2026-11-12時点の**最新設計案**。第21〜41章の歴史的な記述と矛盾する場合は4文書と第42章の現行MVPを優先し、仕様変更時は4文書すべての整合を確認する。
@@ -2264,15 +2269,15 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 - 調査する場合は責任者・同意・回答管理ルール。
 - Vercel/Cloudflareの実チームでの運用方針。
 - 施設CSVやアンケートは**確認済みのものだけ**採用し、不足時は「未収録／未調査」のまま動作する。
-- [本人にお願いする作業](docs/FIELDWORK_HANDOFF.md)を参照。
+- 本人にお願いする作業（旧資料：`docs/FIELDWORK_HANDOFF.md`）を参照。
 
 **進捗**：仕様4文書の作成まで。動くアプリの作成・テスト・リリースには未着手。
 
 ## 50. 詳細設計の仕上げとAI利用申告（2026-11-12／設計のみ）
 
 ### 50.1 今回の追加成果
-- [詳細ワイヤーフレーム](docs/DETAILED_WIREFRAMES.md)：Home→3段階フォーム→Results→用途詳細→比較まで、各画面の文章配置・レスポンシブ・操作・例外表示を整理した。実装画面やデザイン画像は未作成。
-- [診断の境界条件と例外仕様](docs/DIAGNOSIS_EDGE_CASES.md)：部屋数0/空欄/負数/非整数、希望と除外、全不明、地区なし、公開施設データなし、調査母数不明、質問の上限など**42ケース**の期待結果を定義。テスト実行ではない。
+- 詳細ワイヤーフレーム（旧資料：`docs/DETAILED_WIREFRAMES.md`）：Home→3段階フォーム→Results→用途詳細→比較まで、各画面の文章配置・レスポンシブ・操作・例外表示を整理した。実装画面やデザイン画像は未作成。
+- 診断の境界条件と例外仕様（旧資料：`docs/DIAGNOSIS_EDGE_CASES.md`）：部屋数0/空欄/負数/非整数、希望と除外、全不明、地区なし、公開施設データなし、調査母数不明、質問の上限など**42ケース**の期待結果を定義。テスト実行ではない。
 - [生成AI利用記録・応募申告案](docs/AI_USAGE_DISCLOSURE.md)：富山県の公式発表のAI利用記載ルールを根拠として、ChatGPTが関与した企画・詳細設計・資料作成・GitHub更新、実施していないコード生成と調査を区別し、提出動画で説明する案を記録。
 
 ### 50.2 応募条件の一次資料確認
@@ -2296,7 +2301,7 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 - ③学習支援・子どもの居場所（study）／④子ども食堂・地域食堂（meal）と、学生団体の活動場所・子育て支援を結びつける可能性を検討する。
 - **現行仕様は変更しない**。確認質問へ学生団体との連携の視点を入れるB案はチームで検討。所有者と学生・地域団体のマッチングC案は将来構想に留める。
 - 地域ニーズ、学生団体の参加意思、運営体制、安全・衛生等は未検証。連携可能と断定しない。
-- 議論用の詳細：[学生団体との連携アイデア](docs/STUDENT_GROUP_COLLABORATION_IDEA.md)。
+- 議論用の詳細：学生団体との連携アイデア（旧資料：`docs/STUDENT_GROUP_COLLABORATION_IDEA.md`）。
 
 ## 52. プロダクトの中心価値の決定：次の具体的な行動（2026-11-12／設計のみ）
 
@@ -2306,7 +2311,7 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 - 用途詳細では「確認すべき質問」に加え、**最初に取れる行動／確認の方法・相手の種類／理由・根拠／注意点**を表示する案を採用。
 - 用途一覧では代表的な行動を1行、2用途比較では行動の違いを提示する設計。
 - 地域ニーズが未調査でも汎用的な次の一歩を示す。団体との連携・施設利用・開業可能性を保証しない。
-- 詳細：[中心価値の決定記録](docs/NEXT_ACTION_VALUE_DECISION.md)。製品・UI・診断の現行仕様書に追記した。
+- 詳細：中心価値の決定記録（旧資料：`docs/NEXT_ACTION_VALUE_DECISION.md`）。製品・UI・診断の現行仕様書に追記した。
 - **実装・実証は未実施**。初見利用者が本当に行動を理解できるかは今後検証。
 
 ## 53. ターゲットを「活動したい人」へ変更（2026-11-12／設計のみ）
@@ -2326,15 +2331,15 @@ facilityId, sourceProvider, sourceRecordId, name, category[], latitude, longitud
 空き家を活用すること自体を目的にせず、既存施設で活動できない事情があるときに検討する。所有者の合意・施設安全・契約・改修・法令などは別に確認が必要。具体的空き家の利用可能性は判定しない。
 
 ### 53.5 新たに用意した設計資料
-- [方針変更決定記録](docs/PRODUCT_PIVOT_DECISION.md)
-- [新製品仕様](docs/CURRENT_PRODUCT_SPEC.md)
-- [新画面仕様](docs/UI_SPEC.md)
-- [活動・場所案内のルール](docs/DIAGNOSIS_SPEC.md)
-- [詳細ワイヤーフレーム](docs/DETAILED_WIREFRAMES.md)
-- [活動者向け受入シナリオ](docs/VALIDATION_SCENARIOS.md)
-- [境界条件](docs/DIAGNOSIS_EDGE_CASES.md)
-- [開発タスク](docs/IMPLEMENTATION_BACKLOG.md)
-- [活動者需要の聞き取り案](docs/ACTIVITY_DISCOVERY_GUIDE.md)
+- 方針変更決定記録（旧資料：`docs/PRODUCT_PIVOT_DECISION.md`）
+- 新製品仕様（旧資料：`docs/CURRENT_PRODUCT_SPEC.md`）
+- 新画面仕様（旧資料：`docs/UI_SPEC.md`）
+- 活動・場所案内のルール（旧資料：`docs/DIAGNOSIS_SPEC.md`）
+- 詳細ワイヤーフレーム（旧資料：`docs/DETAILED_WIREFRAMES.md`）
+- 活動者向け受入シナリオ（旧資料：`docs/VALIDATION_SCENARIOS.md`）
+- 境界条件（旧資料：`docs/DIAGNOSIS_EDGE_CASES.md`）
+- 開発タスク（旧資料：`docs/IMPLEMENTATION_BACKLOG.md`）
+- 活動者需要の聞き取り案（旧資料：`docs/ACTIVITY_DISCOVERY_GUIDE.md`）
 
 ### 53.6 未検証の価値仮説と優先度
 「活動を始めたい人の場所選び・準備を支援する独自の価値」は未検証。実際の活動者が何で止まったか、既存施設検索・相談窓口・汎用AIとの違い、空き家が必要となる条件を確認する。学生団体のマッチングは引き続き将来構想。店舗・創業も含む活動カテゴリの範囲はチームで確認する。
