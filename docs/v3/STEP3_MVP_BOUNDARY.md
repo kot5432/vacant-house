@@ -1,3 +1,6 @@
+> **⚠️ 旧設計参照時の注意（2026-12-04整理）。現行仕様の正本ではありません。** STEP3段階ではMVPの範囲が検討中だった。現在は参加D00〜D02＋主催U01〜U04をADR-030で採用済み。
+> **現在の参照先**：[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)、[現行画面契約](STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)。過去の決定過程は本文に残します。
+
 # STEP 3｜MVP機能の選定（2026-11-13・検討中）
 
 > **まだユーザーによるSTEP3の最終確認前の提案書。** 本書は確定済みの[STEP1：対象と課題](STEP1_PROBLEM_TARGET.md)と[STEP2：中心価値](STEP2_VALUE_DIFFERENTIATION.md)から逆算して整理した。以前の「最初の一歩だけが主役」「相談文コピー必須」は見直す。**アプリの開発・利用者テストは未実施**。
