@@ -1,8 +1,8 @@
-> **2026-12-02 現行操作は [PowerShell + Gitガイド](../POWERSHELL_GIT_GUIDE.md) を優先。** 本書はブランチ命名や運用理由の参考資料です。古いIssue番号・日付・GitHub Desktopの説明は採用しません。
+> **2026-12-04 更新：初心者は[7ステップの入口](../roles/README.md)から開始し、[PowerShell + Gitガイド](../POWERSHELL_GIT_GUIDE.md)を操作の正本として使用。** 本書はブランチ命名と運用理由の参考資料です。以下の架空Issue番号・旧案内を現行の担当指示と誤認しないでください。
 
 # GitHubブランチの使い方・命名ルール（5人チーム）
 
-**更新日：2026-11-19。ルールと操作手順の文書化のみ。まだアプリの実装、動作確認、ブランチ保護設定はしていません。**
+**初版2026-11-19。現在はReactアプリの土台と共通UIがmainにありますが、A〜Dの機能の完成状況は最新Issue/PRで確認します。ブランチ保護の実効状態は[Issue #53](https://github.com/kot5432/vacant-house/issues/53)で確認し、未検証の状態を「未設定」と断定しません。**
 概要は[リポジトリ直下のCONTRIBUTING.md](../../CONTRIBUTING.md)。MVP正式仕様は[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)、[ADR-031](ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md)。
 
 ## 1. 基本イメージ
@@ -159,15 +159,17 @@ git branch -d feature/22-participation-detail
 | PRの変更が巨大 | 別Issue/PRへ分割し、レビュー可能なサイズにする |
 | テスト未実行 | PRの確認欄に必ず「未実施」と書く |
 
-## 12. GitHub管理者に設定してもらう保護ルール（**まだ設定していない**）
+## 12. GitHub管理者が確認する保護ルール（現在の設定は要確認）
 - `main`に対し **Require a pull request before merging** を有効化
 - **最低1人の承認**（できればE、ただしE本人のPRは別の人が承認）
 - 可能なプラン/権限の範囲で、承認なしの直接push・強制push・ブランチ削除を禁止
 - CIが将来導入されたら **必須チェック** を設定（現在はまだ実行しない）
 - GitHub repository Settings → Rules → Rulesets または Branch protection rules（GitHubの権限やUIで名称が異なる）
-- **管理者による設定が済むまでは運用上の約束であり、GitHub上で機械的に強制されているとは限らない**。
+- **設定済みかどうかはGitHubのRulesets/Branch protectionと[Issue #53](https://github.com/kot5432/vacant-house/issues/53)で確認します。** どの設定でも本人がmainへ直接pushせず、別人レビューを受ける運用は変わりません。
 
 ## 13. PR前の自己確認リスト
+- [ ] **Codexで変更差分・新規ファイルをレビューし、重大な指摘を修正**した
+- [ ] **本人が`npm run typecheck`・`npm run build`と必要な実画面確認**を実施し結果をPRへ記載した（未接続は`not_connected`・`not_run`）
 - [ ] 関連Issueの範囲内、最新ADR-030/031に整合
 - [ ] 変更ファイルを`git diff`で読んだ
 - [ ] 認証情報・個人情報・無許可の画像なし
