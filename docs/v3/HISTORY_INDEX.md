@@ -30,6 +30,19 @@
 | [FOUR_PERSON_AI_TEAM_OPERATING_GUIDE](FOUR_PERSON_AI_TEAM_OPERATING_GUIDE_20261118.md) | [現行5人の担当](../roles/README.md) | A〜Dの役割そのものが異なる |
 | [GITHUB_EXECUTION_BOARD](GITHUB_EXECUTION_BOARD_20261118.md) | [GitHub Issues](https://github.com/kot5432/vacant-house/issues)・[Pull Requests](https://github.com/kot5432/vacant-house/pulls) | 11/18時点の「未作成」記録 |
 
+## 第2回：追加で現行案内と区別した旧資料12件（2026-12-04）
+
+以下の文書は、**旧4人分担、未着手時点の開発計画、採用前の引継ぎ**を含むため、各冒頭に「履歴資料」の警告と現行資料への誘導を加えました。文書本文・既存ファイルパスは変更していません。
+
+| 種類 | 履歴資料 | 現在見るべき資料 |
+|---|---|---|
+| 旧README・旧開発計画 | [README_HISTORY](README_HISTORY_20261121.md)、[DEVELOPMENT_OPERATIONS_PLAN](DEVELOPMENT_OPERATIONS_PLAN_V1.md)、[PREDEVELOPMENT_PLAN](PREDEVELOPMENT_PLAN.md) | [現在の担当・7ステップ](../roles/README.md)・[現行仕様](README.md) |
+| 旧4人分担・開発準備 | [PREDEV_FOUR_PERSON](PREDEV_FOUR_PERSON_AI_DEVELOPMENT_PLAN_20261117.md)、[PREIMPLEMENTATION_GITHUB_ISSUE_READY](PREIMPLEMENTATION_GITHUB_ISSUE_READY_PLAN.md)、[STEP12-02](STEP12_02_FOUR_MEMBER_OWNERSHIP_REVIEW_PLAN_20261119.md) | [現行の担当表](../roles/FILE_OWNERSHIP.md)・[Git操作ガイド](../POWERSHELL_GIT_GUIDE.md) |
+| 旧引継ぎ・Issue案 | [WORK_PACKAGE](WORK_PACKAGE_DEPENDENCIES_AND_START_GUIDES_20261119.md)、[STEP21](STEP21_ISSUE_BREAKDOWN_AND_HANDOFF_ORDER_20261119.md)、[STEP16](STEP16_TEAM_ISSUE_DEPENDENCY_AND_ACCEPTANCE_PLAN_20261119.md) | [担当別最新Issue](../roles/README.md)・[現行の週別計画](TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md) |
+| 旧仕様確定前・レビュー | [STEP9-14](STEP9_14_FINAL_DESIGN_HANDOFF.md)、[TOYAMA handoff v0.2](TOYAMA_PARTICIPATE_ORGANIZE_IMPLEMENTATION_HANDOFF_V02_20261118.md)、[STEP10-08](STEP10_08_FOUR_PERSON_REVIEW_AND_DECISION_BACKLOG_20261118.md) | [正式ADR・APIの索引](README.md) |
+
+**整理の進捗**：前回8件＋今回12件＝**合計20件の履歴資料**に個別の警告と後継資料案内を付けました。残る履歴資料の内容重複・現行資料からの参照・Issue/PRからのパス参照は一律に確定しておらず、**ファイル移動・削除が安全であるという判断はまだしていません。**
+
 ## 残る履歴134件の物理整理に向けた分類
 
 [全240ファイル分類台帳](DOCUMENT_INVENTORY_20261204.md)に記載した「設計履歴・比較案」134件を、**名前と役割に基づく確認の優先度**で分けます。これらは**削除してよいという結論ではありません**。
