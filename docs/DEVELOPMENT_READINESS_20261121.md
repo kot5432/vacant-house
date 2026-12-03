@@ -19,16 +19,16 @@
 
 ## 今やる順番
 
-1. **A〜D**：まず[担当別ガイド](roles/README.md)を読み、今のIssueとPRの状態を確認。
+1. **A〜D**：まず[初心者向け7ステップ](roles/README.md)を読み、今のIssue・PR状態と作業ブランチを確認。
 2. **E**：PR [#70](https://github.com/kot5432/vacant-house/pull/70)の共有型・API、次に[#71](https://github.com/kot5432/vacant-house/pull/71)のU02入力をレビュー。
 3. **12/7からA/C**：各自の小PRを作成。B/Dは提出済みPRのレビュー対応から開始。
-4. **全員**：PowerShell＋Gitを使用。未Commitの変更を保護してからFetch/Merge。詳細は[操作ガイド](POWERSHELL_GIT_GUIDE.md)。
+4. **全員**：Codexの計画を確認して実装 → **Codexに実装後レビューを依頼** → 本人がtypecheck/build・可能ならdev画面を確認 → PR提出。Git操作は[PowerShellガイド](POWERSHELL_GIT_GUIDE.md)を使用。未Commit変更を勝手に破棄しない。
 5. **Eとチーム**：統合の進捗、実機テスト、応募資料・公式締切を確認。失敗・未実施は `not_run` と記録。
 
 **現時点で認められた範囲**：ローカルでの実装・テスト・PR提出。CI構築・Vercel公開・外部アンケート配布・応募送信は、別途確認する工程です。
 
 ## 完了の考え方
 
-**資料がある／PRが作成された＝機能完成ではありません。** 担当Issueの受入条件を満たし、必要な実行結果を確認し、別人レビューを経てmainへ統合してから完了とします。
+**資料がある／Codexが「問題なし」と返した／PRが作成された＝機能完成ではありません。** 担当Issueの受入条件を満たし、必要な実行結果を確認し、別人レビューを経てmainへ統合してから完了とします。
 
 旧11月開始の資料やGitHub Desktop操作が記載された昔のIssueコメントより、[現行の文書整理方針](DOCUMENT_POLICY.md)と最新のガイドを優先してください。
