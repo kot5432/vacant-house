@@ -8,9 +8,9 @@
 
 **まず [A〜Dの担当別ガイド](roles/README.md) から自分の担当ページを開き、今やることを確認してください。** その後、このページをCodexにも読ませてください。 現行MVPは「参加する／企画する」の**1つのWebアプリ**です。旧空き家アプリではありません。
 
-## 開発の6段階（PowerShell + Git + Codex）
+## 7ステップの開発フロー（PowerShell + Git + Codex）
 
-**PowerShellでGit操作 → Codexに計画してもらう → 小さく実装 → Codexにコードレビューしてもらう → 自分でテスト・画面確認 → PR → Eがレビュー・マージ → Pull。**
+**①担当Issue確認 → ②ブランチ確認 → ③Codexで計画・実装 → ④Codexでコードレビュー → ⑤本人がテスト・画面確認 → ⑥PR提出 → ⑦Eレビュー・マージ・Pull。** [各ステップの「次へ進む条件」](roles/README.md)も必ず確認してください。
 
 **Fetch・Pull・Mergeの違い、作業途中の変更を守る方法、具体的なコマンド・衝突時の対処は [PowerShell + Git操作ガイド](POWERSHELL_GIT_GUIDE.md#はじめにfetchpullmergeの違い) を最初に確認してください。** 初回のPC確認・Pullが済んでいる場合は再設定は不要です。
 
@@ -20,9 +20,9 @@
 - 最初のIssueは下表の**作成済み作業ブランチ**へ `git switch <担当のブランチ>` で切替え、`git merge origin/main` で最新mainを取り込む。**main上で機能開発しない**。
 - 未コミット変更や衝突があれば作業を破棄せずEに相談。
 
-### 2. Codexで実装・テスト
+### 2. Codexで計画・実装
 **今のIssueと実装内容は [担当別ページ](roles/README.md) を優先して確認します。**
-**初心者は先に [「Codexで開発する」詳しい手順（2-1〜2-7）](POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順) を上から読んで進めてください。** フォルダの開き方、最初の指示、編集許可、変更確認、エラー対応、Eへの報告まで説明しています。
+**初心者は先に [「Codexで開発する」詳しい手順（2-1〜2-8）](POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順) を上から読んで進めてください。** フォルダの開き方、最初の指示、編集許可、変更確認、エラー対応、Eへの報告まで説明しています。
 
 - Codexでこのリポジトリを開き、`AGENTS.md`、担当Issueの本文・最新コメント、関係するADRを確認させる。
 - **まずは説明だけ依頼**し、「今回作るもの・変更予定ファイル（main／既存PR／未作成の別）・完成条件」を自分で確認してから、**小さい範囲だけ**実装を許可する。
@@ -31,12 +31,14 @@
 - **画面がApp.tsxに未接続なら**、型チェック／ビルドの成功と画面操作テストを区別する。実画面操作ができない場合は`not_run`とし、Eへ接続相談。
 - **CodexにCommit/Push/PR/デプロイを先回りさせない。** Git操作は次の段階で本人が行う。
 
-### 3. Codexレビューと自分の確認（PR前に必ず）
+### 3. Codexレビューと自分の確認（7ステップの④⑤／PR前に必ず）
 
 **実装したら、すぐPRではありません。** 次の2つを両方行います。
 
 1. **Codexによるコードレビュー**：下の「実装後レビュー用の指示」を送信して、Issueの条件・変更ファイル・バグ・他担当との衝突・テスト不足を確認します。**重大な問題があれば修正し、もう一度レビュー**します。
 2. **本人による確認**：PowerShellで `npm run typecheck` → `npm run build` を実行。画面が接続されている担当は `npm run dev` でブラウザーを開き、実際に操作します。**自分が実際に試した内容**をメモします。
+
+**テストの順番に関する注意**：現在の`package.json`には`npm test`がありません。`typecheck`や`build`は単体テストの代わりにはなりません。自動テストが必要になったら担当IssueでEに相談してください。
 
 **画面がまだアプリに接続されていない場合**：`npm run dev` でその画面が見えなくても、勝手に `src/App.tsx` を編集しないでください。Eに接続を相談し、`not_connected`（未接続）、画面テストは`not_run`（未実施）と記載。**Dの型/APIだけの変更では画面操作テストは不要**ですが、仕様・型・テストの確認をしてください。
 
@@ -74,17 +76,17 @@ git diffと新規作成したファイル（git statusで確認）を調べて�
 - [ ] `git status`と差分、新規ファイルを自分で確認
 - [ ] やったテスト・やっていないテスト・残課題をPRに正直に記載
 
-### 4. Commit・Push・PR作成
+### 4. Commit・Push・PR作成（7ステップの⑥）
 - PowerShellで `git branch --show-current` と `git diff` を確認。**mainなら停止**。
 - 意図したファイルのみ `git add <ファイル名>` → `git diff --cached` → `git commit -m "feat: ..."` → `git push -u origin HEAD`。
 - [GitHubのPull requests](https://github.com/kot5432/vacant-house/pulls)から**base: main / compare: 自分のブランチ**でPRを作り、Issue・変更内容・実行結果と`not_run`を書いてEにレビュー依頼。
 
-### 5. Eがレビューし、mainへマージ
+### 5. Eがレビューし、mainへマージ（7ステップの⑦）
 - EがFiles changed・仕様・型チェック・操作結果・共有ファイルへの影響を確認する。
 - 修正依頼があれば**同じブランチで修正 → Commit → Push**。同じPRへ自動反映される。**作成者は勝手にmainへマージしない**。
 - Eが確認後にmainへマージして担当に連絡。
 
-### 6. Pullして次のIssueへ
+### 6. Pullして次のIssueへ（7ステップの⑦）
 - A〜DはPowerShellで `git switch main` → `git pull --ff-only origin main`。
 - **次のIssueは最新mainから新しいブランチを作成**する。マージ済みブランチは使い回さない。
 - 並行作業中の別ブランチがあれば、`git fetch origin` のあとそのブランチへ切替えて `git merge origin/main`。詳細は[操作ガイド](POWERSHELL_GIT_GUIDE.md)参照。
