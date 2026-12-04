@@ -10,6 +10,17 @@
 
 **A〜Dは最初に [初心者向け7ステップ・担当選択](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
 
+## E担当・応募準備の入口
+
+**[作品部門の応募要件・審査4軸・根拠と未検証事項・動画準備の進行表](v3/STEP12_03_TOYAMA_CONTEST_SUBMISSION_REQUIREMENTS_20261119.md)** を応募用の一本目の索引にします。新しい応募資料を増やす前に、この表の参照先を更新してください。
+
+- **問題と需要**：[需要と未検証点](v3/EVIDENCE_AND_VALIDATION.md) → [E担当の需要検証 #44](https://github.com/kot5432/vacant-house/issues/44)。公的統計はアプリ需要の実証ではありません。
+- **独自性と既存手段**：[競合比較](v3/COMPETITOR_POSITIONING_AND_FALSIFICATION_20261119.md)を根拠とし、優位性を断言しません。
+- **技術と動画**：[正式な仕様・型](v3/README.md) → [統合受入 #45](https://github.com/kot5432/vacant-house/issues/45)。実動作・コード・テスト証拠が揃った機能だけ撮影します。
+- **AIの活用**：[現行の意思決定・AI利用記録](v3/DECISION_AND_AI_LOG.md)と各PR・担当者の確認を突き合わせます。旧[AI利用申告](AI_USAGE_DISCLOSURE.md)は旧空き家案を含むため、そのまま転載しません。
+
+**2026-12-05公式確認**：作品部門は10分以内のMP4/MOV動画。応募期間は2026-12-01〜2027-01-10、チーム上限5人。コードの構成・仕組み、生成AIを使った場合の活用方法を説明。参照：[富山県の発表](https://www.pref.toyama.jp/140511/kensei/kouhou/houdou/2026/mirainodx_contest_1006.html)・[大会特設サイト](https://setupnext-project.com/)。応募・提出・本人資格は未確認のまま管理します。
+
 ## 最初に見るページ
 
 | 目的 | 開くページ |
