@@ -8,14 +8,14 @@
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
-**A〜Dは最初に [初心者向け7ステップ・担当選択](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
+**A〜Dは最初に [初心者向け7ステップ・担当選択](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。Codexへ送るコピー用指示は [Codex開発スタートガイド](CODEX_START_HERE.md) に集約しています。
 
 ## 最初に見るページ
 
 | 目的 | 開くページ |
 |---|---|
 | **自分の担当・今の作業を確認する** | **[A〜Dの担当別ガイド](roles/README.md)** |
-| **Codexで開発を始める** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** ／ [AGENTS.md](../AGENTS.md) |
+| **Codexに送る指示文（全6段階）** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** |
 | PCの準備・自分の実行結果の報告 | [ALL_MEMBERS_PC_SETUP.md](ALL_MEMBERS_PC_SETUP.md) → [Issue #55](https://github.com/kot5432/vacant-house/issues/55) |
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
 | 開発中の残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
