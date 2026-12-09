@@ -93,11 +93,15 @@ export function U02Form() {
                 <option value="undecided">未定</option>
               </select>
             </div>
+            <p className={styles.hint}>開催時期の種類を切り替えると、入力済みの日付や月は消去されます。</p>
             {dateKind === 'date' ? (
               <FormField label="開催日" name="date" type="date" value={dateValue} onChange={(event) => setDateValue(event.target.value)} />
             ) : null}
             {dateKind === 'month' ? (
               <FormField label="開催する月" name="date" type="month" value={dateValue} onChange={(event) => setDateValue(event.target.value)} />
+            ) : null}
+            {(dateKind === 'date' || dateKind === 'month') && !dateValue ? (
+              <p className={styles.hint}>日付または月が未入力の間は、正式な開催日データは作成されません。</p>
             ) : null}
           </fieldset>
 
@@ -141,6 +145,7 @@ export function U02Form() {
               <option value="yes">必要</option>
               <option value="none_identified">今のところ必要な設備はない</option>
             </SelectField>
+            <p className={styles.hint}>「必要」から別の選択に変えると、選んだ設備カテゴリは消去されます。</p>
             {equipmentNeed === 'yes' ? (
               <fieldset className={styles.checkGroup}>
                 <legend>必要そうな設備（複数選択・未選択でもかまいません）</legend>
