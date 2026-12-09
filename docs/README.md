@@ -1,17 +1,26 @@
 # 開発者向けドキュメントの入口
 
-**A〜Dが開発する際は、最初に [Codex開発スタートガイド](CODEX_START_HERE.md) を開いてください。** この1ページから担当Issue・最初のブランチ・Codexへの指示・PRまで進めます。
+**docsの全ファイル分類**：[242ファイルの分類台帳](v3/DOCUMENT_INVENTORY_20261204.md)（入口・正式決定/契約・調査/根拠・過去の設計履歴）。
 
-## まず見る4つ（全員共通）
+**どのファイルを作成・編集する？**：[A〜Dファイル担当表](roles/FILE_OWNERSHIP.md)（既存PR内のファイルと新規作成候補を区別）。
+
+
+**開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
+
+
+**A〜Dは最初に [初心者向け7ステップ・担当選択](roles/README.md) を開いてください。** いま作るもの、作らないもの、現在のPR、次のIssueを担当別に短くまとめています。操作手順が必要なら [Codex開発スタートガイド](CODEX_START_HERE.md) へ。
+
+## 最初に見るページ
 
 | 目的 | 開くページ |
 |---|---|
+| **自分の担当・今の作業を確認する** | **[A〜Dの担当別ガイド](roles/README.md)** |
 | **Codexで開発を始める** | **[CODEX_START_HERE.md](CODEX_START_HERE.md)** ／ [AGENTS.md](../AGENTS.md) |
 | PCの準備・自分の実行結果の報告 | [ALL_MEMBERS_PC_SETUP.md](ALL_MEMBERS_PC_SETUP.md) → [Issue #55](https://github.com/kot5432/vacant-house/issues/55) |
 | 仕様を確認する | **[v3の正式仕様・担当別資料](v3/README.md)** |
-| 11/23までの残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
+| 開発中の残確認事項 | [開発前チェックリスト](DEVELOPMENT_READINESS_20261121.md) |
 
-GitHub DesktopやPRの操作が分からない場合だけ [BEGINNER_START_HERE.md](BEGINNER_START_HERE.md)／[担当別の詳細説明](BEGINNER_OWNER_WORKFLOWS.md) へ。
+**Git操作はPowerShellを使います。** 初心者はまず [Fetch・Pull・Mergeの違いと作業を守る方法](POWERSHELL_GIT_GUIDE.md#はじめにfetchpullmergeの違い) を読んでください。コマンドとPRの操作も同じガイドにあります。GitHub Desktopは使用しません。
 
 ## 担当者の最初のIssue
 
@@ -30,11 +39,11 @@ Eは [#43 一次資料](https://github.com/kot5432/vacant-house/issues/43)・[#4
 
 ## 共通作業の原則
 
-**同じReactアプリを各自のブランチで編集 → 小PR → Eのレビュー → mainへ統合**。最新mainは各自のブランチに取り込みます。mainへ直接Pushしません。
+**同じReactアプリを各自のブランチで編集 → Codexで実装後レビュー → 本人がtypecheck/build・可能なら画面操作 → 小PR → Eのレビュー → mainへ統合**。最新mainは各自のブランチに取り込みます。mainへ直接Pushしません。
 
 - [共通UI/チーム開発ルール](v3/TEAM_SHARED_DEVELOPMENT_AND_UI_RULES_20261121.md)
 - [GitとPRの詳しいルール](v3/GIT_WORKFLOW_AND_BRANCH_RULES.md)・[CONTRIBUTING](../CONTRIBUTING.md)
 
-**予定**：11/23開発開始、11/29最初の小PR提出（各人の状況で調整）。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別の許可・確認が必要です。
+**開発進行中**：旧11月の提出目標ではなく12月7日開始の計画を使用します。現在の作業・期限・PR状態は担当Issueと最新PRを確認してください。CI・デプロイ・外部公開・無承認イベントの掲載・応募送信は別途判断します。
 
 **迷ったら**：Codexにはまず [AGENTS.md](../AGENTS.md) と [CODEX_START_HERE.md](CODEX_START_HERE.md)、**自分のIssue本文と最新コメント**を読ませてください。昔のSTEPを全部読ませないこと。

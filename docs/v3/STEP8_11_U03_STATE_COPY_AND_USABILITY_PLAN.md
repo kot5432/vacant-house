@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** U03の文言・使いやすさの推奨設計。実機のユーザーテストは未実施。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[U03の現行画面・エラー契約](STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)、[親タスクのみのADR-031](ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP8-⑪｜U03の優先理由・進捗・出典の状態別表示と利用者検証シナリオ（推奨設計）
 
 作成：2026-11-16。**現行アプリの既決MVP内での画面詳細案**。[ADR-003](ADR_003_PRIORITY_RULES_ADOPTED.md)、[ADR-027](ADR_027_P08_P2_NO_FACILITY_AUTO_ESCALATION.md)、[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)の正式優先順位を変更しない。旧空き家案の資産・機能なし。**画面実装／利用者テスト／法令・公式原出典の再確認は未実施**。

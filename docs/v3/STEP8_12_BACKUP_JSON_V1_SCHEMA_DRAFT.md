@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** 初回JSONの版・識別子が候補だった時点の草案。提案値はADR-029/032で決定済み。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[正式JSON Schema](contracts/backup-v1.schema.json)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP8-⑫｜初回JSONバックアップ形式・検証順序の設計草案（未承認の技術値を区別）
 
 作成：2026-11-16。**設計草案／コード・テスト実行・デプロイなし**。現行のイベント準備支援Webアプリ専用。旧空き家案は**バックアップ識別子・スキーマとも互換対象外**。既決：[ADR-015](ADR_015_JSON_BACKUP_EXPORT_IMPORT.md)〜[ADR-025](ADR_025_LEGACY_OVERSIZED_RECORD_READ_ONLY_UNTIL_FIXED.md)、[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)。

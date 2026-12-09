@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** ブラウザー互換試験の計画。試験実施済みの証拠ではない。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-014](ADR_014_MAJOR_DESKTOP_MOBILE_BROWSER_SUPPORT.md)、[現行の受入基準](STEP27_TEAM_TASK_ACCEPTANCE_AND_RELEASE_GATES_20261119.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP7-⑧｜主要ブラウザ互換性の検証行列・技術課題 v0.1
 
 **正式採用済み**：[ADR-014](ADR_014_MAJOR_DESKTOP_MOBILE_BROWSER_SUPPORT.md)により、PC・スマホの現行主要Chrome、Edge、Safari、Firefoxを検証対象とする。**本書の技術細部・最低バージョンは提案・未承認。実行試験は未実施。** 現行地域イベント準備支援Webアプリのみ。旧空き家案は対象外。

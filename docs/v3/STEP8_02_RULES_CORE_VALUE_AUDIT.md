@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** P01〜P12の設計監査。後続ADR-027/028等が正式判断。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-003](ADR_003_PRIORITY_RULES_ADOPTED.md)、[ADR-027](ADR_027_P08_P2_NO_FACILITY_AUTO_ESCALATION.md)、[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)、[現行型・判定契約](STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP8-②｜P01〜P12判定ルールと中心価値の監査（設計レビュー・推奨仕様）
 
 作成：2026-11-15。**現行プロダクトの判定設計の監査であり、未承認の優先度変更を自動採用しない。** レビュー対象：[RULE_ENGINE_CONTRACT_V1](RULE_ENGINE_CONTRACT_V1.md)、[判定表v1.1](STEP4_RULE_DECISION_TABLE_V11.md)、[ADR-002](ADR_002_NO_PHYSICAL_VENUE_SCOPE.md)、[ADR-003](ADR_003_PRIORITY_RULES_ADOPTED.md)、[ADR-004](ADR_004_EXPLICIT_RECHECK_CLEAR.md)、[ADR-026](ADR_026_U03_PROGRESS_CAS_INDEPENDENT_OF_INVALID_INPUT.md)。現行の単発・小規模地域イベント準備支援Webアプリのみ。旧空き家案・物件・所有者・マッチングとは無関係。**実装・ルール計算の実行・利用者試験・公式原ページの現行確認なし。**

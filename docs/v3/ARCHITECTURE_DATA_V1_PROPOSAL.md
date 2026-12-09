@@ -1,3 +1,6 @@
+> **⚠️ 過去資料の判定（2026-12-04）。現行仕様として実装しないでください。** 採用前の4画面構成・データ設計の提案。後続のARCHITECTURE_V1自体も履歴となっている。
+> **代わりに参照**：[ADR-030](ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)・[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)・[担当ファイル表](../roles/FILE_OWNERSHIP.md)。本文は設計上の判断経緯として保持しています。
+
 > **2026-11-15追記：本書は以前の統合草案です。** 採用技術に沿う現行設計は[ARCHITECTURE_V1.md](ARCHITECTURE_V1.md)と[DATA_DESIGN_V1.md](DATA_DESIGN_V1.md)。正式技術決定は[ADR-001](ADR_001_TECH_STACK_ADOPTED.md)。
 
 # アーキテクチャ・データ設計 v1（推奨案／2026-11-15）

@@ -1,3 +1,6 @@
+> **⚠️ 履歴・現行仕様の正本ではありません（2026-12-04整理）。** ADR-029〜032採用前の統合提案。古い保存型・API値は使わない。以下の「現行」「未決」「採用予定」「未実装」は執筆時の表現です。
+> **現時点の優先資料**：[ADR-029](ADR_029_JSON_V1_IDENTIFIERS_AND_DATE_ADOPTED.md)、[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)、[現在の型・Repository契約](STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)。元の比較・試験計画は経緯のため残し、Codexへ現在の仕様として一括投入しないでください。
+
 # STEP8-⑱｜実装前の技術契約・データ境界の統合案（設計のみ）
 
 作成：2026-11-16。**この文書で製品仕様を追加採用しない。** 現行の小規模地域イベント準備支援アプリのみ。旧空き家所有者・物件マッチングのコード・データは用いない。実装、試験実行、デプロイは行っていない。
