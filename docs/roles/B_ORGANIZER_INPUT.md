@@ -9,7 +9,7 @@
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](../v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
-> **2026-12-02版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
+> **2026-12-10版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
 
 ## 最初に毎回すること
 1. **下の「今のIssue」と「PRの状態」を確認**。すでに提出したPRがあるなら、同じ機能を作り直さない。
@@ -23,12 +23,12 @@
 
 ## 自分は何を作る？
 
-**現在のファイル**：PR #71に `src/features/organizer/U02Form.tsx` と `U02Form.module.css` が存在（**mainには未統合**）。まずレビュー対応。次の#37では `rules/deriveParentTasks.ts` などを新規作成する案。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
+**現在のファイル**：PR #71に `src/features/organizer/U02Form.tsx` と `U02Form.module.css` が存在（**main統合済み**）。最新mainから残作業を確認。次の#37では `rules/deriveParentTasks.ts` などを新規作成する案。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
 
 **「初めてイベントを企画する人」が必要事項を入力し、準備の優先順位を理解する部分**です。画面の入力・優先度判定を担当し、データを保存する仕組みはD、進捗の操作はCが担当します。
 
-- **今のIssue：[ #36 U02基本6問](https://github.com/kot5432/vacant-house/issues/36)**。すでに[PR #71（U02入力の初版）](https://github.com/kot5432/vacant-house/pull/71)が**提出済み・レビュー待ち**です（2026-12-02確認）。**同じ画面を一から作り直さず、まずレビューへの対応が次の仕事**。
-- **次のIssue：[ #37 P01〜P12判定](https://github.com/kot5432/vacant-house/issues/37)**。#36が統合されたら新しいブランチで着手する。
+- **今のIssue：[ #36 U02基本6問](https://github.com/kot5432/vacant-house/issues/36)**。すでに[PR #71（U02入力の初版）](https://github.com/kot5432/vacant-house/pull/71)が**main統合済み**です。#36はOpen。保存・画面接続の残作業を確認し、独立した#37の判定は並行可能。
+- **次のIssue：[ #37 P01〜P12判定](https://github.com/kot5432/vacant-house/issues/37)**。最新mainから新しいブランチで着手する。#36の未接続部分はD/Eと調整する。
 - 初回作業ブランチ：`feature/36-organizer-input`。PRの状態は毎回GitHubで再確認。
 
 ## #36で作るもの／確認すること
@@ -47,7 +47,7 @@
 **まだ作らない**：DのDexie/JSON保存、Cのチェック操作・U04編集、独自の別データ型。
 
 ## 他担当とのつながり
-- **D**：EventInput/Repositoryの型と保存API。Dの[PR #70](https://github.com/kot5432/vacant-house/pull/70)が未統合なら、型を二重定義しない。
+- **D**：EventInput/Repositoryの型と保存API。Dの[PR #70](https://github.com/kot5432/vacant-house/pull/70)は統合済み。mainの正式型を利用し、型を二重定義しない。
 - **C**：Bが読み取りの準備プランを作り、Cが親タスクの進捗操作を作る。両者で受け渡すprops/型を先に相談する。
 - **E**：入力体験・判定の説明の分かりやすさ、仕様遵守をレビュー。
 
@@ -61,7 +61,7 @@
 4. **確認結果をメモ**：成功・失敗・未実施を区別する。画面未接続は`not_connected`、その画面の操作テストは`not_run`。E管理の`src/App.tsx`を勝手に編集しない。
 5. **差分を見てPRを出す**：`git status`・`git diff`・新規ファイルを確認し、実際のレビュー結果とテスト結果をPRに書く。
 
-**Bの確認例**：基本6問と「未定／未回答」、入力保持、保存未接続の明示。PR #71がある場合はまずそのレビュー対応を優先し、同じ画面を作り直さない。
+**Bの確認例**：基本6問と「未定／未回答」、入力保持、保存未接続の明示。PR #71の統合済み画面を再利用し、残作業を確認する。
 
 詳しい順番とコピー用指示は[Codex共通ガイド](../CODEX_START_HERE.md)の「Codexへの実装後レビュー用の指示」、PowerShellの操作は[手順2-5以降](../POWERSHELL_GIT_GUIDE.md)を参照してください。
 
