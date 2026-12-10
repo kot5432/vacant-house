@@ -9,7 +9,7 @@
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](../v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
-> **2026-12-02版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
+> **2026-12-10版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
 
 ## 最初に毎回すること
 1. **下の「今のIssue」と「PRの状態」を確認**。すでに提出したPRがあるなら、同じ機能を作り直さない。
@@ -23,11 +23,11 @@
 
 ## 自分は何を作る？
 
-**現在のファイル**：PR #70に `src/domain/types.ts` と `src/domain/repository.ts` が存在（**mainには未統合**）。まずレビュー対応。次の#41で `src/storage/organizerDb.ts` 等を作る案。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
+**現在のファイル**：PR #70に `src/domain/types.ts` と `src/domain/repository.ts` が存在（**main統合済み**）。最新mainから検証境界の残作業を確認。次の#41で `src/storage/organizerDb.ts` 等を作る案。詳しくは[ファイル担当表](FILE_OWNERSHIP.md)。
 
 **A〜Dのアプリが共通に使う主催イベントのデータ構造と、保存・読み出し・バックアップ機能**です。最初はデータ型の契約を確定し、次にIndexedDB/Dexie、最後にJSONバックアップへ進みます。
 
-- **今のIssue：[ #40 共通データ型](https://github.com/kot5432/vacant-house/issues/40)**。[PR #70（共通型・Repository契約）](https://github.com/kot5432/vacant-house/pull/70)は**提出済み・レビュー待ち**（2026-12-02確認）。**同じ型を作り直さず、まずレビュー対応**。
+- **今のIssue：[ #40 共通データ型](https://github.com/kot5432/vacant-house/issues/40)**。[PR #70（共通型・Repository契約）](https://github.com/kot5432/vacant-house/pull/70)は**main統合済み**。#40はOpen。型を再作成せず、実行時検証の残作業と#41のAPI境界を確認する。
 - **次のIssue：[ #41 Dexie保存・U01](https://github.com/kot5432/vacant-house/issues/41)**、その次は[ #42 JSONバックアップ](https://github.com/kot5432/vacant-house/issues/42)。それぞれ**別ブランチ・別PR**。
 - 初回ブランチ：`feature/40-domain-types`。
 
