@@ -4,14 +4,14 @@
 
 ## まず自分の担当と作業場所を確認
 
-| 担当 | 最初の仕事（2026-12-04時点） | 担当別ガイド |
+| 担当 | 現在の仕事（2026-12-10時点） | 担当別ガイド |
 |---|---|---|
 | A | [#34](https://github.com/kot5432/vacant-house/issues/34)：D00の2入口・D01の承認済み0件一覧 | [A：参加](roles/A_PARTICIPATION.md) |
-| B | [#36](https://github.com/kot5432/vacant-house/issues/36)・[PR #71](https://github.com/kot5432/vacant-house/pull/71)：既存U02のレビュー対応 | [B：入力・判定](roles/B_ORGANIZER_INPUT.md) |
+| B | [#36](https://github.com/kot5432/vacant-house/issues/36)・[PR #71](https://github.com/kot5432/vacant-house/pull/71)：統合済みU02の残作業確認 → #37 | [B：入力・判定](roles/B_ORGANIZER_INPUT.md) |
 | C | [#38](https://github.com/kot5432/vacant-house/issues/38)：親P01〜P12の進捗操作（子チェックなし） | [C：進捗・編集](roles/C_PROGRESS_EDIT.md) |
-| D | [#40](https://github.com/kot5432/vacant-house/issues/40)・[PR #70](https://github.com/kot5432/vacant-house/pull/70)：既存の共通型・Repository契約のレビュー対応 | [D：型・保存](roles/D_DATA_STORAGE.md) |
+| D | [#40](https://github.com/kot5432/vacant-house/issues/40)・[PR #70](https://github.com/kot5432/vacant-house/pull/70)：統合済み共通型の検証境界確認 → #41 → #42 | [D：型・保存](roles/D_DATA_STORAGE.md) |
 
-毎回Issue・PRの最新状態を確認してください。B/DのPRがある場合、同じ機能を作り直さず既存ブランチで対応します。
+毎回Issue・PRの最新状態を確認してください。OpenのPRは既存ブランチで修正し、Mergedなら最新mainから新しいブランチで残作業・次のIssueへ進みます。現在地は[担当別ガイド](roles/README.md)を優先します。
 初回PC設定がまだなら[Windowsセットアップ](ALL_MEMBERS_PC_SETUP.md)。作業開始時は[mainの最新変更を取り込む手順](POWERSHELL_GIT_GUIDE.md#1-作業の前にmainを取り込む)に従ってから、PowerShellで `git branch --show-current` と `git status` を確認し、CodexでPC上のリポジトリのルートを開きます。mainで開発しないでください。操作方法は[初めての作業場所確認](POWERSHELL_GIT_GUIDE.md#2-1-開発する場所を確認する)。
 
 ## コピーする指示文の目次
@@ -180,7 +180,7 @@ Commit・Push・PR作成・mainマージはまだ行わないでください。
 ### 1. Issueと作業ブランチを確認
 - 下の表から自分のIssueを開き、実装範囲・完成条件・関連ADRを読む。
 - PowerShellでリポジトリのフォルダを開き、`git status` → `git fetch origin` → `git switch main` → `git pull --ff-only origin main`。
-- 最初のIssueは下表の**作成済み作業ブランチ**へ `git switch <担当のブランチ>` で切替え、`git merge origin/main` で最新mainを取り込む。**main上で機能開発しない**。
+- 未マージの最初のIssueは下表の**作成済み作業ブランチ**へ `git switch <担当のブランチ>` で切替え、`git merge origin/main` で最新mainを取り込む。**main上で機能開発しない**。
 - 未コミット変更や衝突があれば作業を破棄せずEに相談。
 
 ### 2. Codexで計画・実装
@@ -191,7 +191,7 @@ Commit・Push・PR作成・mainマージはまだ行わないでください。
 - Codexでこのリポジトリを開き、`AGENTS.md`、担当Issueの本文・最新コメント、関係するADRを確認させる。
 - **まずは説明だけ依頼**し、「今回作るもの・変更予定ファイル（main／既存PR／未作成の別）・完成条件」を自分で確認してから、**小さい範囲だけ**実装を許可する。
 - 実装後はステップ3〜5でレビュー・修正・本人による動作確認を行う。
-- **PR #70（D）・#71（B）のような提出済みPRがある場合は、毎回最新状態を確認し、レビュー対応を優先。** 同じ機能を最初から作らない。
+- **PR #70（D）・#71（B）のような提出済みPRがある場合は、毎回最新状態を確認し、Openならレビュー対応、Mergedなら残作業・次のIssueを優先。** 同じ機能を最初から作らない。
 - **画面がApp.tsxに未接続なら**、型チェック／ビルドの成功と画面操作テストを区別する。実画面操作ができない場合は`not_run`とし、Eへ接続相談。
 - **CodexにCommit/Push/PR/デプロイを先回りさせない。** Git操作は次の段階で本人が行う。
 
