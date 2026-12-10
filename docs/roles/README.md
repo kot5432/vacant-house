@@ -9,11 +9,13 @@
 | 自分 | いま最初にやること | 担当ページ |
 |---|---|---|
 | **A** | [Issue #34](https://github.com/kot5432/vacant-house/issues/34)：参加／企画の2入口と0件一覧を作る | [Aのガイド](A_PARTICIPATION.md) |
-| **B** | [PR #71](https://github.com/kot5432/vacant-house/pull/71)を確認して修正。**U02入力画面を作り直さない** | [Bのガイド](B_ORGANIZER_INPUT.md) |
+| **B** | #71統合済み。[#36](https://github.com/kot5432/vacant-house/issues/36)の残作業確認 → [#37](https://github.com/kot5432/vacant-house/issues/37)の判定実装 | [Bのガイド](B_ORGANIZER_INPUT.md) |
 | **C** | [Issue #38](https://github.com/kot5432/vacant-house/issues/38)：親P01〜P12の進捗操作を作る | [Cのガイド](C_PROGRESS_EDIT.md) |
-| **D** | [PR #70](https://github.com/kot5432/vacant-house/pull/70)を確認して修正。**共通型を作り直さない** | [Dのガイド](D_DATA_STORAGE.md) |
+| **D** | #70統合済み。[#40](https://github.com/kot5432/vacant-house/issues/40)の検証境界確認 → [#41](https://github.com/kot5432/vacant-house/issues/41)の保存実装 → #42 | [Dのガイド](D_DATA_STORAGE.md) |
 
-> **状態は変わります。** 表は2026-12-04の確認結果。作業のたびに自分のIssueとPRの最新コメントを確認してください。次に作る機能は担当ページに書いてあります。
+> **状態は変わります。** 表は2026-12-10の確認結果（A/Cのローカル進捗は未確認）。作業のたびに自分のIssueとPRの最新コメントを確認してください。次に作る機能は担当ページに書いてあります。
+
+**全員共通：** PRのマージはその差分の統合であり、Issue全体の完了ではありません。残作業・未接続を確認し、次の独立作業はEと調整して並行可能です。
 
 ## ② 7ステップで進める（毎回この順番）
 
@@ -36,7 +38,7 @@
 - **「Gitでどこを触る？」** → [PowerShellガイド](../POWERSHELL_GIT_GUIDE.md)。`main`で機能開発しない。知らない変更は消さず止まってEへ相談。
 - **「`npm run dev`したのに自分の画面が見えない」** → 作った部品が`src/App.tsx`にまだ接続されていない場合があります。**自分の失敗とは限りません**。Eに接続を相談し、`not_connected`（画面未接続）、`not_run`（その画面の操作テスト未実施）とPRに書きます。
 - **「テストは何をする？」** → 現在の`package.json`に`npm test`はありません。勝手に`npm test`を実行して成功扱いしない。まず`typecheck`・`build`・可能なら画面操作。自動テストを増やす必要がある場合はEと相談します。**Dの型だけのPRに画面操作は不要**です。
-- **「B/DのPRがもうある」** → 新しいPRを重複して作らず、**既存のPR #71/#70とその作業ブランチ**で修正します。
+- **「PRがある」** → Openなら同じブランチで修正。Mergedなら最新mainから新しいブランチを作り、残作業または次のIssueへ。Closed未マージならEに相談。
 - **「理解できない／エラーが出た」** → そのまま進めず、自分のIssueに「今何をしていた・何が起きた・何を試した」を書いてEへ相談。パスワードやトークンは貼り付けないでください。
 
 ## ④ 自分の作業を説明するテンプレート
