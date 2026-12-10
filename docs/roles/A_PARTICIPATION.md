@@ -48,7 +48,7 @@
 
 **作り終わったら、次の順番です。Codexの「大丈夫」という回答だけではPRを出しません。**
 
-1. **Codexにコードレビューを依頼**：[共通の実装後レビュー指示](../CODEX_START_HERE.md)をコピー。担当Issueと設計どおりか、バグや不要な変更を確認。
+1. **Codexにコードレビューを依頼**：[共通の実装後レビュー指示](../CODEX_START_HERE.md#codexへの実装後レビュー用の指示ad共通コピペ可)をコピー。担当Issueと設計どおりか、バグや不要な変更を確認。
 2. **問題を修正して再確認**：重大な指摘を放置しない。意味が分からなければEへ相談。
 3. **自分でコマンドを実行**：PowerShellで`npm run typecheck` → `npm run build`。画面がアプリに接続されている場合は`npm run dev`でブラウザーを開いて操作する。
 4. **確認結果をメモ**：成功・失敗・未実施を区別する。画面未接続は`not_connected`、その画面の操作テストは`not_run`。E管理の`src/App.tsx`を勝手に編集しない。
@@ -66,13 +66,7 @@
 - [ ] PRに担当範囲・変更ファイル・未実装・検証結果を書く
 
 ## Codexに送る担当専用の指示（まず説明だけ）
-```text
-私はA担当、Issue #34です。AGENTS.md、docs/roles/A_PARTICIPATION.md、
-Issue #34本文と最新コメント、ADR-030、共通UIの使い方を確認してください。
-最初はD00の2入口とD01の承認済み0件一覧だけ作ります。
-実在イベントのデータや公式リンクは創作しないでください。
-編集前に、今回の範囲・変更予定ファイル・動作確認方法と他担当への影響を説明してください。
-まだ編集・Commit・Pushはしないでください。
-```
+
+**コピー用の指示文は[共通Codexガイドのステップ1](../CODEX_START_HERE.md#codexへの最初の指示ad共通この1つを使う)に統一しました。** 自分の担当と現在のIssue番号を入れて送信し、この担当ページを参照させます。計画確認後は[ステップ2の実装開始指示](../CODEX_START_HERE.md#実装開始の指示)を使用してください。
 
 関連：[ADR-030](../v3/ADR_030_TOYAMA_PARTICIPATE_AND_ORGANIZE_MVP_SCOPE_ADOPTED.md)／[共通UI](../v3/SHARED_UI_IMPLEMENTATION_AND_OWNERSHIP_20261121.md)／[画面契約](../v3/STEP14_SCREEN_BEHAVIOR_AND_ERROR_MATRIX_20261119.md)

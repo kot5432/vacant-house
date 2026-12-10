@@ -13,7 +13,7 @@
 
 1. 自分の担当（A/B/C/D）を選び、**今日のIssue・提出済みPR**を確認する。
 2. [ファイル担当表](roles/FILE_OWNERSHIP.md)で、触ってよいファイル・共有部分を確認する。
-3. [Codex開発ガイド](CODEX_START_HERE.md)の**最初の指示**をコピーし、計画を理解してから実装。
+3. [Codex開発ガイド](CODEX_START_HERE.md)にコピー用指示文を集約。計画を理解してから実装し、レビュー・修正・動作確認・PR前報告まで同じページから指示する。担当別ガイド・操作ガイドには重複した正式指示文を置かない。
 4. 完成後に**Codexコードレビュー → 本人がtypecheck/build・可能ならdevで操作確認**する。
 5. [PowerShell操作ガイド](POWERSHELL_GIT_GUIDE.md)で差分・Commit・Pushを確認してPRを出し、Eがレビュー・マージ。
 

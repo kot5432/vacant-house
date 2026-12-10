@@ -15,7 +15,7 @@
 |---|---|
 | **自分が今何を作るか** | **[A〜D担当別ガイド](docs/roles/README.md)** |
 | **いつまでに進めるか** | **[12月7日開始の開発スケジュール](docs/v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)** |
-| **どうやって開発するか** | [Codex開発スタート](docs/CODEX_START_HERE.md) |
+| **Codexに送る指示文（全6段階）** | **[この1ページからコピー](docs/CODEX_START_HERE.md)** |
 | **Git・Commit・Push・PRの操作** | [PowerShell + Git操作ガイド](docs/POWERSHELL_GIT_GUIDE.md) |
 | **初回PCセットアップ** | [Windowsセットアップ](docs/ALL_MEMBERS_PC_SETUP.md) |
 | **正式な仕様・設計** | [v3採用済み仕様の索引](docs/v3/README.md) |

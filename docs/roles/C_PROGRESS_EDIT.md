@@ -53,7 +53,7 @@
 
 **作り終わったら、次の順番です。Codexの「大丈夫」という回答だけではPRを出しません。**
 
-1. **Codexにコードレビューを依頼**：[共通の実装後レビュー指示](../CODEX_START_HERE.md)をコピー。担当Issueと設計どおりか、バグや不要な変更を確認。
+1. **Codexにコードレビューを依頼**：[共通の実装後レビュー指示](../CODEX_START_HERE.md#codexへの実装後レビュー用の指示ad共通コピペ可)をコピー。担当Issueと設計どおりか、バグや不要な変更を確認。
 2. **問題を修正して再確認**：重大な指摘を放置しない。意味が分からなければEへ相談。
 3. **自分でコマンドを実行**：PowerShellで`npm run typecheck` → `npm run build`。画面がアプリに接続されている場合は`npm run dev`でブラウザーを開いて操作する。
 4. **確認結果をメモ**：成功・失敗・未実施を区別する。画面未接続は`not_connected`、その画面の操作テストは`not_run`。E管理の`src/App.tsx`を勝手に編集しない。
@@ -71,13 +71,7 @@
 - [ ] 狭い画面・キーボード操作・型チェック／ビルドの結果（または`not_run`）を記録
 
 ## Codexに送る担当専用の指示（まず説明だけ）
-```text
-私はC担当でIssue #38を開発します。AGENTS.md、docs/roles/C_PROGRESS_EDIT.md、
-Issue #38の最新コメント、ADR-031とADR-032、保存型契約を確認してください。
-最初はU03の親12タスク進捗操作だけを作り、子チェックは追加しません。
-Bのカード本文とDの保存を勝手に実装せず、接続に必要な型・propsを整理してください。
-実装前に変更ファイル、手で試す方法、未完成部分を説明してください。
-まだ編集・Commit・Pushはしないでください。
-```
+
+**コピー用の指示文は[共通Codexガイドのステップ1](../CODEX_START_HERE.md#codexへの最初の指示ad共通この1つを使う)に統一しました。** 自分の担当と現在のIssue番号を入れて送信し、この担当ページを参照させます。計画確認後は[ステップ2の実装開始指示](../CODEX_START_HERE.md#実装開始の指示)を使用してください。
 
 関連：[ADR-031](../v3/ADR_031_PARENT_TASK_PROGRESS_ONLY_NO_CHILD_CHECKS_ADOPTED.md)／[状態遷移](../v3/STEP26_SAVE_EDIT_RECHECK_STATE_TRANSITIONS_20261119.md)／[型・API契約](../v3/STEP25_TYPESCRIPT_DOMAIN_TYPES_AND_REPOSITORY_SIGNATURES_20261119.md)
