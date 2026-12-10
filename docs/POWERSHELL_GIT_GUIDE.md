@@ -85,7 +85,9 @@ git pull --ff-only origin main
 
 `git switch main` / `git pull` で未コミット変更・衝突が出たらそこで止める。**`git reset --hard`、`git clean -fd`、`git push --force` は実行しない**。
 
-### 最初のIssueでは、すでに作成されたブランチを利用
+### 未マージの最初のIssueでは、すでに作成されたブランチを利用
+
+B #71・D #70は統合済み（12/10）。古いブランチを再利用せず、下の新しいブランチの手順へ。残作業のIssue番号は担当別ガイドを確認。
 | 担当 | Issue | 既存ブランチ |
 |---|---|---|
 | A | #34 | `feature/34-participation-entry` |
@@ -141,7 +143,7 @@ git switch -c feature/35-activity-detail
 2. [ステップ1：最初の指示](CODEX_START_HERE.md#codexへの最初の指示ad共通この1つを使う)をコピーし、担当A/B/C/DとIssue #XXを置き換えてCodexに送る。
 3. Codexの回答を確認し、**計画だけ**出た段階で止める。編集開始は本人が確認してから。
 
-**すでにPR提出済みのB（#71）・D（#70）は最新PRとコメントを確認してから修正**。状態は毎回GitHubで再確認してください。Issueにアクセスできなければ、そのことを伝え、Issue本文とコメントをCodexへ共有してください。
+**B（#71）・D（#70）は統合済み。最新mainを取り込み、残作業・次のIssueを確認**。状態は毎回GitHubで再確認してください。Issueにアクセスできなければ、そのことを伝え、Issue本文とコメントをCodexへ共有してください。
 
 ### 2-3. Codexの「実装前の説明」を自分で確認する
 
