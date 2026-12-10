@@ -10,7 +10,7 @@
 |---|---|---|
 | **A** | [Issue #34](https://github.com/kot5432/vacant-house/issues/34)：参加／企画の2入口と0件一覧を作る | [Aのガイド](A_PARTICIPATION.md) |
 | **B** | #71統合済み。[#36](https://github.com/kot5432/vacant-house/issues/36)の残作業確認 → [#37](https://github.com/kot5432/vacant-house/issues/37)の判定実装 | [Bのガイド](B_ORGANIZER_INPUT.md) |
-| **C** | [Issue #38](https://github.com/kot5432/vacant-house/issues/38)：親P01〜P12の進捗操作を作る | [Cのガイド](C_PROGRESS_EDIT.md) |
+| **C** | [Issue #38](https://github.com/kot5432/vacant-house/issues/38)：親P01〜P12の進捗操作を作る（#70統合済み、最新mainの正式型を利用） | [Cのガイド](C_PROGRESS_EDIT.md) |
 | **D** | #70統合済み。[#40](https://github.com/kot5432/vacant-house/issues/40)の検証境界確認 → [#41](https://github.com/kot5432/vacant-house/issues/41)の保存実装 → #42 | [Dのガイド](D_DATA_STORAGE.md) |
 
 > **状態は変わります。** 表は2026-12-10の確認結果（A/Cのローカル進捗は未確認）。作業のたびに自分のIssueとPRの最新コメントを確認してください。次に作る機能は担当ページに書いてあります。
