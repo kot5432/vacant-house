@@ -143,6 +143,9 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P09':
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
+        if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {
+          task.priority = 'P2'
+        }
         task.reasonText = '建物の設備確認は対象外ですが、開催方法に応じた必要な環境は今の回答だけでは判断できません。'
         task.nextAction = '開催方法に必要な環境や備品を確認する'
       } else if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {

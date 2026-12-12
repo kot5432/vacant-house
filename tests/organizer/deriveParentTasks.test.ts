@@ -86,9 +86,19 @@ test('keeps general P07-P09 checks for no_physical_venue without inventing a for
   }
   assert.equal(tasks.get('P07')?.priority, 'P3')
   assert.equal(tasks.get('P08')?.priority, 'P2')
-  assert.equal(tasks.get('P09')?.priority, 'P3')
+  assert.equal(tasks.get('P09')?.priority, 'P2')
   assert.match(tasks.get('P07')?.reasonText ?? '', /開催方法/)
   assert.doesNotMatch(tasks.get('P07')?.reasonText ?? '', /オンライン開催です/)
+})
+
+test('keeps P09 at P3 when equipment is unanswered and there is no physical venue', () => {
+  const tasks = byId(makeInput({
+    venueStatus: 'no_physical_venue',
+    equipmentNeed: { kind: 'unanswered' },
+  }))
+
+  assert.equal(tasks.get('P09')?.applicable, 'needs_information')
+  assert.equal(tasks.get('P09')?.priority, 'P3')
 })
 
 test('does not mutate the input', () => {
