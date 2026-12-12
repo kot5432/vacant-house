@@ -9,7 +9,7 @@
 **開発スケジュール（2026/12/7開始）**：[担当別の週ごとの目標と期限](../v3/TEAM_INDIVIDUAL_DEVELOPMENT_SCHEDULE_PROPOSAL_20261121.md)。旧11月の期限ではなくこちらを参照。すでに提出したPRは再作成しない。
 
 
-> **2026-12-02版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
+> **2026-12-10版｜このページは担当者の「今やること」を示す入口です。** 仕様は担当Issueと採用済みADRを優先します。過去のIssue本文にあるGitHub Desktop・11月の予定・環境未完成の記述は古い情報です。PC操作の共通手順は[PowerShell + Git](../POWERSHELL_GIT_GUIDE.md)、Codexの操作は[同ガイドの手順2](../POWERSHELL_GIT_GUIDE.md#2-codexで開発する初めてでも迷わない手順)を見てください。
 
 ## 最初に毎回すること
 1. **下の「今のIssue」と「PRの状態」を確認**。すでに提出したPRがあるなら、同じ機能を作り直さない。
@@ -46,7 +46,7 @@
 
 ## 他担当とのつながり
 - **B**：P01〜P12の表示カードと優先度はB。Cは操作部分だけを担当する。必要なpropsを相談する。
-- **D**：状態の正式型、保存API、期待revision、競合エラーを共有する。[PR #70](https://github.com/kot5432/vacant-house/pull/70)の内容を確認。
+- **D**：状態の正式型、保存API、期待revision、競合エラーを共有する。[PR #70](https://github.com/kot5432/vacant-house/pull/70)はmain統合済み。既存作業を保持して最新mainを担当ブランチに取り込み、`src/domain/types.ts`・`src/domain/repository.ts`を参照。保存実体は#41。
 - **E**：操作の分かりやすさと保存・失敗時の表示をレビュー。
 
 ## 実装後からPRまで（初心者向け）
