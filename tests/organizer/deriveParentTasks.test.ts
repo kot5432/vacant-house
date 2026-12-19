@@ -40,6 +40,16 @@ test('derives all twelve tasks in priority then task ID order', () => {
     .map((task) => task.taskId))
 })
 
+test('returns each parent task ID exactly once', () => {
+  const ids = deriveParentTasks(makeInput()).map((task) => task.taskId)
+
+  assert.equal(new Set(ids).size, ids.length)
+  assert.deepEqual([...ids].sort(), [
+    'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+    'P07', 'P08', 'P09', 'P10', 'P11', 'P12',
+  ])
+})
+
 test('applies only the adopted limited P2 branches and keeps unanswered distinct', () => {
   const base = makeInput()
   const basePriorities = byId(base)
@@ -62,7 +72,9 @@ test('applies only the adopted limited P2 branches and keeps unanswered distinct
 
 test('preserves adopted P05/P08 priorities and fixed P3 tasks', () => {
   for (const audience of ['minors', 'both'] as const) {
-    assert.equal(byId(makeInput({ audience })).get('P05')?.priority, 'P1')
+    const task = byId(makeInput({ audience })).get('P05')
+    assert.equal(task?.priority, 'P1')
+    assert.match(task?.reasonText ?? '', /未成年.*見守り.*先に確認/)
   }
   for (const audience of ['adults', 'undecided'] as const) {
     assert.equal(byId(makeInput({ audience })).get('P05')?.priority, 'P2')

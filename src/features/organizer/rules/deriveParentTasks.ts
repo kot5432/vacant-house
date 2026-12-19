@@ -108,7 +108,9 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     }
     case 'P05':
       task.priority = input.audience === 'minors' || input.audience === 'both' ? 'P1' : 'P2'
-      task.reasonText = '参加対象に応じて安全・見守りを確認します。'
+      task.reasonText = input.audience === 'minors' || input.audience === 'both'
+        ? '未成年の参加があるため、当日に誰が見守り、困ったときにどう連絡するかを先に確認します。'
+        : '参加対象に合わせて、当日の安全や困ったときの連絡方法を確認します。'
       task.nextAction = '安全上気になる点と当日の連絡方法を確認する'
       break
     case 'P06':
@@ -118,7 +120,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P07':
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
-        task.reasonText = '建物の会場を使わない場合も、開催方法や場所に応じた確認が残ります。'
+        task.reasonText = '物理的な会場を設けない場合も、開催方法や場所に応じた確認が残ります。'
         task.nextAction = '開催方法や場所の利用条件を確認する先を考える'
       } else if (input.venueStatus === 'undecided' || input.venueStatus === 'candidate') {
         task.priority = 'P2'
@@ -133,7 +135,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
       task.priority = 'P2'
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
-        task.reasonText = '建物を使わない場合も、開催方法や場所の利用条件を確認する必要があるかは、今の回答だけでは判断できません。'
+        task.reasonText = '物理的な会場を設けない場合も、開催方法や場所の利用条件を確認する必要があるかは、今の回答だけでは判断できません。'
         task.nextAction = '開催方法に応じた利用条件の確認先を探す'
       } else {
         task.reasonText = '利用する会場・場所の条件を確認しましょう。'
@@ -146,7 +148,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
         if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {
           task.priority = 'P2'
         }
-        task.reasonText = '建物の設備確認は対象外ですが、開催方法に応じた必要な環境は今の回答だけでは判断できません。'
+        task.reasonText = '物理的な会場を設けない場合、会場の設備確認は対象外ですが、開催方法に必要な環境は今の回答だけでは判断できません。'
         task.nextAction = '開催方法に必要な環境や備品を確認する'
       } else if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {
         task.priority = 'P2'
