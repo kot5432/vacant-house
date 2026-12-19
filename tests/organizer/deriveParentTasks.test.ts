@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { EventInput, TaskId } from '../../src/domain/types.ts'
 import { deriveParentTasks } from '../../src/features/organizer/rules/deriveParentTasks.ts'
+import type { PriorityReasonCode, TaskPriority } from '../../src/features/organizer/rules/deriveParentTasks.ts'
 
 function makeInput(overrides: Partial<EventInput> = {}): EventInput {
   return {
@@ -111,6 +112,81 @@ test('keeps P09 at P3 when equipment is unanswered and there is no physical venu
 
   assert.equal(tasks.get('P09')?.applicable, 'needs_information')
   assert.equal(tasks.get('P09')?.priority, 'P3')
+})
+
+test('derives a reason code for every parent without inferring missing answers', () => {
+  const tasks = byId(makeInput())
+  const expected: [TaskId, TaskPriority, PriorityReasonCode][] = [
+    ['P01', 'P3', 'CONTENT_GENERAL'], ['P02', 'P3', 'AUDIENCE_GENERAL'],
+    ['P03', 'P3', 'SCHEDULE_GENERAL'], ['P04', 'P3', 'RESPONSIBLE_GENERAL'],
+    ['P05', 'P2', 'SAFETY_GENERAL'], ['P06', 'P3', 'RUN_OF_SHOW_GENERAL'],
+    ['P07', 'P3', 'VENUE_GENERAL'], ['P08', 'P2', 'FACILITY_CONDITIONS_CHECK'],
+    ['P09', 'P3', 'EQUIPMENT_GENERAL'], ['P10', 'P3', 'ANNOUNCEMENT_GENERAL'],
+    ['P11', 'P3', 'CONTACT_GENERAL'], ['P12', 'P3', 'FINAL_REVIEW_GENERAL'],
+  ]
+  for (const [id, priority, code] of expected) {
+    assert.equal(tasks.get(id)?.priority, priority, id)
+    assert.deepEqual(tasks.get(id)?.priorityReasonCodes, [code], id)
+    assert.ok(tasks.get(id)?.reasonText, id)
+  }
+})
+
+test('keeps priority, reason codes and explanations consistent at branch boundaries', () => {
+  const cases: {
+    input: Partial<EventInput>
+    id: TaskId
+    priority: TaskPriority
+    codes: PriorityReasonCode[]
+    reason: RegExp
+  }[] = [
+    { input: { eventType: 'other' }, id: 'P01', priority: 'P2', codes: ['CONTENT_OTHER'], reason: /内容/ },
+    { input: { audience: 'undecided' }, id: 'P02', priority: 'P2', codes: ['AUDIENCE_UNDECIDED'], reason: /参加する人/ },
+    { input: { date: { kind: 'month', value: '2027-06' } }, id: 'P03', priority: 'P2', codes: ['SCHEDULE_MONTH_ONLY'], reason: /開催月/ },
+    { input: { date: { kind: 'undecided' } }, id: 'P03', priority: 'P2', codes: ['SCHEDULE_UNDECIDED'], reason: /開催時期/ },
+    { input: { organizerForm: 'undecided', responsible: { kind: 'undecided' } }, id: 'P04', priority: 'P2', codes: ['ORGANIZER_UNDECIDED', 'RESPONSIBLE_UNDECIDED'], reason: /運営担当/ },
+    { input: { responsible: { kind: 'answered', value: 'not_decided' } }, id: 'P04', priority: 'P2', codes: ['RESPONSIBLE_UNDECIDED'], reason: /運営担当/ },
+    { input: { audience: 'minors' }, id: 'P05', priority: 'P1', codes: ['AUDIENCE_INCLUDES_MINORS'], reason: /未成年.*見守り/ },
+    { input: { audience: 'both' }, id: 'P05', priority: 'P1', codes: ['AUDIENCE_INCLUDES_MINORS'], reason: /未成年.*見守り/ },
+    { input: { audience: 'undecided' }, id: 'P05', priority: 'P2', codes: ['SAFETY_GENERAL'], reason: /参加対象/ },
+    { input: { venueStatus: 'undecided' }, id: 'P07', priority: 'P2', codes: ['VENUE_UNDECIDED'], reason: /会場/ },
+    { input: { venueStatus: 'candidate' }, id: 'P07', priority: 'P2', codes: ['VENUE_CANDIDATE'], reason: /会場/ },
+    { input: { venueStatus: 'no_physical_venue' }, id: 'P08', priority: 'P2', codes: ['FACILITY_CONDITIONS_CHECK', 'VENUE_NO_PHYSICAL'], reason: /物理的な会場/ },
+    { input: { equipmentNeed: { kind: 'answered', value: 'yes' } }, id: 'P09', priority: 'P2', codes: ['EQUIPMENT_SPECIFIED'], reason: /備品/ },
+    { input: { venueStatus: 'no_physical_venue', equipmentNeed: { kind: 'answered', value: 'yes' } }, id: 'P09', priority: 'P2', codes: ['EQUIPMENT_SPECIFIED', 'VENUE_NO_PHYSICAL'], reason: /設備が必要.*物理的な会場/ },
+    { input: { venueStatus: 'no_physical_venue' }, id: 'P09', priority: 'P3', codes: ['VENUE_NO_PHYSICAL'], reason: /今の回答だけでは判断できません/ },
+  ]
+  for (const { input, id, priority, codes, reason } of cases) {
+    const task = byId(makeInput(input)).get(id)
+    assert.equal(task?.priority, priority, id)
+    assert.deepEqual(task?.priorityReasonCodes, codes, id)
+    assert.equal(new Set(task?.priorityReasonCodes).size, codes.length, id)
+    assert.match(task?.reasonText ?? '', reason, id)
+  }
+})
+
+test('returns nonempty, unique reason codes across combined input conditions', () => {
+  const organizers = ['solo', 'group', 'undecided'] as const
+  const responsibleAnswers = [
+    { kind: 'unanswered' }, { kind: 'undecided' },
+    { kind: 'answered', value: 'decided' }, { kind: 'answered', value: 'not_decided' },
+  ] as const
+  const venues = ['undecided', 'candidate', 'confirmed', 'no_physical_venue'] as const
+  const equipmentAnswers = [
+    { kind: 'unanswered' }, { kind: 'undecided' },
+    { kind: 'answered', value: 'yes' }, { kind: 'answered', value: 'none_identified' },
+  ] as const
+  for (const organizerForm of organizers) {
+    for (const responsible of responsibleAnswers) {
+      for (const venueStatus of venues) {
+        for (const equipmentNeed of equipmentAnswers) {
+          for (const task of deriveParentTasks(makeInput({ organizerForm, responsible, venueStatus, equipmentNeed }))) {
+            assert.ok(task.priorityReasonCodes.length > 0, task.taskId)
+            assert.equal(new Set(task.priorityReasonCodes).size, task.priorityReasonCodes.length, task.taskId)
+          }
+        }
+      }
+    }
+  }
 })
 
 test('does not mutate the input', () => {

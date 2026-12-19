@@ -17,7 +17,7 @@
 | taskId / area | 安定ID・4領域 |
 | applicable | `yes / no / needs_information`。本人の手動「対象外」と独立 |
 | priority | P1 / P2 / P3、非該当の場合null |
-| reasonCodes | 版管理された理由IDの配列 |
+| reasonCodes | 旧資料での表記。現行の表示用フィールドは `priorityReasonCodes`。第13節参照 |
 | reasonText / nextAction | 確認可能な入力に根差した説明・次の行動 |
 | progress | 未着手／進行中／完了／対象外（本人の操作） |
 | needsRecheck / recheckReasonCodes | 変更前の確認前提が失効したか |
@@ -143,7 +143,7 @@
 
 [STEP8-② P01〜P12ルール監査](STEP8_02_RULES_CORE_VALUE_AUDIT.md)で12タスクの入力根拠・次の一歩・誤断定禁止をレビュー。**確定済みのP05（未成年等P1/成人・未定P2）、P08物理会場なし親P2、同優先度タスクID昇順は変更しない**。P01〜P04/P06〜P12の多くの昇格細則は現状「推奨・未検証」と区別し、特に**P08施設固有条件でP1へ自動昇格**するかは[STEP8-③](STEP8_03_FACILITY_P08_PRIORITY_GATE.md)で本人承認待ち。条件・法定要否・行政期限を推測しない。P06/P12の14日前という未採用の数値を使わない。
 
-[ADR-026](ADR_026_U03_PROGRESS_CAS_INDEPENDENT_OF_INVALID_INPUT.md)に従い、ルールエンジンが導出するapplicable/priority/reasonCodesと、U03で**本人が保存するprogressByTask/needsRecheckは別レイヤ**。進捗保存は最新revisionのCASを用い、EventInput・他タスク・公式出典の導出結果を無断変更しない。旧入力がバイト制限を超えていても進捗記録を止めない設計とする。**実際の判定計算・CAS試験は未実施**。
+[ADR-026](ADR_026_U03_PROGRESS_CAS_INDEPENDENT_OF_INVALID_INPUT.md)に従い、ルールエンジンが導出するapplicable/priority/priorityReasonCodes（旧表記reasonCodes）と、U03で**本人が保存するprogressByTask/needsRecheckは別レイヤ**。進捗保存は最新revisionのCASを用い、EventInput・他タスク・公式出典の導出結果を無断変更しない。旧入力がバイト制限を超えていても進捗記録を止めない設計とする。**実際の判定計算・CAS試験は未実施**。
 
 ## 2026-11-16｜P08固定の優先境界（ADR-027正式採用）
 
@@ -167,6 +167,39 @@
 **P05はADR-003**：未成年のみ／両方ならP1、成人のみ／未定ならP2。**P08はADR-027**：P2基本、施設固有条件だけでP1自動昇格なし、物理会場なしは親`needs_information`・P2。**P06/P10/P11/P12はP3固定**。物理会場なしのP07/P09親は`needs_information`・P3で一般確認を維持、建物専用の子項目のみ非該当（ADR-002）。過去の本書にある「P08が施設出典でP1候補」は**不採用**。
 
 入力は[STEP6-②](STEP6_02_VALIDATION_CONTRACT.md)の実在する6問と任意`responsible/equipmentNeed`のみ。「企画整理希望」「人数検討希望」等の存在しないフラグは禁止。優先度は進捗やrevisionを変更せず導出し、未解決タスクは**P1→P2→P3・同区分taskId昇順**。詳細・受入：[ADR-028](ADR_028_LIMITED_P2_PRIORITY_BY_EXISTING_INPUTS.md)。**この節が過去の未採用の優先候補表より優先する。実装・試験実行なし。**
+
+## 13. 優先理由コード（現行契約）
+
+[ADR-032](ADR_032_TECHNICAL_V1_DATA_RECHECK_EQUIPMENT_AND_API_ADOPTED.md)に従い、表示用の `priorityReasonCodes` は現在の入力から導出する `PriorityReasonCode[]` とする。旧表記 `reasonCodes` はこの表示用コードを指す。保存用の `recheckReasonCodes` とは用途が異なり、`priorityReasonCodes` は保存しない。旧表記を保存フィールドや API の別名として追加しない。
+
+| タスク | コード | 条件・意味 |
+|---|---|---|
+| P01 | `CONTENT_OTHER` | 内容が other。具体化を優先する P2 |
+| P01 | `CONTENT_GENERAL` | その他の内容整理。P3 |
+| P02 | `AUDIENCE_UNDECIDED` | 参加対象が明示的に未定。P2 |
+| P02 | `AUDIENCE_GENERAL` | 参加対象・人数の一般確認。P3 |
+| P03 | `SCHEDULE_MONTH_ONLY` | 開催月のみ決定。P2 |
+| P03 | `SCHEDULE_UNDECIDED` | 開催時期が未定。P2 |
+| P03 | `SCHEDULE_GENERAL` | 時期・費用の一般確認。P3 |
+| P04 | `ORGANIZER_UNDECIDED` | 運営形態が未定。P2 |
+| P04 | `RESPONSIBLE_UNDECIDED` | 責任者が明示的に未定または answered/not_decided。P2 |
+| P04 | `RESPONSIBLE_GENERAL` | 上記に該当しない運営体制の一般確認。P3。未回答を未定とみなさない |
+| P05 | `AUDIENCE_INCLUDES_MINORS` | 未成年のみ／両方。見守りと連絡方法の確認を先に行う P1 |
+| P05 | `SAFETY_GENERAL` | 成人のみ／参加対象未定。一般安全確認の P2 |
+| P06 | `RUN_OF_SHOW_GENERAL` | 当日の進行・連絡方法の一般確認。P3 |
+| P07 | `VENUE_UNDECIDED` / `VENUE_CANDIDATE` | 会場が未定／候補。P2 |
+| P07 | `VENUE_GENERAL` | 会場確定時の利用方法の一般確認。P3 |
+| P07 | `VENUE_NO_PHYSICAL` | 物理的な会場を設けない。オンライン開催とは限らない。P3、needs_information |
+| P08 | `FACILITY_CONDITIONS_CHECK` | 利用条件の一般確認。P2。申請義務や許可済みを意味しない |
+| P09 | `EQUIPMENT_SPECIFIED` | equipmentNeed=answered/yes。P2 |
+| P09 | `EQUIPMENT_GENERAL` | 物理会場なし以外で設備ありの明示回答がない場合の一般確認。P3 |
+| P10 | `ANNOUNCEMENT_GENERAL` | 募集・告知の一般確認。P3 |
+| P11 | `CONTACT_GENERAL` | 参加方法・連絡の一般確認。P3 |
+| P12 | `FINAL_REVIEW_GENERAL` | 開催前の一般確認。P3 |
+
+P08 は物理的な会場を設けない場合も `FACILITY_CONDITIONS_CHECK` を維持し、`VENUE_NO_PHYSICAL` を追加して needs_information とする。P09 は同条件で `VENUE_NO_PHYSICAL` を使い、設備ありの明示回答がある場合だけ先頭に `EQUIPMENT_SPECIFIED` を追加して P2 とする。それ以外は P3 とし、どちらも needs_information とする。未回答を設備不要へ変換しない。
+
+配列は空にせず、重複させない。優先度の理由を先に、補足条件を後に置く。P04 は運営形態、責任者の順、P08 は施設条件、会場条件の順、P09 は設備、会場条件の順とする。該当する条件だけを含め、コードの辞書順には並べ替えない。理由文は同じ入力条件に対応させ、許可や申請の要否を断定しない。
 
 ## STEP8-⑩｜実際の保存フィールドと判定条件の対応（技術設計・未実装）
 
