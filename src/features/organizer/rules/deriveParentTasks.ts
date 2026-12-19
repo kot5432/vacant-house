@@ -3,6 +3,19 @@ import type { EventInput, TaskId } from '../../../domain/types'
 export type TaskPriority = 'P1' | 'P2' | 'P3'
 export type TaskApplicability = 'yes' | 'needs_information'
 
+/** Display reasons derived from input. These are never stored as progress. */
+export type PriorityReasonCode =
+  | 'CONTENT_GENERAL' | 'CONTENT_OTHER'
+  | 'AUDIENCE_GENERAL' | 'AUDIENCE_UNDECIDED'
+  | 'SCHEDULE_GENERAL' | 'SCHEDULE_MONTH_ONLY' | 'SCHEDULE_UNDECIDED'
+  | 'RESPONSIBLE_GENERAL' | 'ORGANIZER_UNDECIDED' | 'RESPONSIBLE_UNDECIDED'
+  | 'SAFETY_GENERAL' | 'AUDIENCE_INCLUDES_MINORS'
+  | 'RUN_OF_SHOW_GENERAL'
+  | 'VENUE_GENERAL' | 'VENUE_UNDECIDED' | 'VENUE_CANDIDATE' | 'VENUE_NO_PHYSICAL'
+  | 'FACILITY_CONDITIONS_CHECK'
+  | 'EQUIPMENT_GENERAL' | 'EQUIPMENT_SPECIFIED'
+  | 'ANNOUNCEMENT_GENERAL' | 'CONTACT_GENERAL' | 'FINAL_REVIEW_GENERAL'
+
 /** A read-only view derived from the current EventInput. It is never persisted. */
 export type DerivedParentTask = {
   taskId: TaskId
@@ -10,6 +23,7 @@ export type DerivedParentTask = {
   title: string
   applicable: TaskApplicability
   priority: TaskPriority
+  priorityReasonCodes: PriorityReasonCode[]
   reasonText: string
   nextAction: string
 }
@@ -36,6 +50,13 @@ const TASK_IDS: TaskId[] = [
   'P07', 'P08', 'P09', 'P10', 'P11', 'P12',
 ]
 
+const GENERAL_REASON_CODES: Record<TaskId, PriorityReasonCode> = {
+  P01: 'CONTENT_GENERAL', P02: 'AUDIENCE_GENERAL', P03: 'SCHEDULE_GENERAL',
+  P04: 'RESPONSIBLE_GENERAL', P05: 'SAFETY_GENERAL', P06: 'RUN_OF_SHOW_GENERAL',
+  P07: 'VENUE_GENERAL', P08: 'FACILITY_CONDITIONS_CHECK', P09: 'EQUIPMENT_GENERAL',
+  P10: 'ANNOUNCEMENT_GENERAL', P11: 'CONTACT_GENERAL', P12: 'FINAL_REVIEW_GENERAL',
+}
+
 const PRIORITY_RANK: Record<TaskPriority, number> = { P1: 1, P2: 2, P3: 3 }
 
 /**
@@ -56,6 +77,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     ...base,
     applicable: 'yes',
     priority: 'P3',
+    priorityReasonCodes: [GENERAL_REASON_CODES[taskId]],
     reasonText: '準備の全体像を整理するための一般的な確認です。',
     nextAction: 'この項目について確認したいことを書き出す',
   }
@@ -64,6 +86,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P01':
       if (input.eventType === 'other') {
         task.priority = 'P2'
+        task.priorityReasonCodes = ['CONTENT_OTHER']
         task.reasonText = 'イベントの内容をもう少し整理すると、次の準備を決めやすくなります。'
         task.nextAction = '実施したい体験を一文でまとめる'
       } else {
@@ -74,6 +97,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P02':
       if (input.audience === 'undecided') {
         task.priority = 'P2'
+        task.priorityReasonCodes = ['AUDIENCE_UNDECIDED']
         task.reasonText = '参加する人の範囲を決めると、準備の目安が立てやすくなります。'
         task.nextAction = '対象を候補から考える'
       } else {
@@ -84,6 +108,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P03':
       if (input.date.kind === 'month' || input.date.kind === 'undecided') {
         task.priority = 'P2'
+        task.priorityReasonCodes = [input.date.kind === 'month' ? 'SCHEDULE_MONTH_ONLY' : 'SCHEDULE_UNDECIDED']
         task.reasonText = input.date.kind === 'month'
           ? '開催月は決まっています。具体的な日程の確認が次の手掛かりになります。'
           : '開催時期を考えると、次の準備を整理しやすくなります。'
@@ -98,6 +123,9 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
         || (input.responsible.kind === 'answered' && input.responsible.value === 'not_decided')
       if (input.organizerForm === 'undecided' || responsibleNotDecided) {
         task.priority = 'P2'
+        task.priorityReasonCodes = []
+        if (input.organizerForm === 'undecided') task.priorityReasonCodes.push('ORGANIZER_UNDECIDED')
+        if (responsibleNotDecided) task.priorityReasonCodes.push('RESPONSIBLE_UNDECIDED')
         task.reasonText = '運営担当を整理すると、当日の役割を考えやすくなります。'
         task.nextAction = '担当候補と連絡方法を考える'
       } else {
@@ -108,6 +136,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     }
     case 'P05':
       task.priority = input.audience === 'minors' || input.audience === 'both' ? 'P1' : 'P2'
+      if (task.priority === 'P1') task.priorityReasonCodes = ['AUDIENCE_INCLUDES_MINORS']
       task.reasonText = input.audience === 'minors' || input.audience === 'both'
         ? '未成年の参加があるため、当日に誰が見守り、困ったときにどう連絡するかを先に確認します。'
         : '参加対象に合わせて、当日の安全や困ったときの連絡方法を確認します。'
@@ -120,10 +149,12 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P07':
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
+        task.priorityReasonCodes = ['VENUE_NO_PHYSICAL']
         task.reasonText = '物理的な会場を設けない場合も、開催方法や場所に応じた確認が残ります。'
         task.nextAction = '開催方法や場所の利用条件を確認する先を考える'
       } else if (input.venueStatus === 'undecided' || input.venueStatus === 'candidate') {
         task.priority = 'P2'
+        task.priorityReasonCodes = [input.venueStatus === 'undecided' ? 'VENUE_UNDECIDED' : 'VENUE_CANDIDATE']
         task.reasonText = '会場の状況を確認すると、必要な準備を整理できます。'
         task.nextAction = '会場候補と確認先を書き出す'
       } else {
@@ -135,6 +166,7 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
       task.priority = 'P2'
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
+        task.priorityReasonCodes.push('VENUE_NO_PHYSICAL')
         task.reasonText = '物理的な会場を設けない場合も、開催方法や場所の利用条件を確認する必要があるかは、今の回答だけでは判断できません。'
         task.nextAction = '開催方法に応じた利用条件の確認先を探す'
       } else {
@@ -145,13 +177,18 @@ function deriveTask(taskId: TaskId, input: EventInput): DerivedParentTask {
     case 'P09':
       if (input.venueStatus === 'no_physical_venue') {
         task.applicable = 'needs_information'
+        task.priorityReasonCodes = ['VENUE_NO_PHYSICAL']
         if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {
           task.priority = 'P2'
+          task.priorityReasonCodes.unshift('EQUIPMENT_SPECIFIED')
         }
-        task.reasonText = '物理的な会場を設けない場合、会場の設備確認は対象外ですが、開催方法に必要な環境は今の回答だけでは判断できません。'
+        task.reasonText = input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes'
+          ? '設備が必要と回答されています。物理的な会場を設けない場合は、開催方法に必要な環境や備品を確認します。'
+          : '物理的な会場を設けない場合、会場の設備確認は対象外ですが、開催方法に必要な環境は今の回答だけでは判断できません。'
         task.nextAction = '開催方法に必要な環境や備品を確認する'
       } else if (input.equipmentNeed.kind === 'answered' && input.equipmentNeed.value === 'yes') {
         task.priority = 'P2'
+        task.priorityReasonCodes = ['EQUIPMENT_SPECIFIED']
         task.reasonText = '必要と考えている備品を確認しましょう。'
         task.nextAction = '使える設備と持参するものを整理する'
       } else {
