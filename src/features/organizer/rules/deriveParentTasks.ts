@@ -3,7 +3,13 @@ import type { EventInput, TaskId } from '../../../domain/types'
 export type TaskPriority = 'P1' | 'P2' | 'P3'
 export type TaskApplicability = 'yes' | 'needs_information'
 
-/** Display reasons derived from input. These are never stored as progress. */
+/**
+ * Display reasons derived from input, separate from stored recheckReasonCodes.
+ * VENUE_NO_PHYSICAL means no physical venue is planned. It does not imply
+ * an online event or any other particular format.
+ * FACILITY_CONDITIONS_CHECK means checking general usage conditions. It does
+ * not imply an application is required or permission has been granted.
+ */
 export type PriorityReasonCode =
   | 'CONTENT_GENERAL' | 'CONTENT_OTHER'
   | 'AUDIENCE_GENERAL' | 'AUDIENCE_UNDECIDED'
@@ -23,6 +29,12 @@ export type DerivedParentTask = {
   title: string
   applicable: TaskApplicability
   priority: TaskPriority
+  /**
+   * Nonempty, unique codes in deterministic order. The reason for priority
+   * comes first, followed by context. For P04, organizer precedes responsible;
+   * for P08 and P09, the facility/equipment reason precedes venue context.
+   * Derived for display only and never persisted.
+   */
   priorityReasonCodes: PriorityReasonCode[]
   reasonText: string
   nextAction: string

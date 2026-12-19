@@ -159,7 +159,33 @@ test('keeps priority, reason codes and explanations consistent at branch boundar
     const task = byId(makeInput(input)).get(id)
     assert.equal(task?.priority, priority, id)
     assert.deepEqual(task?.priorityReasonCodes, codes, id)
+    assert.equal(new Set(task?.priorityReasonCodes).size, codes.length, id)
     assert.match(task?.reasonText ?? '', reason, id)
+  }
+})
+
+test('returns nonempty, unique reason codes across combined input conditions', () => {
+  const organizers = ['solo', 'group', 'undecided'] as const
+  const responsibleAnswers = [
+    { kind: 'unanswered' }, { kind: 'undecided' },
+    { kind: 'answered', value: 'decided' }, { kind: 'answered', value: 'not_decided' },
+  ] as const
+  const venues = ['undecided', 'candidate', 'confirmed', 'no_physical_venue'] as const
+  const equipmentAnswers = [
+    { kind: 'unanswered' }, { kind: 'undecided' },
+    { kind: 'answered', value: 'yes' }, { kind: 'answered', value: 'none_identified' },
+  ] as const
+  for (const organizerForm of organizers) {
+    for (const responsible of responsibleAnswers) {
+      for (const venueStatus of venues) {
+        for (const equipmentNeed of equipmentAnswers) {
+          for (const task of deriveParentTasks(makeInput({ organizerForm, responsible, venueStatus, equipmentNeed }))) {
+            assert.ok(task.priorityReasonCodes.length > 0, task.taskId)
+            assert.equal(new Set(task.priorityReasonCodes).size, task.priorityReasonCodes.length, task.taskId)
+          }
+        }
+      }
+    }
   }
 })
 
