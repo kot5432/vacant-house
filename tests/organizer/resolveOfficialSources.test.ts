@@ -82,6 +82,20 @@ test('accepts a newly reviewed current-month source only after both reviews and 
   assert.equal(resolveOfficialSources(input(), evaluation([current], '2026-11-30T15:01:00.000Z')).length, 0)
 })
 
+test('uses the JST review month when the original page was checked in the previous month', () => {
+  const crossing = source({
+    review: {
+      ...source().review!,
+      checkedAt: '2026-10-31T14:59:59.999Z',
+      reviewedAt: '2026-10-31T15:00:00.000Z',
+      reviewedMonth: '2026-11',
+    },
+  })
+  assert.equal(resolveOfficialSources(input(), evaluation([crossing], '2026-12-31T14:59:59.999Z')).length, 1)
+  assert.equal(resolveOfficialSources(input(), evaluation([crossing], '2026-12-31T15:00:00.000Z')).length, 0)
+  assert.equal(resolveOfficialSources(input(), evaluation([crossing], '2026-10-31T14:59:59.999Z')).length, 0)
+})
+
 test('rejects incomplete, inconsistent or non-independent reviews and release records', () => {
   const original = source()
   const review = original.review!
@@ -91,7 +105,6 @@ test('rejects incomplete, inconsistent or non-independent reviews and release re
     source({ review: { ...review, reviewedBy: 'CHECKER' } }),
     source({ review: { ...review, checkedAt: '2026-11-30T06:30:00.000Z' } }),
     source({ review: { ...review, reviewedMonth: '2026-10' } }),
-    source({ review: { ...review, checkedAt: '2026-10-30T05:00:00.000Z' } }),
     source({ review: { ...review, checkedAt: '2026-11-31T05:00:00.000Z' } }),
     source({ review: { ...review, reviewedAt: '2026-12-02T06:00:00.000Z', reviewedMonth: '2026-12' } }),
     source({ releaseReview: { ...release, buildId: 'other' } }),

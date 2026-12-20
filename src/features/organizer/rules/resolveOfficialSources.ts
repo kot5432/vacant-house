@@ -120,7 +120,7 @@ export function resolveOfficialSources(input: EventInput, evaluation?: OfficialS
     const released = parseInstant(release.checkedAt)
     if (checked === null || reviewed === null || released === null
       || checked > reviewed || reviewed > released || released > now) continue
-    if (jstMonth(checked) !== review.reviewedMonth || jstMonth(reviewed) !== review.reviewedMonth
+    if (jstMonth(reviewed) !== review.reviewedMonth
       || ![jstMonth(now), jstMonth(now, -1)].includes(review.reviewedMonth)) continue
     if (!isApplicable(source, input)) continue
     result.push({
