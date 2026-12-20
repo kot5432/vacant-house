@@ -1,4 +1,6 @@
 import type { EventInput, TaskId } from '../../../domain/types'
+import type { DisplayOfficialSource, OfficialSourceEvaluation } from './officialSourceTypes'
+import { resolveOfficialSources } from './resolveOfficialSources.ts'
 
 export type TaskPriority = 'P1' | 'P2' | 'P3'
 export type TaskApplicability = 'yes' | 'needs_information'
@@ -38,6 +40,8 @@ export type DerivedParentTask = {
   priorityReasonCodes: PriorityReasonCode[]
   reasonText: string
   nextAction: string
+  /** Present on P08 only when a reviewed, applicable source can be displayed. */
+  officialSources?: DisplayOfficialSource[]
 }
 
 type TaskCopy = Pick<DerivedParentTask, 'area' | 'title'>
@@ -75,8 +79,13 @@ const PRIORITY_RANK: Record<TaskPriority, number> = { P1: 1, P2: 2, P3: 3 }
  * Derive the twelve parent tasks from the formal, normalized input only.
  * This function does not read or mutate persisted progress or repository state.
  */
-export function deriveParentTasks(input: EventInput): DerivedParentTask[] {
-  return TASK_IDS.map((taskId) => deriveTask(taskId, input)).sort((left, right) =>
+export function deriveParentTasks(input: EventInput, evaluation?: OfficialSourceEvaluation): DerivedParentTask[] {
+  const sources = resolveOfficialSources(input, evaluation)
+  return TASK_IDS.map((taskId) => {
+    const task = deriveTask(taskId, input)
+    if (taskId === 'P08' && sources.length > 0) task.officialSources = sources
+    return task
+  }).sort((left, right) =>
     PRIORITY_RANK[left.priority] - PRIORITY_RANK[right.priority]
       || Number(left.taskId.slice(1)) - Number(right.taskId.slice(1)),
   )
