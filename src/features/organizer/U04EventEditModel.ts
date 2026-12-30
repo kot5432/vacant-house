@@ -1,4 +1,4 @@
-import type { EventInput, Known } from '../../domain/types'
+import type { EventInput, EventRecord, Known, RepoResult } from '../../domain/types'
 import {
   convertU02Draft, createEmptyU02Draft, type U02ConversionResult, type U02Draft,
 } from './U02FormModel.ts'
@@ -79,4 +79,12 @@ export function convertU04Draft(draft: U04Draft): U04ConversionResult {
     input: normalizeInapplicableFacilityInput(withOptionalText),
     warnings: converted.warnings,
   }
+}
+
+/** Keep the user's draft on every unsuccessful save; adopt persisted values only after success. */
+export function draftAfterU04SaveResult(
+  currentDraft: U04Draft,
+  result: RepoResult<EventRecord>,
+): U04Draft {
+  return result.kind === 'ok' ? createU04Draft(result.value.input) : currentDraft
 }

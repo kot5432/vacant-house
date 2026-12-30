@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { EventInput } from '../../src/domain/types.ts'
-import { convertU04Draft, createU04Draft } from '../../src/features/organizer/U04EventEditModel.ts'
+import { convertU04Draft, createU04Draft, draftAfterU04SaveResult } from '../../src/features/organizer/U04EventEditModel.ts'
 
 function completeInput(overrides: Partial<EventInput> = {}): EventInput {
   return {
@@ -59,6 +59,27 @@ test('clears facility-specific answers when the saved conditions no longer apply
     assert.deepEqual(converted.input.facilityUsersAge, { kind: 'unanswered' })
     assert.equal(converted.input.venueNameMemo, undefined)
   }
+})
+
+test('keeps facility-specific draft values when changed facility conditions hit a save conflict', () => {
+  const draft = createU04Draft(completeInput())
+  draft.region = 'toyama_other'
+  // ADR-005 normalization is applied to the save payload, not the editable draft.
+  const converted = convertU04Draft(draft)
+  assert.equal(converted.kind, 'valid')
+  if (converted.kind === 'valid') {
+    assert.deepEqual(converted.input.venueCategory, { kind: 'unanswered' })
+    assert.deepEqual(converted.input.facilityUsersAge, { kind: 'unanswered' })
+    assert.equal(converted.input.venueNameMemo, undefined)
+  }
+
+  const afterConflict = draftAfterU04SaveResult(draft, { kind: 'conflict', latestRevision: 2 })
+
+  assert.equal(afterConflict, draft)
+  assert.equal(afterConflict.region, 'toyama_other')
+  assert.equal(afterConflict.venueCategoryKind, 'takaoka_community_center')
+  assert.equal(afterConflict.facilityUsersAgeKind, 'includes_adults')
+  assert.equal(afterConflict.venueNameMemo, '候補施設A')
 })
 
 test('clears facility-specific answers when no physical venue is planned', () => {

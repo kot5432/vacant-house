@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { OrganizerRepository } from '../../domain/repository'
 import type { EventRecord, RecheckCode } from '../../domain/types'
 import { Button, Card, FormField, PageLayout, StatusMessage } from '../../ui/components'
-import { convertU04Draft, createU04Draft, type U04Draft } from './U04EventEditModel'
+import { convertU04Draft, createU04Draft, draftAfterU04SaveResult, type U04Draft } from './U04EventEditModel'
 import type { U02DraftField } from './U02FormModel'
 import styles from './U04EventEdit.module.css'
 
@@ -184,9 +184,8 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
       return
     }
 
-    // Normalize only the separate edit draft before saving. The original
-    // EventRecord remains untouched unless the repository transaction succeeds.
-    setDraft(createU04Draft(result.input))
+    // Save the normalized input, but keep the user's editable draft unchanged
+    // unless the repository confirms the transaction.
     setFeedback({ kind: 'saving' })
     setValidationErrors({})
     let saved: Awaited<ReturnType<OrganizerRepository['saveEventInput']>>
@@ -196,9 +195,9 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
       setFeedback({ kind: 'error', text: '変更を保存できませんでした。編集内容はこの画面に残っています。' })
       return
     }
+    setDraft(draftAfterU04SaveResult(draft, saved))
     if (saved.kind === 'ok') {
       setBaseEvent(saved.value)
-      setDraft(createU04Draft(saved.value.input))
       setFeedback({ kind: 'saved', event: saved.value, changed: true })
       onSaved(saved.value)
       return
