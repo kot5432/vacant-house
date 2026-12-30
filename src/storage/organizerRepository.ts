@@ -6,6 +6,9 @@ import type {
   EventId,
   EventInput,
   EventRecord,
+  BackupEnvelope,
+  ImportPreview,
+  ImportWarning,
   Known,
   OrganizerForm,
   ParentTaskProgress,
@@ -17,17 +20,9 @@ import type {
   VenueStatus,
 } from '../domain/types'
 import { organizerDb, type OrganizerDb } from './organizerDb.ts'
+import { BackupValidationError, parseBackupV1, serializeBackupV1, warningsForTimestamps } from './backupV1.ts'
 
-export type OrganizerRepositoryCore = Pick<
-  OrganizerRepository,
-  | 'listEvents'
-  | 'getEvent'
-  | 'createEvent'
-  | 'updateTaskProgress'
-  | 'clearRecheck'
-  | 'saveEventInput'
-  | 'deleteEvent'
->
+export type OrganizerRepositoryCore = OrganizerRepository
 
 const RULES_VERSION = 'design-v1'
 const EVENT_TYPES = ['workshop', 'lecture', 'exchange', 'other'] as const satisfies readonly EventInput['eventType'][]
@@ -163,8 +158,10 @@ function validRevision(revision: number): boolean {
   return Number.isSafeInteger(revision) && revision >= 1
 }
 
-export class DexieOrganizerRepository implements OrganizerRepositoryCore {
+export class DexieOrganizerRepository implements OrganizerRepository {
   private readonly db: OrganizerDb
+  private readonly importPreviews = new Map<string, { events: EventRecord[]; exportedAt: string; conflictingEventIds: string[]; warnings: ImportWarning[] }>()
+  private readonly confirmingPreviews = new Set<string>()
 
   constructor(db: OrganizerDb = organizerDb) {
     this.db = db
@@ -320,6 +317,103 @@ export class DexieOrganizerRepository implements OrganizerRepositoryCore {
       })
     } catch (error) {
       return errorResult(error)
+    }
+  }
+
+  async exportSelected(eventIds: EventId[]): Promise<RepoResult<BackupEnvelope>> {
+    if (!Array.isArray(eventIds) || eventIds.length < 1 || eventIds.length > 100 || eventIds.some((id) => typeof id !== 'string' || id.trim() === '') || new Set(eventIds).size !== eventIds.length) {
+      return { kind: 'invalid_input', field: 'eventIds', detail: '1〜100件の異なる保存済みイベントを選択してください。' }
+    }
+    try {
+      const snapshot = await this.db.transaction('r', this.db.events, async () => this.db.events.bulkGet([...eventIds]))
+      if (snapshot.some((event) => event === undefined)) return { kind: 'not_found' }
+      const envelope: BackupEnvelope = {
+        formatId: 'toyama-community-event-prep-backup',
+        exportSchemaVersion: 1,
+        exportedAt: new Date().toISOString(),
+        sourceBuildId: 'toyama-community-events@0.1.0',
+        eventCount: snapshot.length,
+        events: snapshot as EventRecord[],
+      }
+      const bytes = serializeBackupV1(envelope)
+      parseBackupV1(bytes)
+      return { kind: 'ok', value: envelope }
+    } catch (error) {
+      if (error instanceof BackupValidationError) return { kind: 'invalid_input', field: 'events', detail: error.message }
+      return errorResult(error)
+    }
+  }
+
+  async previewImport(bytes: Uint8Array): Promise<RepoResult<ImportPreview>> {
+    let byteSnapshot: Uint8Array
+    try { byteSnapshot = new Uint8Array(bytes) } catch {
+      return { kind: 'unsupported_backup', detail: 'バックアップファイルを読み取れません。' }
+    }
+    let parsed: ReturnType<typeof parseBackupV1>
+    try { parsed = parseBackupV1(byteSnapshot) } catch (error) {
+      return { kind: 'unsupported_backup', detail: error instanceof Error ? error.message : 'バックアップを検証できません。' }
+    }
+    try {
+      const existingIds = await this.db.events.toCollection().primaryKeys()
+      const existing = new Set(existingIds)
+      const conflictingEventIds = parsed.envelope.events.filter((event) => existing.has(event.eventId)).map((event) => event.eventId)
+      const previewId = crypto.randomUUID()
+      const stored = { events: structuredClone(parsed.envelope.events), exportedAt: parsed.envelope.exportedAt, conflictingEventIds, warnings: structuredClone(parsed.warnings) }
+      if (this.importPreviews.size >= 20) {
+        const oldestPreviewId = this.importPreviews.keys().next().value
+        if (oldestPreviewId) this.importPreviews.delete(oldestPreviewId)
+      }
+      this.importPreviews.set(previewId, stored)
+      return { kind: 'ok', value: { previewId, events: structuredClone(stored.events), conflictingEventIds: [...conflictingEventIds], warnings: structuredClone(stored.warnings) } }
+    } catch (error) {
+      return errorResult(error)
+    }
+  }
+
+  async confirmImport(previewId: string): Promise<RepoResult<EventRecord[]>> {
+    if (typeof previewId !== 'string' || previewId.trim() === '') return { kind: 'invalid_input', field: 'previewId', detail: '復元内容をもう一度確認してください。' }
+    const pending = this.importPreviews.get(previewId)
+    if (!pending) return { kind: 'not_found' }
+    if (this.confirmingPreviews.has(previewId)) return { kind: 'conflict' }
+    this.confirmingPreviews.add(previewId)
+    try {
+      const result = await this.db.transaction('rw', this.db.events, async () => {
+        const currentWarnings = warningsForTimestamps(pending.exportedAt, pending.events)
+        if (JSON.stringify(currentWarnings) !== JSON.stringify(pending.warnings)) return { kind: 'conflict' as const }
+        const currentIds = new Set(await this.db.events.toCollection().primaryKeys())
+        const currentConflicts = pending.events.filter((event) => currentIds.has(event.eventId)).map((event) => event.eventId).sort()
+        if (JSON.stringify(currentConflicts) !== JSON.stringify([...pending.conflictingEventIds].sort())) return { kind: 'conflict' as const }
+        const now = new Date().toISOString()
+        const usedIds = new Set(currentIds)
+        const restored = pending.events.map((source) => {
+          let eventId = source.eventId
+          if (usedIds.has(eventId)) {
+            do { eventId = crypto.randomUUID() } while (usedIds.has(eventId))
+          }
+          usedIds.add(eventId)
+          return {
+            ...structuredClone(source),
+            eventId,
+            revision: 1,
+            createdAt: now,
+            updatedAt: now,
+            importedFrom: {
+              originalEventId: source.eventId,
+              originalCreatedAt: source.createdAt,
+              originalUpdatedAt: source.updatedAt,
+              importedAt: now,
+            },
+          } satisfies EventRecord
+        })
+        if (restored.length) await this.db.events.bulkAdd(restored)
+        return { kind: 'ok' as const, value: restored }
+      })
+      if (result.kind === 'ok') this.importPreviews.delete(previewId)
+      return result
+    } catch (error) {
+      return errorResult(error)
+    } finally {
+      this.confirmingPreviews.delete(previewId)
     }
   }
 }

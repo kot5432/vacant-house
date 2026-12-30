@@ -5,6 +5,7 @@ import type { OrganizerRepositoryCore } from '../../storage/organizerRepository'
 import { organizerRepository } from '../../storage/organizerRepository.ts'
 import { LatestRequestGuard } from './latestRequestGuard.ts'
 import { deleteFailureMessage } from './u01Messages.ts'
+import { U01BackupControls } from './U01BackupControls.tsx'
 import styles from './U01EventList.module.css'
 
 export type U01EventListProps = {
@@ -29,11 +30,19 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
   const [events, setEvents] = useState<EventRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [backupBusy, setBackupBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const listRequests = useRef(new LatestRequestGuard())
+  const backupBusyRef = useRef(false)
 
-  const reload = useCallback(async (): Promise<string | null> => {
+  const onBackupBusyChange = useCallback((busy: boolean) => {
+    backupBusyRef.current = busy
+    setBackupBusy(busy)
+  }, [])
+
+  const reload = useCallback(async (afterImport = false): Promise<string | null> => {
+    if (backupBusyRef.current && !afterImport) return 'バックアップ処理中は一覧を更新できません。'
     const requestId = listRequests.current.begin()
     setLoading(true)
     setError(null)
@@ -63,6 +72,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
   }, [reload])
 
   const deleteEvent = async (event: EventRecord) => {
+    if (backupBusyRef.current) return
     const label = `${eventTypeLabel(event)}・${eventDateLabel(event)}`
     if (!window.confirm(`「${label}」を削除しますか？この操作は取り消せません。`)) return
     setDeletingId(event.eventId)
@@ -99,7 +109,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
           <h1>保存したイベント</h1>
           <p>このブラウザー内に保存した企画を確認できます。</p>
         </div>
-        <Button variant="secondary" onClick={() => void reload()} loading={loading} disabled={deletingId !== null}>一覧を更新</Button>
+        <Button variant="secondary" onClick={() => void reload()} loading={loading} disabled={deletingId !== null || backupBusy}>一覧を更新</Button>
       </header>
 
       {error ? <StatusMessage tone="error">{error}</StatusMessage> : null}
@@ -126,8 +136,8 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
                   <p className={styles.u01Updated}>最終保存：{new Date(event.updatedAt).toLocaleString('ja-JP')}</p>
                 </div>
                 <div className={styles.u01Actions}>
-                  {onOpenEvent ? <Button variant="secondary" disabled={loading || deletingId !== null} onClick={() => onOpenEvent(event)}>企画を開く</Button> : null}
-                  <Button variant="danger" loading={deletingId === event.eventId} disabled={loading || deletingId !== null} onClick={() => void deleteEvent(event)}>
+                  {onOpenEvent ? <Button variant="secondary" disabled={loading || deletingId !== null || backupBusy} onClick={() => onOpenEvent(event)}>企画を開く</Button> : null}
+                  <Button variant="danger" loading={deletingId === event.eventId} disabled={loading || deletingId !== null || backupBusy} onClick={() => void deleteEvent(event)}>
                     削除
                   </Button>
                 </div>
@@ -136,6 +146,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
           )
         })}
       </ul>
+      <U01BackupControls events={events} repository={repository} disabled={loading || deletingId !== null} onBusyChange={onBackupBusyChange} onImported={() => { void reload(true) }} />
     </main>
   )
 }
