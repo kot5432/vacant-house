@@ -12,6 +12,12 @@ export type U04ConversionResult =
   | Extract<U02ConversionResult, { kind: 'invalid' }>
   | { kind: 'valid'; input: EventInput; warnings: string[] }
 
+export type U04ConflictFeedback = {
+  kind: 'conflict'
+  latestRevision?: number
+  latestLoadError?: string
+}
+
 function toSelection<T extends string>(value: Known<T>): string {
   return value.kind === 'answered' ? value.value : value.kind
 }
@@ -79,6 +85,43 @@ export function convertU04Draft(draft: U04Draft): U04ConversionResult {
     input: normalizeInapplicableFacilityInput(withOptionalText),
     warnings: converted.warnings,
   }
+}
+
+function sameKnownValue<T>(left: Known<T>, right: Known<T>): boolean {
+  return left.kind === right.kind
+    && (left.kind !== 'answered' || (right.kind === 'answered' && left.value === right.value))
+}
+
+/** Equipment categories are a set in the domain, so selection order has no meaning. */
+export function areU04InputsEqual(left: EventInput, right: EventInput): boolean {
+  const sameDate = left.date.kind === right.date.kind
+    && (left.date.kind === 'undecided' || (right.date.kind !== 'undecided' && left.date.value === right.date.value))
+  const leftEquipmentCategories = new Set(left.equipmentCategories)
+  const rightEquipmentCategories = new Set(right.equipmentCategories)
+  const sameEquipmentCategories = leftEquipmentCategories.size === rightEquipmentCategories.size
+    && [...leftEquipmentCategories].every((category) => rightEquipmentCategories.has(category))
+
+  return left.eventType === right.eventType
+    && left.audience === right.audience
+    && sameDate
+    && left.venueStatus === right.venueStatus
+    && left.region === right.region
+    && left.organizerForm === right.organizerForm
+    && sameKnownValue(left.attendeeCount, right.attendeeCount)
+    && sameKnownValue(left.responsible, right.responsible)
+    && sameKnownValue(left.equipmentNeed, right.equipmentNeed)
+    && sameEquipmentCategories
+    && sameKnownValue(left.venueCategory, right.venueCategory)
+    && sameKnownValue(left.facilityUsersAge, right.facilityUsersAge)
+    && left.venueNameMemo === right.venueNameMemo
+    && left.optionalDescription === right.optionalDescription
+}
+
+export function conflictAfterLatestLoadFailure(
+  current: U04ConflictFeedback,
+  message: string,
+): U04ConflictFeedback {
+  return { ...current, latestLoadError: message }
 }
 
 /** Keep the user's draft on every unsuccessful save; adopt persisted values only after success. */

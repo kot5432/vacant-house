@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import type { OrganizerRepository } from '../../domain/repository'
 import type { EventRecord, RecheckCode } from '../../domain/types'
 import { Button, Card, FormField, PageLayout, StatusMessage } from '../../ui/components'
-import { convertU04Draft, createU04Draft, draftAfterU04SaveResult, type U04Draft } from './U04EventEditModel'
+import {
+  areU04InputsEqual, conflictAfterLatestLoadFailure, convertU04Draft, createU04Draft,
+  draftAfterU04SaveResult, type U04ConflictFeedback, type U04Draft,
+} from './U04EventEditModel'
 import type { U02DraftField } from './U02FormModel'
 import styles from './U04EventEdit.module.css'
 
@@ -18,7 +21,7 @@ type Feedback =
   | { kind: 'saving' }
   | { kind: 'saved'; event: EventRecord; changed: boolean }
   | { kind: 'error'; text: string }
-  | { kind: 'conflict'; latestRevision?: number }
+  | U04ConflictFeedback
   | { kind: 'not_found' }
 
 const eventTypeOptions = [
@@ -126,7 +129,7 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
 
   const isBusy = feedback.kind === 'saving' || loadingLatest
   const converted = convertU04Draft(draft)
-  const hasChanges = converted.kind === 'valid' && JSON.stringify(converted.input) !== JSON.stringify(baseEvent.input)
+  const hasChanges = converted.kind === 'valid' && !areU04InputsEqual(converted.input, baseEvent.input)
   const facilityAnswersApply = draft.region === 'takaoka'
     && (draft.venueStatus === 'candidate' || draft.venueStatus === 'confirmed')
   const facilityAgeApplies = facilityAnswersApply && draft.venueCategoryKind === 'takaoka_community_center'
@@ -141,6 +144,7 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
   }
 
   async function loadLatestEvent() {
+    setFeedback((current) => current.kind === 'conflict' ? { ...current, latestLoadError: undefined } : current)
     setLoadingLatest(true)
     try {
       const result = await repository.getEvent(baseEvent.eventId)
@@ -151,12 +155,18 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
         setLatestEvent(null)
         setFeedback({ kind: 'not_found' })
       } else {
-        setFeedback({ kind: 'error', text: result.kind === 'invalid_input' || result.kind === 'unavailable'
+        const message = result.kind === 'invalid_input' || result.kind === 'unavailable'
           ? result.detail
-          : '最新の保存内容を読み込めませんでした。編集内容はこの画面に残っています。' })
+          : '最新の保存内容を読み込めませんでした。編集草稿と競合状態は保持しています。'
+        setFeedback((current) => current.kind === 'conflict'
+          ? conflictAfterLatestLoadFailure(current, message)
+          : { kind: 'error', text: message })
       }
     } catch {
-      setFeedback({ kind: 'error', text: '最新の保存内容を読み込めませんでした。編集内容はこの画面に残っています。' })
+      const message = '最新の保存内容を読み込めませんでした。編集草稿と競合状態は保持しています。'
+      setFeedback((current) => current.kind === 'conflict'
+        ? conflictAfterLatestLoadFailure(current, message)
+        : { kind: 'error', text: message })
     } finally {
       setLoadingLatest(false)
     }
@@ -338,6 +348,7 @@ export function U04EventEdit({ event, repository, onSaved, onCancel }: U04EventE
               <StatusMessage tone="error">
                 別の画面で企画が更新されました。こちらの編集草稿は保持しています。最新revision：{feedback.latestRevision ?? '確認中'}。自動で統合・上書きはしていません。
               </StatusMessage>
+              {feedback.latestLoadError ? <StatusMessage tone="error">{feedback.latestLoadError}</StatusMessage> : null}
               {latestEvent ? (
                 <Button variant="secondary" onClick={replaceDraftWithLatest}>
                   草稿を破棄して最新の保存内容から編集し直す

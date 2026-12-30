@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { EventInput } from '../../src/domain/types.ts'
-import { convertU04Draft, createU04Draft, draftAfterU04SaveResult } from '../../src/features/organizer/U04EventEditModel.ts'
+import {
+  areU04InputsEqual, conflictAfterLatestLoadFailure, convertU04Draft, createU04Draft, draftAfterU04SaveResult,
+} from '../../src/features/organizer/U04EventEditModel.ts'
 
 function completeInput(overrides: Partial<EventInput> = {}): EventInput {
   return {
@@ -80,6 +82,32 @@ test('keeps facility-specific draft values when changed facility conditions hit 
   assert.equal(afterConflict.venueCategoryKind, 'takaoka_community_center')
   assert.equal(afterConflict.facilityUsersAgeKind, 'includes_adults')
   assert.equal(afterConflict.venueNameMemo, '候補施設A')
+})
+
+test('keeps the conflict state and retry path after loading the latest event fails', () => {
+  const conflict = conflictAfterLatestLoadFailure(
+    { kind: 'conflict', latestRevision: 2 },
+    '最新の保存内容を読み込めませんでした。編集草稿と競合状態は保持しています。',
+  )
+
+  assert.equal(conflict.kind, 'conflict')
+  assert.equal(conflict.latestRevision, 2)
+  assert.match(conflict.latestLoadError ?? '', /競合状態は保持/)
+})
+
+test('treats equipment category order as unchanged but detects actual input changes', () => {
+  const input = completeInput({ equipmentCategories: ['tables_chairs', 'audio_visual'] })
+  const reorderedDraft = createU04Draft(input)
+  reorderedDraft.equipmentCategories.reverse()
+  const reordered = convertU04Draft(reorderedDraft)
+
+  assert.equal(reordered.kind, 'valid')
+  if (reordered.kind === 'valid') assert.equal(areU04InputsEqual(reordered.input, input), true)
+
+  reorderedDraft.optionalDescription = '別の説明'
+  const changed = convertU04Draft(reorderedDraft)
+  assert.equal(changed.kind, 'valid')
+  if (changed.kind === 'valid') assert.equal(areU04InputsEqual(changed.input, input), false)
 })
 
 test('clears facility-specific answers when no physical venue is planned', () => {
