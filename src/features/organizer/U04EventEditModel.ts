@@ -1,0 +1,82 @@
+import type { EventInput, Known } from '../../domain/types'
+import {
+  convertU02Draft, createEmptyU02Draft, type U02ConversionResult, type U02Draft,
+} from './U02FormModel.ts'
+
+export type U04Draft = U02Draft & {
+  venueNameMemo: string
+  optionalDescription: string
+}
+
+export type U04ConversionResult =
+  | Extract<U02ConversionResult, { kind: 'invalid' }>
+  | { kind: 'valid'; input: EventInput; warnings: string[] }
+
+function toSelection<T extends string>(value: Known<T>): string {
+  return value.kind === 'answered' ? value.value : value.kind
+}
+
+export function createU04Draft(input: EventInput): U04Draft {
+  const base = createEmptyU02Draft()
+  const draft: U04Draft = {
+    ...base,
+    eventType: input.eventType,
+    audience: input.audience,
+    dateKind: input.date.kind,
+    dateValue: input.date.kind === 'undecided' ? '' : input.date.value,
+    venueStatus: input.venueStatus,
+    region: input.region,
+    organizerForm: input.organizerForm,
+    attendeeCountKind: input.attendeeCount.kind,
+    attendeeCountValue: input.attendeeCount.kind === 'answered' ? String(input.attendeeCount.value) : '',
+    responsibleKind: toSelection(input.responsible),
+    equipmentNeed: toSelection(input.equipmentNeed),
+    equipmentCategories: [...input.equipmentCategories],
+    venueCategoryKind: toSelection(input.venueCategory),
+    facilityUsersAgeKind: toSelection(input.facilityUsersAge),
+    venueNameMemo: input.venueNameMemo ?? '',
+    optionalDescription: input.optionalDescription ?? '',
+  }
+  return draft
+}
+
+/**
+ * Apply ADR-005 to the new input only. Call this before saveEventInput; the
+ * repository then commits the normalized input and recheck changes atomically.
+ */
+export function normalizeInapplicableFacilityInput(input: EventInput): EventInput {
+  if (input.region !== 'takaoka' || input.venueStatus === 'undecided' || input.venueStatus === 'no_physical_venue') {
+    return {
+      ...input,
+      venueCategory: { kind: 'unanswered' },
+      facilityUsersAge: { kind: 'unanswered' },
+      venueNameMemo: undefined,
+      equipmentCategories: [...input.equipmentCategories],
+    }
+  }
+
+  const isTakaokaCommunityCenter = input.venueCategory.kind === 'answered'
+    && input.venueCategory.value === 'takaoka_community_center'
+  return {
+    ...input,
+    facilityUsersAge: isTakaokaCommunityCenter ? input.facilityUsersAge : { kind: 'unanswered' },
+    equipmentCategories: [...input.equipmentCategories],
+  }
+}
+
+export function convertU04Draft(draft: U04Draft): U04ConversionResult {
+  const converted = convertU02Draft(draft)
+  if (converted.kind === 'invalid') return converted
+
+  const withOptionalText: EventInput = {
+    ...converted.input,
+    ...(draft.venueNameMemo === '' ? {} : { venueNameMemo: draft.venueNameMemo }),
+    ...(draft.optionalDescription === '' ? {} : { optionalDescription: draft.optionalDescription }),
+  }
+
+  return {
+    kind: 'valid',
+    input: normalizeInapplicableFacilityInput(withOptionalText),
+    warnings: converted.warnings,
+  }
+}
