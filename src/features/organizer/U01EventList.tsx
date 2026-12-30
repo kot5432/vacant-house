@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { EventRecord } from '../../domain/types'
 import { Button, Card, StatusMessage } from '../../ui/components'
 import type { OrganizerRepositoryCore } from '../../storage/organizerRepository'
 import { organizerRepository } from '../../storage/organizerRepository.ts'
+import { LatestRequestGuard } from './latestRequestGuard.ts'
 import { deleteFailureMessage } from './u01Messages.ts'
 import styles from './U01EventList.module.css'
 
@@ -30,12 +31,15 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const listRequests = useRef(new LatestRequestGuard())
 
   const reload = useCallback(async (): Promise<string | null> => {
+    const requestId = listRequests.current.begin()
     setLoading(true)
     setError(null)
     try {
       const result = await repository.listEvents()
+      if (!listRequests.current.isCurrent(requestId)) return '一覧の再取得が別の更新に置き換わりました。'
       if (result.kind === 'ok') {
         setEvents(result.value)
         return null
@@ -44,15 +48,19 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
       setError(message)
       return message
     } catch {
+      if (!listRequests.current.isCurrent(requestId)) return '一覧の再取得が別の更新に置き換わりました。'
       const message = '保存済みイベント一覧を読み込めませんでした。再試行してください。'
       setError(message)
       return message
     } finally {
-      setLoading(false)
+      if (listRequests.current.isCurrent(requestId)) setLoading(false)
     }
   }, [repository])
 
-  useEffect(() => { void reload() }, [reload])
+  useEffect(() => {
+    void reload()
+    return () => listRequests.current.invalidate()
+  }, [reload])
 
   const deleteEvent = async (event: EventRecord) => {
     const label = `${eventTypeLabel(event)}・${eventDateLabel(event)}`
@@ -68,10 +76,11 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
       setError(deleteFailureMessage('other', null))
       return
     }
-    setDeletingId(null)
     if (result.kind === 'ok') {
+      listRequests.current.invalidate()
       setEvents((current) => current.filter((item) => item.eventId !== event.eventId))
       setNotice('イベントを削除しました。')
+      setDeletingId(null)
       return
     }
     const refreshError = result.kind === 'conflict' || result.kind === 'not_found' ? await reload() : null
@@ -79,6 +88,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
     setError(result.kind === 'unavailable'
       ? `${result.detail} ${deleteFailureMessage('unavailable', refreshError)}`
       : deleteFailureMessage(kind, refreshError))
+    setDeletingId(null)
   }
 
   return (
@@ -89,7 +99,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
           <h1>保存したイベント</h1>
           <p>このブラウザー内に保存した企画を確認できます。</p>
         </div>
-        <Button variant="secondary" onClick={() => void reload()} loading={loading}>一覧を更新</Button>
+        <Button variant="secondary" onClick={() => void reload()} loading={loading} disabled={deletingId !== null}>一覧を更新</Button>
       </header>
 
       {error ? <StatusMessage tone="error">{error}</StatusMessage> : null}
@@ -116,8 +126,8 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
                   <p className={styles.u01Updated}>最終保存：{new Date(event.updatedAt).toLocaleString('ja-JP')}</p>
                 </div>
                 <div className={styles.u01Actions}>
-                  {onOpenEvent ? <Button variant="secondary" onClick={() => onOpenEvent(event)}>企画を開く</Button> : null}
-                  <Button variant="danger" loading={deletingId === event.eventId} disabled={deletingId !== null} onClick={() => void deleteEvent(event)}>
+                  {onOpenEvent ? <Button variant="secondary" disabled={loading || deletingId !== null} onClick={() => onOpenEvent(event)}>企画を開く</Button> : null}
+                  <Button variant="danger" loading={deletingId === event.eventId} disabled={loading || deletingId !== null} onClick={() => void deleteEvent(event)}>
                     削除
                   </Button>
                 </div>

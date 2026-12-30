@@ -191,7 +191,13 @@ export class DexieOrganizerRepository implements OrganizerRepositoryCore {
   }
 
   async createEvent(input: EventInput): Promise<RepoResult<EventRecord>> {
-    const validation = validateInput(input)
+    let inputSnapshot: EventInput
+    try {
+      inputSnapshot = structuredClone(input)
+    } catch {
+      return { kind: 'invalid_input', field: 'input', detail: 'イベント入力を安全に読み取れませんでした。' }
+    }
+    const validation = validateInput(inputSnapshot)
     if (!validation.ok) return invalidResult(validation)
     const now = new Date().toISOString()
     const event: EventRecord = {
@@ -201,7 +207,7 @@ export class DexieOrganizerRepository implements OrganizerRepositoryCore {
       revision: 1,
       createdAt: now,
       updatedAt: now,
-      input: structuredClone(input),
+      input: inputSnapshot,
       progressByTask: {},
     }
     try {

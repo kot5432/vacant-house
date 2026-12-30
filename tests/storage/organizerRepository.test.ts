@@ -157,6 +157,20 @@ test('uses a pre-async input snapshot even if the caller mutates its object', as
   }
 })
 
+test('createEvent snapshots input before validation and rejects clone failures', async () => {
+  const { repo } = setup()
+  const mutable = input({ attendeeCount: { kind: 'answered', value: 20 } })
+  const creating = repo.createEvent(mutable)
+  mutable.attendeeCount = { kind: 'answered', value: -4 }
+  const created = await creating
+  assert.equal(created.kind, 'ok')
+  if (created.kind === 'ok') assert.deepEqual(created.value.input.attendeeCount, { kind: 'answered', value: 20 })
+
+  const uncloneable = new Proxy(input(), { get() { throw new Error('uncloneable input') } })
+  const rejected = await repo.createEvent(uncloneable as EventInput)
+  assert.equal(rejected.kind, 'invalid_input')
+})
+
 test('rejects year zero for day and month values', async () => {
   const { repo } = setup()
   assert.equal((await repo.createEvent(input({ date: { kind: 'date', value: '0000-02-01' } }))).kind, 'invalid_input')
