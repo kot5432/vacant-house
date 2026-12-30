@@ -38,6 +38,25 @@
   gap: 0.65rem;
 }
 
+.previewEvents {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 18rem;
+  overflow: auto;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.previewEvents li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.35rem 0;
+}
+
+.previewEvents code {
+  overflow-wrap: anywhere;
+}
+
 .warning {
   border-left: 0.25rem solid #8a5b00;
   padding: 0.75rem;

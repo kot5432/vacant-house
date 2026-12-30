@@ -1,11 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { BackupEnvelope, EventId, EventRecord, ImportPreview } from '../../domain/types'
 import { Button, Card, StatusMessage } from '../../ui/components'
 import type { OrganizerRepositoryCore } from '../../storage/organizerRepository'
 import { serializeBackupV1 } from '../../storage/backupV1'
+import { checkBackupSelection } from './u01BackupSelection.ts'
 import styles from './U01BackupControls.module.css'
 
-type Props = { events: EventRecord[]; repository: OrganizerRepositoryCore; onImported?: () => void }
+type Props = {
+  events: EventRecord[]
+  repository: OrganizerRepositoryCore
+  disabled?: boolean
+  onBusyChange?: (busy: boolean) => void
+  onImported?: () => void
+}
+
+function eventOverview(event: EventRecord): string {
+  const types = { workshop: '体験・ワークショップ', lecture: '講座・学習会', exchange: '交流会', other: 'その他' }
+  const date = event.input.date.kind === 'date' ? event.input.date.value : event.input.date.kind === 'month' ? `${event.input.date.value}（予定月）` : '開催時期未定'
+  return `${types[event.input.eventType]}・${date}・${event.input.optionalDescription || '説明なし'}`
+}
 
 function warningText(preview: ImportPreview): string[] {
   return preview.warnings.map((warning) => warning.kind === 'future_exported_at'
@@ -26,7 +39,7 @@ function download(envelope: BackupEnvelope) {
   window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
-export function U01BackupControls({ events, repository, onImported }: Props) {
+export function U01BackupControls({ events, repository, disabled = false, onBusyChange, onImported }: Props) {
   const [selected, setSelected] = useState<Set<EventId>>(new Set())
   const [selectedRevisions, setSelectedRevisions] = useState<Map<EventId, number>>(new Map())
   const [selectionNotice, setSelectionNotice] = useState<string | null>(null)
@@ -35,6 +48,21 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null)
   const [reviewed, setReviewed] = useState(false)
   const [message, setMessage] = useState<{ tone: 'error' | 'success' | 'info'; text: string } | null>(null)
+
+  const updateBusy = (value: boolean) => {
+    setBusy(value)
+    onBusyChange?.(value)
+  }
+
+  const selectionCheck = checkBackupSelection(selectedRevisions, events)
+  useEffect(() => {
+    const check = checkBackupSelection(selectedRevisions, events)
+    if (!check.deletedEventIds.length) return
+    const deleted = new Set(check.deletedEventIds)
+    setSelected((current) => new Set([...current].filter((id) => !deleted.has(id))))
+    setSelectedRevisions(check.selectedRevisions)
+    setSelectionNotice(`${check.deletedEventIds.length}件の選択対象が一覧からなくなったため、選択を解除しました。件数を確認してください。`)
+  }, [events, selectedRevisions])
 
   const toggle = (event: EventRecord) => {
     const next = new Set(selected)
@@ -53,7 +81,7 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
   }
 
   const exportBackup = async () => {
-    setBusy(true)
+    updateBusy(true)
     setMessage(null)
     try {
       const result = await repository.exportSelected([...selected])
@@ -71,7 +99,7 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
       setMessage({ tone: 'info', text: 'バックアップファイルのダウンロードを開始しました。保存先での保存完了はブラウザーで確認してください。' })
     } catch {
       setMessage({ tone: 'error', text: 'バックアップファイルを作成できませんでした。' })
-    } finally { setBusy(false) }
+    } finally { updateBusy(false) }
   }
 
   const chooseFile = async (file: File | undefined) => {
@@ -84,7 +112,7 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
       setMessage({ tone: 'error', text: 'バックアップは2MiB以内にしてください。ファイルは読み込まず、元のデータも変更していません。' })
       return
     }
-    setBusy(true)
+    updateBusy(true)
     try {
       const bytes = new Uint8Array(await file.arrayBuffer())
       const result = await repository.previewImport(bytes)
@@ -96,12 +124,12 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
       setFileBytes(bytes)
     } catch {
       setMessage({ tone: 'error', text: 'ファイルを読み取れませんでした。元のデータは変更していません。' })
-    } finally { setBusy(false) }
+    } finally { updateBusy(false) }
   }
 
   const confirm = async () => {
     if (!preview || (preview.warnings.length > 0 && !reviewed)) return
-    setBusy(true)
+    updateBusy(true)
     setMessage(null)
     try {
       const result = await repository.confirmImport(preview.previewId)
@@ -129,15 +157,17 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
     } catch {
       setMessage({ tone: 'error', text: '復元処理を完了できませんでした。既存データは変更されていません。再試行してください。' })
     } finally {
-      setBusy(false)
+      updateBusy(false)
     }
   }
 
   const conflicts = preview?.conflictingEventIds.length ?? 0
+  const conflictingIds = new Set(preview?.conflictingEventIds ?? [])
   const warnings = preview ? warningText(preview) : []
+  const staleSelection = selectionCheck.changedEventIds.length > 0
   return <Card className={styles.backupCard}>
     <h2>バックアップ</h2>
-    {events.length ? <fieldset className={styles.selection} disabled={busy}>
+    {events.length ? <fieldset className={styles.selection} disabled={busy || disabled}>
       <legend>書き出すイベントを選択（0〜100件）</legend>
       <p>選択{selected.size}件／保存済み{events.length}件／今回含まれない{Math.max(0, events.length - selected.size)}件</p>
       {events.length > 100 ? <p>保存済みイベントが100件を超えているため、すべて選択は使えません。個別に100件まで選択してください。</p> : null}
@@ -149,16 +179,24 @@ export function U01BackupControls({ events, repository, onImported }: Props) {
       {events.map((event) => <label key={event.eventId}><input type="checkbox" checked={selected.has(event.eventId)} onChange={() => toggle(event)} />{event.input.optionalDescription || event.eventId}</label>)}
       {selectionNotice ? <StatusMessage tone="info">{selectionNotice}</StatusMessage> : null}
     </fieldset> : <p>保存済みイベントがないため、書き出すデータはありません。</p>}
-    <Button variant="secondary" onClick={() => void exportBackup()} disabled={busy || selected.size === 0 || selected.size > 100} loading={busy}>選択したイベントを書き出す</Button>
-    <label className={styles.filePicker}>バックアップJSONを選択<input type="file" accept="application/json,.json" disabled={busy} onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void chooseFile(file) }} /></label>
+    {staleSelection ? <StatusMessage tone="info">選択後に保存内容が更新されました。該当イベントのチェックを外し、一覧を更新した後に選び直してください。</StatusMessage> : null}
+    <Button variant="secondary" onClick={() => void exportBackup()} disabled={busy || disabled || staleSelection || selected.size === 0 || selected.size > 100} loading={busy}>選択したイベントを書き出す</Button>
+    <label className={styles.filePicker}>バックアップJSONを選択<input type="file" accept="application/json,.json" disabled={busy || disabled} onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void chooseFile(file) }} /></label>
     {message ? <StatusMessage tone={message.tone}>{message.text}</StatusMessage> : null}
     {preview ? <section className={styles.preview} aria-live="polite">
       <h3>復元プレビュー</h3>
       <p>ファイル内：{preview.events.length}件／新しく追加：{preview.events.length}件（既存IDとの重複による別コピー：{conflicts}件）</p>
       <p>既存のイベントは変更せず、復元するイベントは revision 1 で追加します。同じファイルを再度取り込むとコピーが増える場合があります。</p>
+      <ol className={styles.previewEvents} aria-label="復元するイベント">
+        {preview.events.map((event) => <li key={event.eventId}>
+          <span>{eventOverview(event)}</span>
+          <code>{event.eventId}</code>
+          {conflictingIds.has(event.eventId) ? <strong>既存IDと衝突するため別コピーとして追加</strong> : <span>元のIDで追加</span>}
+        </li>)}
+      </ol>
       {warnings.length ? <div className={styles.warning}><strong>日時の確認が必要です</strong><ul>{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul><label><input type="checkbox" checked={reviewed} onChange={(event) => setReviewed(event.currentTarget.checked)} />警告内容を確認しました。表示された日時を変更せず復元することを承認します。</label></div> : <p>日時に関する警告はありません。</p>}
-      <Button onClick={() => void confirm()} disabled={busy || (warnings.length > 0 && !reviewed)} loading={busy}>{preview.events.length}件を復元</Button>
-      <Button variant="secondary" disabled={busy} onClick={() => { setPreview(null); setFileBytes(null); setReviewed(false) }}>キャンセル</Button>
+      <Button onClick={() => void confirm()} disabled={busy || disabled || (warnings.length > 0 && !reviewed)} loading={busy}>{preview.events.length}件を復元</Button>
+      <Button variant="secondary" disabled={busy || disabled} onClick={() => { setPreview(null); setFileBytes(null); setReviewed(false) }}>キャンセル</Button>
     </section> : null}
   </Card>
 }

@@ -84,6 +84,47 @@ test('future exported and saved timestamps become structured warnings and previe
   assert.equal(await target.db.events.count(), 1)
 })
 
+test('future progress timestamps survive restore, re-export, and a second restore with ADR-018 direct provenance', async () => {
+  const source = setup()
+  const envelope = await exported(source.repo)
+  const future = '2999-01-01T00:00:00.123456Z'
+  envelope.events[0].progressByTask.P03 = {
+    taskId: 'P03', status: 'completed', needsRecheck: true,
+    recheckReasonCodes: ['RECHECK_DATE_CHANGED'], updatedAt: future,
+  }
+  const firstTarget = setup()
+  const firstPreview = await firstTarget.repo.previewImport(bytesOf(envelope))
+  assert.equal(firstPreview.kind, 'ok')
+  if (firstPreview.kind !== 'ok') return
+  assert.equal(firstPreview.value.warnings[0]?.kind, 'future_event_timestamps')
+  const firstRestore = await firstTarget.repo.confirmImport(firstPreview.value.previewId)
+  assert.equal(firstRestore.kind, 'ok')
+  if (firstRestore.kind !== 'ok') return
+  const restored = firstRestore.value[0]
+  assert.equal(restored.createdAt, restored.updatedAt)
+  assert.notEqual(restored.createdAt, envelope.events[0].createdAt)
+  assert.equal(restored.progressByTask.P03?.updatedAt, future)
+  assert.equal(restored.importedFrom?.originalCreatedAt, envelope.events[0].createdAt)
+  assert.equal(restored.importedFrom?.originalUpdatedAt, envelope.events[0].updatedAt)
+
+  const reExport = await firstTarget.repo.exportSelected([restored.eventId])
+  assert.equal(reExport.kind, 'ok')
+  if (reExport.kind !== 'ok') return
+  const secondTarget = setup()
+  const secondPreview = await secondTarget.repo.previewImport(bytesOf(reExport.value))
+  assert.equal(secondPreview.kind, 'ok')
+  if (secondPreview.kind !== 'ok') return
+  const futureWarning = secondPreview.value.warnings.find((warning) => warning.kind === 'future_event_timestamps')
+  assert.ok(futureWarning && futureWarning.events.some((event) => event.eventId === restored.eventId && event.timestamps.includes(future)))
+  const secondRestore = await secondTarget.repo.confirmImport(secondPreview.value.previewId)
+  assert.equal(secondRestore.kind, 'ok')
+  if (secondRestore.kind !== 'ok') return
+  assert.equal(secondRestore.value[0].createdAt, secondRestore.value[0].updatedAt)
+  assert.equal(secondRestore.value[0].progressByTask.P03?.updatedAt, future)
+  assert.equal(secondRestore.value[0].importedFrom?.originalCreatedAt, restored.createdAt)
+  assert.equal(secondRestore.value[0].importedFrom?.originalUpdatedAt, restored.updatedAt)
+})
+
 test('rejects duplicate JSON object keys including escaped Unicode aliases', () => {
   const duplicate = '{"a":1,"\\u0061":2}'
   assert.throws(() => parseBackupV1(new TextEncoder().encode(duplicate)), /JSON構文または重複キー/)
