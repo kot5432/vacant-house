@@ -143,6 +143,26 @@ test('rejects malformed input without changing the stored event', async () => {
   assert.equal(unknown.kind, 'invalid_input')
 })
 
+test('uses a pre-async input snapshot even if the caller mutates its object', async () => {
+  const { repo } = setup()
+  const event = await create(repo)
+  const mutable = input({ attendeeCount: { kind: 'answered', value: 20 } })
+  const saving = repo.saveEventInput(event.eventId, mutable, 1)
+  mutable.attendeeCount = { kind: 'answered', value: -4 }
+  const result = await saving
+  assert.equal(result.kind, 'ok')
+  if (result.kind === 'ok') {
+    assert.deepEqual(result.value.input.attendeeCount, { kind: 'answered', value: 20 })
+    assert.equal(result.value.revision, 2)
+  }
+})
+
+test('rejects year zero for day and month values', async () => {
+  const { repo } = setup()
+  assert.equal((await repo.createEvent(input({ date: { kind: 'date', value: '0000-02-01' } }))).kind, 'invalid_input')
+  assert.equal((await repo.createEvent(input({ date: { kind: 'month', value: '0000-02' } }))).kind, 'invalid_input')
+})
+
 test('distinguishes not found, revision conflict, and invalid input', async () => {
   const { repo } = setup()
   const event = await create(repo)
@@ -180,6 +200,22 @@ test('keeps existing input and progress when a save transaction fails', async ()
     assert.deepEqual(current.value.input, input())
     assert.equal(current.value.progressByTask.P03?.status, 'completed')
     assert.equal(current.value.revision, 2)
+  }
+})
+
+test('does not add a recheck when equipment selections only change order', async () => {
+  const { repo } = setup()
+  const event = await create(repo)
+  const firstSave = await repo.saveEventInput(event.eventId, input({ equipmentCategories: ['tables_chairs', 'other'] }), 1)
+  assert.equal(firstSave.kind, 'ok')
+  const progress = await repo.updateTaskProgress(event.eventId, 'P09', 'completed', 2)
+  assert.equal(progress.kind, 'ok')
+  const saved = await repo.saveEventInput(event.eventId, input({ equipmentCategories: ['other', 'tables_chairs'] }), 3)
+  assert.equal(saved.kind, 'ok')
+  if (saved.kind === 'ok') {
+    assert.equal(saved.value.progressByTask.P09?.needsRecheck, false)
+    assert.deepEqual(saved.value.progressByTask.P09?.recheckReasonCodes, [])
+    assert.equal(saved.value.revision, 4)
   }
 })
 

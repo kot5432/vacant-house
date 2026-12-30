@@ -3,6 +3,7 @@ import type { EventRecord } from '../../domain/types'
 import { Button, Card, StatusMessage } from '../../ui/components'
 import type { OrganizerRepositoryCore } from '../../storage/organizerRepository'
 import { organizerRepository } from '../../storage/organizerRepository.ts'
+import { deleteFailureMessage } from './u01Messages.ts'
 import styles from './U01EventList.module.css'
 
 export type U01EventListProps = {
@@ -30,13 +31,25 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async (): Promise<string | null> => {
     setLoading(true)
     setError(null)
-    const result = await repository.listEvents()
-    if (result.kind === 'ok') setEvents(result.value)
-    else setError(result.kind === 'unavailable' ? result.detail : '保存済みイベント一覧を読み込めませんでした。')
-    setLoading(false)
+    try {
+      const result = await repository.listEvents()
+      if (result.kind === 'ok') {
+        setEvents(result.value)
+        return null
+      }
+      const message = result.kind === 'unavailable' ? result.detail : '保存済みイベント一覧を読み込めませんでした。'
+      setError(message)
+      return message
+    } catch {
+      const message = '保存済みイベント一覧を読み込めませんでした。再試行してください。'
+      setError(message)
+      return message
+    } finally {
+      setLoading(false)
+    }
   }, [repository])
 
   useEffect(() => { void reload() }, [reload])
@@ -47,22 +60,25 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
     setDeletingId(event.eventId)
     setError(null)
     setNotice(null)
-    const result = await repository.deleteEvent(event.eventId, event.revision)
+    let result
+    try {
+      result = await repository.deleteEvent(event.eventId, event.revision)
+    } catch {
+      setDeletingId(null)
+      setError(deleteFailureMessage('other', null))
+      return
+    }
     setDeletingId(null)
     if (result.kind === 'ok') {
       setEvents((current) => current.filter((item) => item.eventId !== event.eventId))
       setNotice('イベントを削除しました。')
       return
     }
-    const message = result.kind === 'conflict'
-      ? '別の画面でイベントが更新されています。最新の一覧を読み直しました。'
-      : result.kind === 'not_found'
-        ? 'このイベントはすでに削除されています。一覧を読み直しました。'
-        : result.kind === 'unavailable'
-          ? result.detail
-          : '削除できませんでした。保存内容は変更されていません。'
-    if (result.kind === 'conflict' || result.kind === 'not_found') await reload()
-    setError(message)
+    const refreshError = result.kind === 'conflict' || result.kind === 'not_found' ? await reload() : null
+    const kind = result.kind === 'conflict' || result.kind === 'not_found' || result.kind === 'unavailable' ? result.kind : 'other'
+    setError(result.kind === 'unavailable'
+      ? `${result.detail} ${deleteFailureMessage('unavailable', refreshError)}`
+      : deleteFailureMessage(kind, refreshError))
   }
 
   return (

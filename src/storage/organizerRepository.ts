@@ -76,6 +76,7 @@ function validateOptionalText(value: unknown, field: string, graphemeLimit: numb
 function validCalendarDate(value: string, pattern: RegExp): boolean {
   if (!pattern.test(value)) return false
   const [year, month, day] = value.split('-').map(Number)
+  if (year < 1) return false
   const date = new Date(0)
   date.setUTCHours(0, 0, 0, 0)
   date.setUTCFullYear(year, month - 1, day)
@@ -137,9 +138,13 @@ const CHANGED_RECHECKS: Array<{ code: RecheckCode; tasks: readonly TaskId[]; cha
   { code: 'RECHECK_DATE_CHANGED', tasks: ['P03', 'P06', 'P10', 'P11', 'P12'], changed: (a, b) => !deepEqual(a.date, b.date) },
   { code: 'RECHECK_ORGANIZER_CHANGED', tasks: ['P04', 'P05', 'P06'], changed: (a, b) => !deepEqual(a.organizerForm, b.organizerForm) || !deepEqual(a.responsible, b.responsible) },
   { code: 'RECHECK_VENUE_CHANGED', tasks: ['P07', 'P08', 'P09', 'P11', 'P12'], changed: (a, b) => !deepEqual(a.venueStatus, b.venueStatus) || !deepEqual(a.region, b.region) || !deepEqual(a.venueCategory, b.venueCategory) || !deepEqual(a.facilityUsersAge, b.facilityUsersAge) || !deepEqual(a.venueNameMemo, b.venueNameMemo) },
-  { code: 'RECHECK_EQUIPMENT_CHANGED', tasks: ['P07', 'P09'], changed: (a, b) => !deepEqual(a.equipmentNeed, b.equipmentNeed) || !deepEqual(a.equipmentCategories, b.equipmentCategories) },
+  { code: 'RECHECK_EQUIPMENT_CHANGED', tasks: ['P07', 'P09'], changed: (a, b) => !deepEqual(a.equipmentNeed, b.equipmentNeed) || !sameCategories(a.equipmentCategories, b.equipmentCategories) },
   { code: 'RECHECK_ATTENDEE_COUNT_CHANGED', tasks: ['P02', 'P05', 'P07', 'P09'], changed: (a, b) => !deepEqual(a.attendeeCount, b.attendeeCount) },
 ]
+
+function sameCategories(left: EquipmentCategory[], right: EquipmentCategory[]): boolean {
+  return left.length === right.length && left.every((category) => right.includes(category))
+}
 
 function invalidResult(result: Extract<ValidationResult, { ok: false }>): RepoResult<never> {
   return { kind: 'invalid_input', field: result.field, detail: result.detail }
@@ -261,18 +266,24 @@ export class DexieOrganizerRepository implements OrganizerRepositoryCore {
   async saveEventInput(eventId: EventId, input: EventInput, expectedRevision: number): Promise<RepoResult<EventRecord>> {
     if (typeof eventId !== 'string' || eventId.trim() === '') return { kind: 'invalid_input', field: 'eventId', detail: 'イベントIDが必要です。' }
     if (!validRevision(expectedRevision)) return { kind: 'invalid_input', field: 'expectedRevision', detail: 'revisionが正しくありません。' }
-    const validation = validateInput(input)
+    let inputSnapshot: EventInput
+    try {
+      inputSnapshot = structuredClone(input)
+    } catch {
+      return { kind: 'invalid_input', field: 'input', detail: 'イベント入力を安全に読み取れませんでした。' }
+    }
+    const validation = validateInput(inputSnapshot)
     if (!validation.ok) return invalidResult(validation)
     try {
       return await this.db.transaction('rw', this.db.events, async () => {
         const current = await this.db.events.get(eventId)
         if (!current) return { kind: 'not_found' }
         if (current.revision !== expectedRevision) return { kind: 'conflict', latestRevision: current.revision }
-        if (deepEqual(current.input, input)) return { kind: 'ok', value: current }
+        if (deepEqual(current.input, inputSnapshot)) return { kind: 'ok', value: current }
         const progressByTask = { ...current.progressByTask }
         const now = new Date().toISOString()
         for (const change of CHANGED_RECHECKS) {
-          if (!change.changed(current.input, input)) continue
+          if (!change.changed(current.input, inputSnapshot)) continue
           for (const taskId of change.tasks) {
             const previous = progressByTask[taskId]
             if (!previous || (previous.status !== 'completed' && previous.status !== 'not_applicable')) continue
@@ -281,7 +292,7 @@ export class DexieOrganizerRepository implements OrganizerRepositoryCore {
             progressByTask[taskId] = { ...previous, needsRecheck: true, recheckReasonCodes: [...codes], updatedAt: now }
           }
         }
-        const next = { ...current, input: structuredClone(input), progressByTask, revision: current.revision + 1, updatedAt: now }
+        const next = { ...current, input: inputSnapshot, progressByTask, revision: current.revision + 1, updatedAt: now }
         await this.db.events.put(next)
         return { kind: 'ok', value: next }
       })
