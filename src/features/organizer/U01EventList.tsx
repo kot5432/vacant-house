@@ -5,6 +5,7 @@ import type { OrganizerRepositoryCore } from '../../storage/organizerRepository'
 import { organizerRepository } from '../../storage/organizerRepository.ts'
 import { LatestRequestGuard } from './latestRequestGuard.ts'
 import { deleteFailureMessage } from './u01Messages.ts'
+import { U01BackupControls } from './U01BackupControls.tsx'
 import styles from './U01EventList.module.css'
 
 export type U01EventListProps = {
@@ -136,6 +137,7 @@ export function U01EventList({ repository = organizerRepository, onOpenEvent }: 
           )
         })}
       </ul>
+      <U01BackupControls events={events} repository={repository} onImported={() => { void reload() }} />
     </main>
   )
 }

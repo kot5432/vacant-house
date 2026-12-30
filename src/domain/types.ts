@@ -102,7 +102,12 @@ export type ImportPreview = {
   previewId: string
   events: EventRecord[]
   conflictingEventIds: EventId[]
+  warnings: ImportWarning[]
 }
+
+export type ImportWarning =
+  | { kind: 'future_exported_at'; exportedAt: string }
+  | { kind: 'future_event_timestamps'; events: Array<{ eventId: EventId; timestamps: string[] }> }
 
 export type RepoResult<T> =
   | { kind: 'ok'; value: T }
